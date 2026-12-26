@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16202a"><title>Eagles Eye</title>
+<style>
+:root{--bg:#e8ecef;--cd:#fff;--tx:#16202a;--mu:#5d6b78;--bd:#cdd5db;--ac:#e8590c;--ok:#1b7a45;--bad:#c0392b;--hd:#16202a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Noto Sans Gujarati","Nirmala UI",Shruti,system-ui,sans-serif;padding-bottom:84px}
+header{background:var(--hd);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:17px}header small{display:block;opacity:.7;font-size:12px}header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 10px}
+main{padding:12px;max-width:620px;margin:auto}h2{font-size:19px;margin:8px 0 10px}h3{font-size:13.5px;color:var(--mu);margin:16px 0 6px}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
+.fh{font-size:13px;color:var(--tx);margin:3px 0 4px}label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:9px}.ck{display:inline-block;margin:0 10px 6px 0;color:var(--tx)}
+input,select{display:block;width:100%;margin-top:3px;padding:12px;font:inherit;font-size:16px;color:var(--tx);background:#f6f8f9;border:1.5px solid var(--bd);border-radius:8px}
+input[type=checkbox]{display:inline;width:auto;margin:0 4px 0 0}input:focus,select:focus{outline:2px solid var(--ac);border-color:transparent}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}
+.pr{width:100%;padding:14px;font:inherit;font-weight:700;font-size:16px;color:#fff;background:var(--ac);border:0;border-radius:8px}
+.lk{background:none;border:0;color:var(--ac);font:inherit;font-size:13px;padding:2px 0 10px}
+.it{padding:9px 0;border-bottom:1px solid var(--bd);font-size:13.5px}.it:last-child{border:0}.it small{display:block;color:var(--mu)}.ac{float:right}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.kp div{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px}.kp small{display:block;color:var(--mu);font-size:12px}.kp b{font-size:19px}
+.wn{background:#fff3cd;border:1.5px solid #e0a800;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:13.5px}
+.th{width:64px;height:64px;object-fit:cover;border-radius:6px;margin:4px 4px 0 0;border:1px solid var(--bd)}#pv{display:none;max-width:100%;max-height:220px;margin:0 0 10px;border-radius:8px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:0 0 auto;min-width:68px;padding:9px 8px;background:none;border:0;font:inherit;font-size:11.5px;color:var(--mu)}nav .on{color:var(--ac);font-weight:700;box-shadow:inset 0 3px var(--ac)}
+#t{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:9;font-size:14px;max-width:90%}
+.sub{background:#f1f4f6;border-radius:8px;padding:10px;margin-bottom:10px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+:root{--wr:#a86a00}table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 0;border-bottom:1px solid var(--bd)}td:last-child{text-align:right;font-weight:700}
+.pl{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.pl button{padding:7px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--cd);font:inherit;font-size:13px}.pl .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sk{position:relative;overflow:hidden;background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 10px 12px}.sk small{display:block;color:var(--mu);font-size:12px}.sk b{font-size:18px}.sk u{font-size:11px;font-weight:400;text-decoration:none;color:var(--mu)}.sk em{display:block;font-style:normal;font-size:11.5px;color:var(--mu)}.sk i{position:absolute;left:0;bottom:0;height:4px;background:var(--ac)}
+.qa{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}.qa button{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:8px 0;font:inherit;font-size:11.5px}.qa span{display:block;font-size:20px}
+.br{display:grid;grid-template-columns:74px 1fr 92px;gap:6px;align-items:center;font-size:12.5px;margin:6px 0}.br div{background:var(--bd);border-radius:6px;height:14px}.br i{display:block;height:100%;border-radius:6px;background:var(--ac)}.br b{text-align:right}
+.sp{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:13px}.ai{background:#fff7ef;border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px;font-size:13.5px}.ai div{margin:6px 0}
+.tb td:first-child{text-align:left;font-weight:700}.tb td:not(:first-child){text-align:right;font-weight:400;font-size:12.5px}.big{font-size:20px;font-weight:700}.wr{color:var(--wr)}.mini input{padding:8px}
+</style></head><body>
+<header><div><b>🦅 Eagles Eye</b><small id="who"></small></div><button id="lo" onclick="out()" style="display:none">Logout</button></header>
+<main id="app">Loading…</main><nav id="nav"></nav><div id="t"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+<script>
+/* Supabase connection (publishable key is safe in the browser; data is protected by the RLS rules in schema.sql) */
+const CFG={url:'https://wwbrofqmhugqxvoxsmrl.supabase.co',key:'sb_publishable_2iALDVxOwKF7r1yWeirlRQ_Uqe47Xps'};
+const SB=supabase.createClient(CFG.url,CFG.key);
+const $=s=>document.querySelector(s),v=id=>(document.getElementById(id)||{}).value||'',n=x=>parseFloat(x)||0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=(x,d=0)=>Number(x||0).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const ymd=d=>new Date(d-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>ymd(Date.now());
+const dm=s=>s.slice(5).split('-').reverse().join('/'),sum=(a,k)=>a.reduce((s,r)=>s+(+r[k]||0),0);
+const MODS={buy:'🛒<br>Purchase',pellet:'🔥<br>Pellet',foundry:'🏭<br>Melting',dross:'♻️<br>Dross'},ADM={home:'📊<br>Dashboard',ins:'💡<br>Insights',avg:'📈<br>Averages',sell:'🚚<br>Sales',trade:'🤝<br>Trade',party:'👥<br>Party',users:'🔑<br>Users',items:'📦<br>Items',audit:'🕘<br>History',prices:'💹<br>Prices'};
+let P,IT=[],PT=[],cur='',ed=null,PH=null,PID=null;
+const adm=()=>P.role=='admin',canEdit=()=>P.role!='ext';
+const tabs=()=>adm()?['home','avg','ins',...Object.keys(MODS),'sell','trade','prices','party','users','items','audit']:Object.keys(MODS).filter(m=>P.modules.includes(m));
+const myItems=()=>IT.filter(i=>i.active&&(adm()||!P.items.length||P.items.includes(i.id)));
+const toast=m=>{const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)};
+const fld=(id,l,t='text',x='')=>`<label>${l}<input id="${id}" type="${t}" ${t=='number'?'inputmode="decimal" step="any"':''} ${x}></label>`;
+const dlim=()=>`max="${today()}" ${adm()?'':`min="${ymd(Date.now()-3*864e5)}"`}`;
+const val=x=>x!=null&&x!==''?`value="${esc(x)}"`:'';
+
+/* ---------- login / signup ---------- */
+const em=p=>p.replace(/\D/g,'')+'@hisab.app';
+function authView(reg){$('#app').innerHTML=`<div class="cd"><h2>${reg?'New account':'Login'}</h2>${reg?fld('nm','Your name'):''}${fld('ph','Mobile number','tel')}${fld('pw','PIN (at least 6 digits)','password','inputmode="numeric"')}
+ <button class="pr" onclick="${reg?'signUp()':'signIn()'}">${reg?'Create account':'Login'}</button><p><a href="#" onclick="authView(${!reg});return false">${reg?'Go to login':'Create a new account'}</a></p></div>`}
+async function signIn(){const{error}=await SB.auth.signInWithPassword({email:em(v('ph')),password:v('pw')});error?toast('Wrong number or PIN'):init()}
+async function signUp(){if(!v('nm').trim())return toast('Enter name');const{error}=await SB.auth.signUp({email:em(v('ph')),password:v('pw'),options:{data:{name:v('nm'),phone:v('ph')}}});if(error)return toast(error.message);toast('Account created. The admin will approve it.');init()}
+async function out(){await SB.auth.signOut();location.reload()}
+
+/* ---------- start ---------- */
+async function init(){const{data:{user}}=await SB.auth.getUser();if(!user)return authView();
+ const{data:p}=await SB.from('profiles').select('*').eq('id',user.id).single();P=p;
+ if(!P||!P.active){$('#app').innerHTML=`<div class="cd"><h2>⏳ Approval pending</h2><p>The admin will activate your account. Then log in again.</p><button class="pr" onclick="out()">Log out</button></div>`;return}
+ $('#lo').style.display='block';$('#who').textContent=`${P.name} · ${{admin:'Admin',ext:'Purchaser',int:'Melting unit staff'}[P.role]}`;
+ const[i,pt]=await Promise.all([SB.from('items').select('*').order('name'),SB.from('parties').select('*').order('name')]);IT=i.data||[];PT=pt.data||[];
+ cur=tabs().includes(cur)?cur:tabs()[0];render()}
+async function render(){const t=tabs();$('#nav').innerHTML=t.map(m=>`<button class="${cur==m?'on':''}" onclick="cur='${m}';ed=null;PH=null;render()">${MODS[m]||ADM[m]}</button>`).join('');
+ try{$('#app').innerHTML=await(V[cur]||(()=>modView(cur)))()}catch(e){$('#app').innerHTML='<div class="cd bad">Error: '+esc(e.message)+'</div>'}if(cur=='ins'){pl();sim()}if(cur=='buy')loadHist();liveStk();scrollTo(0,0)}
+
+/* ---------- common row actions ---------- */
+async function editRow(tb,id){const{data}=await SB.from(tb).select('*').eq('id',id).single();ed=data;cur=tb=='purchases'?'buy':data.module;render()}
+async function delRow(tb,id){if(!confirm('Delete this entry? (it stays in history)'))return;if(adm()){const b=await dips(id);if(b.length)return toast('Cannot delete, it is already used: '+b.map(i=>i.pool+' '+fm(i.short,1)+' kg short on '+dm(i.date)).join(', '))}const{error}=await SB.from(tb).update({deleted:true}).eq('id',id);error?toast(error.message):(toast('Deleted'),render())}
+async function openPh(path){const{data,error}=await SB.storage.from('slips').createSignedUrl(path,300);error?toast('Not allowed to view this photo'):window.open(data.signedUrl,'_blank')}
+const pcode=id=>{const p=PT.find(x=>x.id==id);return p?`${p.code} · ${p.name}`:''};
+const rowBtns=(tb,id)=>canEdit()?`<span class="ac"><a href="#" onclick="editRow('${tb}','${id}');return false">✏️</a> &nbsp; <a href="#" onclick="delRow('${tb}','${id}');return false">🗑</a></span>`:'';
+const wn=()=>ed?'<div class="wn">✏️ Edit mode – make your changes and tap "Update"  <button class="lk" onclick="ed=null;render()">Cancel</button></div>':'';
+
+/* ---------- BUY (party + photo) ---------- */
+const V={};
+V.buy=async()=>{await loadStk();const{data}=await SB.from('purchases').select('*,parties(code,name),items(name)').eq('deleted',false).order('created_at',{ascending:false}).limit(25);
+ return`<h2>🛒 Purchase</h2><div class="cd">${wn()}${fld('dt','Date','date',`value="${ed?ed.date:today()}" ${dlim()}`)}
+ <label>Party (type name or code)<input id="pt" list="pl" autocomplete="off" oninput="loadHist()" ${val(ed&&pcode(ed.party_id))}></label><datalist id="pl">${PT.map(p=>`<option value="${esc(p.code+' · '+p.name)}">${esc(p.place||'')}</option>`).join('')}</datalist>
+ <button class="lk" onclick="newParty()">＋ Add new party</button><div id="np"></div><div id="hist"></div>
+ <label>Item<select id="it" onchange="loadHist()">${myItems().map(i=>`<option value="${i.id}" ${ed&&ed.item_id==i.id?'selected':''}>${esc(i.name)}</option>`).join('')}</select></label>
+ <div class="g">${fld('kg','Weight kg','number',val(ed&&ed.kg))}${fld('rt','Rate ₹/kg','number',val(ed&&ed.rate)+' oninput="hint()"')}${fld('tr','Transport ₹','number',val(ed&&ed.transport))}</div><div id="hint" style="font-size:13px;margin:-2px 0 10px"></div>
+ <label>📷 Photo of the hand-written weight slip${ed&&ed.photo?' (take a new one to replace)':''}<input id="ph" type="file" accept="image/*" capture="environment" onchange="pick(this)"></label><img id="pv" alt="">
+ <button class="pr" onclick="saveBuy()">${ed?'Update':'Save'}</button></div>
+ <h3>${P.role=='ext'?'My recent entries':'Recent purchases'}</h3><div class="cd">${(data||[]).map(r=>`<div class="it"><b>${dm(r.date)} · ${esc(r.parties.code)} ${esc(r.parties.name)}</b>${rowBtns('purchases',r.id)}<br>${esc(r.items.name)} ${fm(r.kg)} kg @ ₹${fm(r.rate,2)} · Transport ₹${fm(r.transport)} ${/^[0-9a-f-]+\/[0-9a-f-]+\.jpg$/.test(r.photo||'')?`<a href="#" onclick="openPh('${r.photo}');return false">📷</a>`:''}</div>`).join('')||'<small>No entries yet</small>'}</div>`};
+function newParty(){$('#np').innerHTML=`<div class="sub">${fld('pn','Party name')}${fld('pp','Mobile (optional)','tel')}${fld('pq','Village / place (optional)')}<button class="pr" onclick="addParty()">Save party</button></div>`}
+async function addParty(){const name=v('pn').trim();if(!name)return toast('Enter party name');const{data,error}=await SB.from('parties').insert({name,phone:v('pp'),place:v('pq')}).select().single();if(error)return toast(error.message);PT.push(data);$('#np').innerHTML='';$('#pt').value=data.code+' · '+data.name;loadHist();toast('Party added: '+data.code)}
+async function pick(el){const f=el.files[0];if(!f)return;const im=await createImageBitmap(f),s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ PH=await new Promise(r=>c.toBlob(r,'image/jpeg',.72));$('#pv').src=URL.createObjectURL(PH);$('#pv').style.display='block'}
+async function saveBuy(){const pa=PT.find(p=>p.code==v('pt').split(' · ')[0].trim());if(!pa)return toast('Select a party from the list');const kg=n(v('kg'));if(kg<=0)return toast('Enter weight');const rt=n(v('rt'));if(rt<=0)return toast('Enter rate');await loadHist();
+ if(IAVG&&(rt>IAVG*3||rt<IAVG/3))return toast('Rate ₹'+rt+' looks like a typing mistake (30-day average ₹'+fm(IAVG,2)+')');
+ if(IAVG&&Math.abs(rt/IAVG-1)>.25&&!confirm('Rate ₹'+rt+' is far from the 30-day average ₹'+fm(IAVG,2)+'. Save anyway?'))return;
+ let path=ed?ed.photo:null;if(PH){path=`${P.id}/${crypto.randomUUID()}.jpg`;const{error}=await SB.storage.from('slips').upload(path,PH,{contentType:'image/jpeg'});if(error)return toast('Photo upload failed – try again')}
+ else if(!ed&&P.role=='ext')return toast('A photo of the slip is required');
+ const row={date:v('dt'),party_id:pa.id,item_id:+v('it'),kg,rate:n(v('rt')),transport:n(v('tr')),photo:path};
+ if(P.role!='ext'&&!(await chk('purchases',{...row,id:ed?ed.id:'new'})))return;
+ const r=ed?await SB.from('purchases').update(row).eq('id',ed.id):await SB.from('purchases').insert(row);
+ if(r.error)return toast(r.error.message);PH=null;ed=null;toast('Saved ✔');render()}
+
+/* ---------- PELLET / FOUNDRY / DROSS (entries) ---------- */
+const DK=['Sent for processing','Remelt','Sell dross'];
+const FD={pellet:[['sup','Supplier','text'],['kg','Weight kg'],['rate','Rate ₹/kg'],['tr','Transport ₹']],
+ dross:[],
+ foundry:[['pel','Pellet used kg'],['ing','Ingot output kg'],['dr','Dross output kg'],['labr','Labour ₹ per kg of input'],['oth','Other cost ₹ (power etc.)']]};
+const TT={pellet:'🔥 Pellet purchase',foundry:'🏭 Melting (foundry)',dross:'♻️ Dross'};
+const sm0=(m,d)=>m=='pellet'?`${esc(d.sup||'')} ${fm(d.kg)} kg @ ₹${fm(d.rate,2)} · transport ₹${fm(d.tr)}`:m=='foundry'?`${Object.entries(d.use||{}).map(([k,x])=>esc(k)+' '+fm(x)).join(' + ')} → ingot ${fm(d.ing)} · dross ${fm(d.dr)} · pellet ${fm(d.pel)} · labour ₹${fm(d.labr,2)}/kg`:`${esc(KN(d.kind))} · ${fm(d.kg)} kg`+(KN(d.kind)==DK2[3]?` @ ₹${fm(d.rate,2)}/kg`:` → ${fm(d.back)} kg · charge ₹${fm(d.chg,2)}/kg · transport ₹${fm(d.tr)}`);
+async function modView(m){await loadStk();const{data}=await SB.from('entries').select('*').eq('module',m).eq('deleted',false).order('created_at',{ascending:false}).limit(25),own=ed&&ed.module==m,d=own?ed.data:{};if(own&&m=='dross')dk=KN(d.kind);
+ const f=([k,l,t,o])=>t=='sel'?`<label>${l}<select id="${k}">${o.map(x=>`<option ${d[k]==x?'selected':''}>${x}</option>`).join('')}</select></label>`:fld(k,l,t||'number',val(d[k]));
+ const use=m=='foundry'?'<h3>Which item, how many kg charged</h3>'+IT.filter(i=>i.active).map((i,x)=>fld('u'+x,esc(i.name)+' kg','number',`class="um" data-n="${esc(i.name)}" ${val(d.use&&d.use[i.name])}`)).join(''):'',sp=m=='dross'?DF[dk]:FD[m];
+ return`<h2>${TT[m]}${m=='dross'?' – '+esc(dk):''}</h2><div class="cd">${wn()}${m=='dross'?ROUTE():''}${fld('dt','Date','date',`value="${own?ed.date:today()}" ${dlim()}`)}${use}${sp.map(f).join('')}<button class="pr" onclick="saveMod('${m}')">${own?'Update':'Save'}</button></div>
+ <h3>Recent entries</h3><div class="cd">${(data||[]).map(r=>`<div class="it"><b>${dm(r.date)}</b>${rowBtns('entries',r.id)}<br>${sm(m,r.data)}</div>`).join('')||'<small>No entries yet</small>'}</div>`}
+async function saveMod(m){const data={};(m=='dross'?DF[dk]:FD[m]).forEach(([k,,t])=>{data[k]=t=='text'||t=='sel'?v(k):n(v(k))});if(m=='dross')data.kind=dk;
+ if(m=='foundry'){data.use={};document.querySelectorAll('.um').forEach(el=>{const k=n(el.value);if(k>0)data.use[el.dataset.n]=k});if(!Object.keys(data.use).length||data.ing<=0)return toast('Enter item kg and ingot kg')}
+ else if(!(data.kg>0))return toast('Enter weight kg');
+ const own=ed&&ed.module==m;if(!(await chk('entries',{module:m,date:v('dt'),data,id:own?ed.id:'new'})))return;
+ const r=own?await SB.from('entries').update({date:v('dt'),data}).eq('id',ed.id):await SB.from('entries').insert({module:m,date:v('dt'),data});
+ if(r.error)return toast(r.error.message);ed=null;toast('Saved ✔');render()}
+
+/* ---------- ADMIN: party history with slip photos ---------- */
+V.party=async()=>{let h='';if(PID){const{data}=await SB.from('purchases').select('*,items(name)').eq('party_id',PID).eq('deleted',false).order('date',{ascending:false}),d=data||[],kg=sum(d,'kg'),amt=d.reduce((a,r)=>a+r.kg*r.rate,0),paths=d.filter(r=>r.photo).map(r=>r.photo),by={};
+ const su=paths.length?(await SB.storage.from('slips').createSignedUrls(paths,3600)).data||[]:[],url={};su.forEach(s=>url[s.path]=s.signedUrl);d.forEach(r=>{const o=by[r.items.name]||(by[r.items.name]={k:0,a:0});o.k+=r.kg;o.a+=r.kg*r.rate});
+ h=`<h3>${esc(pcode(PID))}</h3><div class="kp"><div><small>Number of visits</small><b>${d.length}</b></div><div><small>Total scrap</small><b>${fm(kg)} kg</b></div><div><small>Average rate</small><b>₹${fm(kg?amt/kg:0,1)}</b></div><div><small>Total transport</small><b>₹${fm(sum(d,'transport'))}</b></div></div>
+ <div class="cd">${Object.entries(by).map(([k,o])=>`<div class="it"><b>${esc(k)}</b> · ${fm(o.k)} kg · ₹${fm(o.a/o.k,1)}/kg</div>`).join('')}</div>
+ <div class="cd">${d.map(r=>`<div class="it"><b>${r.date.split('-').reverse().join('/')}</b> · ${esc(r.items.name)} ${fm(r.kg)} kg @ ₹${fm(r.rate,2)} · Transport ₹${fm(r.transport)}${rowBtns('purchases',r.id)}${r.photo&&url[r.photo]?`<br><a href="${esc(url[r.photo])}" target="_blank"><img class="th" src="${esc(url[r.photo])}" alt="slip"></a>`:''}</div>`).join('')}</div>`}
+ return`<h2>👥 Party history</h2><div class="cd"><label>Party<input id="pt2" list="pl2" autocomplete="off"></label><datalist id="pl2">${PT.map(p=>`<option value="${esc(p.code+' · '+p.name)}">${esc(p.place||'')}</option>`).join('')}</datalist><button class="pr" onclick="showParty()">Show history</button></div>`+h};
+function showParty(){const p=PT.find(x=>x.code==v('pt2').split(' · ')[0].trim());if(!p)return toast('Select a party from the list');PID=p.id;render()}
+
+/* ---------- ADMIN: users (role, modules, allowed items) ---------- */
+V.users=async()=>{const{data}=await SB.from('profiles').select('*').order('created_at');
+ return`<h2>🔑 Users & approvals</h2>`+(data||[]).map(u=>`<div class="cd"><b>${esc(u.name)}</b> · ${esc(u.phone)}${u.id==P.id?' (you)':''}<br>
+ <label class="ck"><input type="checkbox" id="a${u.id}" ${u.active?'checked':''}> Account active</label>
+ <label>Role<select id="r${u.id}">${[['ext','Purchaser (purchase entry only)'],['int','Melting unit staff'],['admin','Admin']].map(([k,l])=>`<option value="${k}" ${u.role==k?'selected':''}>${l}</option>`).join('')}</select></label>
+ <div><small>Modules</small><br>${Object.entries(MODS).map(([k,l])=>`<label class="ck"><input type="checkbox" class="m${u.id}" value="${k}" ${u.modules.includes(k)?'checked':''}> ${l.replace('<br>',' ')}</label>`).join('')}</div>
+ <div><small>Items allowed to buy (none ticked = all)</small><br>${IT.filter(i=>i.active).map(i=>`<label class="ck"><input type="checkbox" class="i${u.id}" value="${i.id}" ${u.items.includes(i.id)?'checked':''}> ${esc(i.name)}</label>`).join('')}</div>
+ <button class="pr" onclick="saveUser('${u.id}')">Save</button></div>`).join('')};
+async function saveUser(id){const ck=c=>[...document.querySelectorAll('.'+c+id+':checked')].map(x=>x.value);
+ const{error}=await SB.from('profiles').update({active:document.getElementById('a'+id).checked,role:v('r'+id),modules:ck('m'),items:ck('i').map(Number)}).eq('id',id);error?toast(error.message):toast('Saved ✔')}
+
+/* ---------- ADMIN: items (add / remove) ---------- */
+V.items=async()=>{const{data}=await SB.from('items').select('*').order('name');IT=data||[];
+ return`<h2>📦 Items (purchase list)</h2><div class="cd">${fld('in','New item name')}<button class="pr" onclick="addItem()">Add item</button></div>
+ <div class="cd">${IT.map(i=>`<div class="it"><b>${esc(i.name)}</b> ${i.active?'':'<span class="bad">(disabled)</span>'}<span class="ac"><a href="#" onclick="togItem(${i.id},${!i.active});return false">${i.active?'🗑 Remove':'↩ Re-enable'}</a></span></div>`).join('')}</div>
+ <small style="color:var(--mu)">Removed items will not appear in new entries; old history is kept.</small>`};
+async function addItem(){const name=v('in').trim();if(!name)return toast('Enter name');const{error}=await SB.from('items').insert({name});error?toast(error.message):render()}
+async function togItem(id,a){await SB.from('items').update({active:a}).eq('id',id);render()}
+
+/* ---------- ADMIN: audit log ---------- */
+V.audit=async()=>{const[{data:a},{data:u}]=await Promise.all([SB.from('audit_log').select('*').order('at',{ascending:false}).limit(80),SB.from('profiles').select('id,name')]),nm={};(u||[]).forEach(x=>nm[x.id]=x.name);
+ const TB={purchases:'Purchase',entries:'Pellet/Melting/Dross',parties:'Party'},AC={insert:'New entry',update:'Edit',delete:'Delete'};
+ return`<h2>🕘 Change history</h2><div class="cd">${(a||[]).map(r=>{const d=r.action=='insert'||!r.old?'':Object.keys(r.new).filter(k=>k!='updated_at'&&JSON.stringify(r.old[k])!==JSON.stringify(r.new[k])).map(k=>`${esc(k)}: ${esc(JSON.stringify(r.old[k]))} → ${esc(JSON.stringify(r.new[k]))}`).join(' · ');
+ return`<div class="it"><b>${new Date(r.at).toLocaleString('en-IN',{dateStyle:'short',timeStyle:'short'})}</b> · ${esc(nm[r.by]||'?')} · ${TB[r.tbl]||esc(r.tbl)} · ${AC[r.action]}<small>${d}</small></div>`}).join('')||'<small>No changes yet</small>'}</div>`};
+
+/* ================= ENGINE (ported from prototype): stock, cost, dashboard, AI insights ================= */
+let E=[],C={R:[],S:{}},rp=0;
+const dv=(a,b)=>b?a/b:0;
+const cls=x=>x<0?'bad':'ok';
+const F=(id,l,t='number',x='')=>fld(id,l,t,x);
+const names=()=>[...new Set([...IT.filter(i=>i.active).map(i=>i.name),...E.filter(e=>e.item).map(e=>e.item)])];
+const audit=()=>'';
+/* ---------- calculation: FIFO for scrap, average for pellet / ingot / processed metal ---------- */
+/* Eagles Eye engine v3: FIFO scrap lots, average pellet/ingot/processed metal, real-life rules */
+(function(g){
+const idn=x=>x.seq!=null?x.seq:(parseInt(String(x.id).replace(/\D/g,''))||0);const EPS=1e-6,dv=(a,b)=>b?a/b:0,n=x=>Number(x)||0;
+const daysBetween=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+
+/* ---------- replay: the single source of truth ---------- */
+function replay(events,opts){const AVGM=!!(opts&&opts.avg);
+ const S={it:{},pel:{k:0,v:0},ing:{k:0,v:0},pm:{k:0,v:0},tr:{},dr:0},R=[],issues=[],seen={};
+ const A=x=>S.it[x]||(S.it[x]={k:0,v:0,lots:[],last:0}),TI=x=>S.tr[x]||(S.tr[x]={k:0,v:0,last:0});
+ let lotNo=0;const retK={};
+ const take=(a,kg)=>{const ap=a.k>0?a.v/a.k:(a.last||0);let need=kg,c=0;const used=[];
+  for(const l of a.lots){if(need<=EPS)break;if(l.kg<=EPS)continue;const t=Math.min(l.kg,need);l.kg-=t;need-=t;c+=t*l.pk;used.push({lot:l.id,date:l.date,party:l.party,kg:t,pk:l.pk});if(l.kg<1e-7)l.kg=0}
+  if(need>EPS){c+=need*(a.last||0);used.push({lot:null,kg:need,pk:a.last||0,short:true})}
+  if(AVGM){c=ap*kg;used.forEach(u=>u.pk=ap)}
+  a.k-=kg;a.v-=c;return{c,used}};
+ const avgTake=(P,kg)=>{const c=(P.k>0?P.v/P.k:P.last||0)*kg;P.k-=kg;P.v-=c;return c};
+ const pcost=kg=>avgTake(S.pel,kg);
+ const pools=()=>{const o={};for(const[x,a]of Object.entries(S.it))o[x]=a.k;for(const[x,a]of Object.entries(S.tr))o['Trade: '+x]=a.k;o['Finished ingot']=S.ing.k;o['Dross']=S.dr;o['Processed metal']=S.pm.k;o['Pellet']=S.pel.k;return o};
+ const ord=events.map((e,i)=>[e,i]).filter(p=>!p[0].del&&p[0].status!=='pending'&&p[0].status!=='rejected')
+   .sort((a,b)=>a[0].date<b[0].date?-1:a[0].date>b[0].date?1:(a[0].ts-b[0].ts)||(idn(a[0])-idn(b[0]))||a[1]-b[1]).map(p=>p[0]);
+ for(const e of ord){const d={...e};
+  if(e.t=='buy'){const a=A(e.item),net=e.kg*(1-n(e.ded)/100),t=net*e.rate+e.tr;if(net>0){a.k+=net;a.v+=t;a.last=t/net;a.lots.push({id:e.id||('L'+(++lotNo)),date:e.date,party:e.party,kg0:net,kg:net,pk:t/net})}d.net=net;d.tot=t;d.land=dv(t,net)}
+  else if(e.t=='pel'){const t=e.kg*e.rate+e.tr;S.pel.k+=e.kg;S.pel.v+=t;S.pel.last=t/e.kg;d.tot=t}
+  else if(e.t=='melt'){let mc=0,inp=0;d.used={};
+   for(const[x,kg]of Object.entries(e.use)){const r=take(A(x),kg);mc+=r.c;inp+=kg;d.used[x]=r.used}
+   d.mat=mc;d.inp=inp;const p=pcost(e.pel);d.pc=p;d.cost=mc+p+e.oth+(e.lab||0);
+   S.ing.k+=e.ing;S.ing.v+=d.cost;S.ing.last=dv(d.cost,e.ing);S.dr+=e.dr;
+   d.rec=dv(e.ing,inp);d.loss=dv(inp-e.ing-e.dr,inp);d.lossKg=inp-e.ing-e.dr;d.lossVal=d.lossKg*dv(mc,inp);d.cpk=dv(d.cost,e.ing)}
+  else if(e.t=='dsell'){S.dr-=e.kg;d.inc=e.kg*e.rate}
+  else if(e.t=='drem'){const p=pcost(e.pel),c=p+e.oth+(e.tr||0);d.pc=p;d.cost=c;S.dr-=e.kg;S.ing.k+=e.got;S.ing.v+=c;d.inc=e.res*e.rr;d.rec=dv(e.got,e.kg)}
+  else if(e.t=='dpro'){const c=e.lab+e.to+e.ti;S.dr-=e.sent;S.pm.k+=e.back;S.pm.v+=c;S.pm.last=dv(c,e.back);d.cost=c;d.eff=dv(e.back,e.sent)}
+  else if(e.t=='prem'){const a=avgTake(S.pm,e.kg),p=pcost(e.pel);d.pc=p;d.own=p+e.lab+e.tr;d.cost=a+d.own;S.ing.k+=e.got;S.ing.v+=d.cost;d.eff=dv(e.got,e.kg)}
+  else if(e.t=='tbuy'){const a=TI(e.item),t=e.kg*e.rate+e.tr+e.oth;a.k+=e.kg;a.v+=t;a.last=t/e.kg;d.tot=t}
+  else if(e.t=='tsell'){const a=TI(e.item),cp=a.k>0?dv(a.v,a.k):a.last,cg=cp*e.kg;a.k-=e.kg;a.v-=cg;d.amt=e.kg*e.rate;d.profit=d.amt-cg-e.tr-e.oth;d.cpk=cp}
+  else if(e.t=='sell'){const cp=S.ing.k>0?dv(S.ing.v,S.ing.k):S.ing.last,cg=cp*e.kg,paid=e.rcv!=null&&e.rcv!==''?n(e.rcv):e.kg;S.ing.k-=e.kg;S.ing.v-=cg;d.amt=paid*e.rate;d.cpk=cp;d.cg=cg;d.profit=d.amt-cg-e.tr;d.short=e.kg-paid;d.shortVal=d.short*e.rate}
+  else if(e.t=='sret'){const ref=seen[e.ref];retK[e.ref]=(retK[e.ref]||0)+e.kg;if(ref&&ref.t=='sell'){const pk=ref.cpk;S.ing.k+=e.kg;S.ing.v+=e.kg*pk;d.refund=e.kg*ref.rate;d.cpk=pk;d.profit=-d.refund+e.kg*pk;if(retK[e.ref]>ref.kg-(ref.short||0)+EPS)issues.push({id:e.id,date:e.date,t:e.t,pool:'Return is more than the sale',short:retK[e.ref]-ref.kg})}else{d.profit=0;issues.push({id:e.id,date:e.date,t:e.t,pool:'Return without its sale',short:e.kg})}}
+  else if(e.t=='adj'){const [pt,nm]=String(e.pool).split(':'),dl=e.kg;d.profit=0;
+   if(pt=='it'){const a=A(nm);if(dl<0){const r=take(a,-dl);d.wo=r.c}else{const rate=e.rate!=null?e.rate:(a.k>0?a.v/a.k:a.last||0),c=dl*rate;a.k+=dl;a.v+=c;a.lots.push({id:e.id||('L'+(++lotNo)),date:e.date,party:'COUNT',kg0:dl,kg:dl,pk:rate});d.found=c}}
+   else if(pt=='pel'||pt=='ing'||pt=='pm'){const P=pt=='pel'?S.pel:pt=='ing'?S.ing:S.pm;if(dl<0)d.wo=avgTake(P,-dl);else{const c=dl*(P.k>0?P.v/P.k:P.last||0);P.k+=dl;P.v+=c;d.found=c}}
+   else if(pt=='dr')S.dr+=dl;
+   d.profit=(d.found||0)-(d.wo||0)}
+  R.push(d);seen[e.id]=d;
+  const p=pools();for(const[k,v]of Object.entries(p))if(v<-0.001&&!issues.some(i=>i.pool==k&&!i.cleared))issues.push({id:e.id,date:e.date,t:e.t,pool:k,short:-v});
+  for(const i of issues)if(!i.cleared&&p[i.pool]>=-0.001)i.cleared=true;
+ }
+ return{S,R,issues:issues.filter(i=>!i.cleared),allIssues:issues,pools:pools()};
+}
+
+/* ---------- validation of one entry on its own ---------- */
+function validateEntry(e){const w=[];const bad=m=>({ok:false,why:m,warn:w});
+ if(!e.date)return bad('Date missing');
+ const pos=(x,l)=>n(x)>0?null:bad(l+' must be more than 0');
+ if(e.t=='buy'){return pos(e.kg,'Weight')||pos(e.rate,'Rate')||(n(e.ded)<0||n(e.ded)>40?bad('Deduction % must be 0 to 40'):null)||{ok:true,warn:w}}
+ if(e.t=='melt'){const inp=Object.values(e.use||{}).reduce((a,x)=>a+n(x),0);
+  if(inp<=0)return bad('Enter item kg');if(n(e.ing)<=0)return bad('Enter ingot kg');
+  if(e.ing+e.dr>inp*1.0001)return bad('Ingot + dross is more than the scrap melted. Check weights.');
+  const rec=e.ing/inp;if(rec<0.5)w.push('Recovery below 50%: check weights');if(e.dr/inp>0.2)w.push('Dross above 20%');
+  if(e.pel/inp>0.25)w.push('Pellet use is very high');return{ok:true,warn:w}}
+ if(e.t=='dpro'){if(e.back>e.sent)return bad('Processed metal cannot be more than dross sent');return pos(e.sent,'Dross sent')||{ok:true,warn:w}}
+ if(e.t=='prem'||e.t=='drem'){if(e.got>e.kg)return bad('Ingot cannot be more than metal melted');return pos(e.kg,'Weight')||{ok:true,warn:w}}
+ if(e.t=='sell'||e.t=='tsell'){if(n(e.rcv)>e.kg)return bad('Received kg cannot be more than sent kg');return pos(e.kg,'Weight')||pos(e.rate,'Rate')||{ok:true,warn:w}}
+ if(e.t=='sret'){return pos(e.kg,'Return kg')||{ok:true,warn:w}}
+ return{ok:true,warn:w}}
+
+/* ---------- date and lock policy ---------- */
+function datePolicy({role,today,date,lockDate,late,reason,maxBack=3}){
+ if(date>today)return{ok:false,why:'Future date is not allowed'};
+ if(lockDate&&date<=lockDate)return{ok:false,why:'That month is closed. Admin must reopen it.'};
+ if(role=='admin')return{ok:true,status:'approved'};
+ if(date==today)return{ok:true,status:'approved'};
+ const back=daysBetween(date,today);
+ if(!late)return{ok:false,why:'Date is locked to today. Use "Late entry" if you forgot.'};
+ if(back>maxBack)return{ok:false,why:`Late entry allowed only up to ${maxBack} days. Ask admin.`};
+ if(!reason||String(reason).trim().length<4)return{ok:false,why:'Write the reason for the late entry'};
+ return{ok:true,status:'pending'}}
+
+/* ---------- guards ---------- */
+function dupCheck(e,list,ms=120000){const key=x=>[x.t,x.date,x.party||x.buyer||x.proc||'',x.item||'',x.kg||x.sent||0,x.rate||0,x.ing||0].join('|');
+ return list.find(o=>!o.del&&o.status!='rejected'&&key(o)==key(e)&&Math.abs((o.ts||0)-(e.ts||0))<=ms)||null}
+function rateCheck(e,R,{pct=25,hard=3}={}){if(e.t!='buy')return{level:'ok'};
+ const from=new Date(Date.parse(e.date)-30*864e5).toISOString().slice(0,10),b=R.filter(r=>r.t=='buy'&&r.item==e.item&&r.date>=from&&r.date<e.date);
+ const k=b.reduce((a,r)=>a+r.net,0);if(b.length<3||k<=0)return{level:'ok',note:'not enough history'};
+ const avg=b.reduce((a,r)=>a+r.net*r.rate,0)/k,dev=e.rate/avg-1;
+ if(e.rate>avg*hard||e.rate<avg/hard)return{level:'block',avg,dev};
+ if(Math.abs(dev)*100>pct)return{level:'confirm',avg,dev};return{level:'ok',avg,dev}}
+function splitTransport(lines,total){const kg=lines.reduce((a,l)=>a+l.kg,0);let left=Math.round(total*100),out=lines.map(l=>Math.floor(total*100*l.kg/kg));
+ let r=left-out.reduce((a,x)=>a+x,0);for(let i=0;r>0;i=(i+1)%out.length,r--)out[i]++;return out.map(x=>x/100)}
+const normParty=s=>String(s||'').toLowerCase().replace(/[^a-z\u0a80-\u0aff ]/g,' ').split(/\s+/).filter(w=>w&&!['bhai','ben','shri','mr','sheth','traders','trading','scrap','metals','co'].includes(w)).join(' ');
+function lev(a,b){const m=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return m[a.length][b.length]}
+const similarParty=(a,b)=>{const x=normParty(a),y=normParty(b);return !!x&&!!y&&(x==y||(Math.min(x.length,y.length)>=4&&lev(x,y)<=1))};
+
+/* ---------- reports ---------- */
+function purchaseAvg(R,{item,from,to}){const b=R.filter(r=>r.t=='buy'&&(!item||r.item==item)&&r.date>=from&&r.date<=to),k=b.reduce((a,r)=>a+r.net,0);
+ return k?{k,n:b.length,rate:b.reduce((a,r)=>a+r.net*r.rate,0)/k,landed:b.reduce((a,r)=>a+r.tot,0)/k}:null}
+function procStats(R){const by={};R.filter(r=>r.t=='dpro'&&r.proc).forEach(r=>(by[r.proc]=by[r.proc]||[]).push(r));const out={};
+ for(const[p,l]of Object.entries(by)){const y=l.map(r=>r.eff),list=l.map((r,k)=>{const prev=y.slice(0,k),m=prev.length?prev.reduce((a,x)=>a+x,0)/prev.length:null,
+   sd=prev.length>1?Math.sqrt(prev.reduce((a,x)=>a+(x-m)**2,0)/(prev.length-1)):0;return{id:r.id,date:r.date,eff:r.eff,normal:m,flag:prev.length>=2&&r.eff<m-Math.max(0.03,2*sd)}}),
+  last=list[list.length-1];out[p]={jobs:l.length,avg:y.reduce((a,x)=>a+x,0)/y.length,last:last.eff,normal:last.normal,flag:last.flag,list,flagged:list.filter(x=>x.flag)}}return out}
+function stockCover(R,S,today){const l=R.filter(r=>r.t=='melt');const lastMelt=l.length?l[l.length-1].date:null;return{daysSinceMelt:lastMelt?daysBetween(lastMelt,today):null}}
+function lotAge(S,today){const o=[];for(const[x,a]of Object.entries(S.it))a.lots.filter(l=>l.kg>0.5).forEach(l=>o.push({item:x,...l,age:daysBetween(l.date,today),val:l.kg*l.pk}));return o}
+
+const EE={replay,validateEntry,datePolicy,dupCheck,rateCheck,splitTransport,normParty,similarParty,purchaseAvg,procStats,stockCover,lotAge,daysBetween};
+if(typeof module!=='undefined'&&module.exports)module.exports=EE;g.EE=EE;
+})(typeof window!=='undefined'?window:globalThis);
+
+function calc(L=E){return EE.replay(L)}
+function pools(S){const o={};for(const[x,a]of Object.entries(S.it))o[x]=a.k;for(const[x,a]of Object.entries(S.tr))o['Trade: '+x]=a.k;o['Finished ingot']=S.ing.k;o['Dross']=S.dr;o['Processed metal']=S.pm.k;o['Pellet']=S.pel.k;return o}
+const repView=()=>{const days=[7,30,'m',0][rp],P=per(days),S=C.S,T=a=>`<table>${a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+  const l7=per(7),l30=per(30),al=[],raw=Object.values(S.it).reduce((a,x)=>a+x.k,0);
+  if(l7.mi>0){const lp=dv(l7.mi-l7.mg-l7.md,l7.mi)*100;al.push(lp>9?`<span class="bad">⚠ 7 day unexplained loss ${fm(lp,1)}% – check weighing / moisture / theft</span>`:`<span class="ok">✔ Loss ${fm(lp,1)}% – OK</span>`)}
+  if(raw>8000)al.push(`<span class="wr">⚠ Raw material ${fm(raw)} kg – heavy stock, price-fall risk</span>`);
+  if([...Object.values(S.it),...Object.values(S.tr)].some(x=>x.k<-0.5)||S.pm.k<-0.5||S.ing.k<-0.5||S.pel.k<-0.5||S.dr<-0.5)al.push(`<span class="bad">ℹ Some stock is negative – a purchase/dross entry may be missing (cost taken at last price)</span>`);
+  if(l30.mp>0&&S.pel.k/(l30.mp/30)<15)al.push(`<span class="wr">⚠ Pellet will last only ${fm(S.pel.k/(l30.mp/30))} days</span>`);
+  const one={};C.R.filter(r=>r.t=='melt'&&Object.keys(r.use).length==1).forEach(r=>{const x=Object.keys(r.use)[0],o=one[x]||(one[x]={i:0,o:0});o.i+=r.inp;o.o+=r.ing});
+  const pa=dv(S.pel.v,S.pel.k);
+  return`<h2>Dashboard</h2><div class="pl">${['7 days','30 days','This month','All time'].map((l,i)=>`<button class="${rp==i?'on':''}" onclick="rp=${i};render(1)">${l}</button>`).join('')}</div>
+  ${kpi(P)}${live(P)}<h3>📒 Detailed figures</h3><div class="cd">${T([['Purchase',fm(P.bk)+' kg'],['Average purchase rate (with transport)','₹'+fm(dv(P.bv,P.bk),1)+'/kg'],
+   ['Melting input',fm(P.mi)+' kg'],['Ingot obtained',fm(P.mg)+' kg'],['Recovery',fm(dv(P.mg,P.mi)*100,1)+'%'],['Dross',fm(dv(P.md,P.mi)*100,1)+'%'],['Unexplained loss',fm(dv(P.mi-P.mg-P.md,P.mi)*100,1)+'%'],
+   ['Pellet per ton of input',fm(dv(P.mp,P.mi)*1000)+' kg'],['Ingot cost','₹'+fm(dv(P.mc,P.mg),1)+'/kg'],['Sales',fm(P.sk)+' kg'],['Average sale rate','₹'+fm(dv(P.sa,P.sk),1)+'/kg'],
+   ['Sales transport','₹'+fm(P.stt)],['Ingot sales profit','₹'+fm(P.sp)],['Dross / residue income','₹'+fm(P.di)],
+   [`<b>Total profit (all combined)</b>`,`<span class="big ${cls(P.sp+P.di+P.tp)}">₹${fm(P.sp+P.di+P.tp)}</span>`],['Profit per kg sold','₹'+fm(dv(P.sp+P.di,P.sk),2)]])}</div>
+  ${more(P)}<h3>Alerts</h3><div class="cd">${al.length?al.join('<br>'):'<small>Not enough data yet</small>'}</div>
+  <h3>Current stock</h3><div class="cd">${T([...Object.entries(S.it).filter(([x,a])=>Math.abs(a.k)>0.5).map(([x,a])=>[esc(x),`${fm(a.k)} kg · ₹${fm(dv(a.v,a.k),1)}`]),
+   ['Finished ingot',`${fm(S.ing.k)} kg · ₹${fm(dv(S.ing.v,S.ing.k),1)}`],['Dross',fm(S.dr)+' kg'],['Pellet',`${fm(S.pel.k)} kg · ₹${fm(pa,1)}`]])}</div>
+  ${Object.keys(one).length?`<h3>Recovery by item (from single-item melts)</h3><div class="cd">${T(Object.entries(one).map(([x,o])=>[esc(x),fm(dv(o.o,o.i)*100,1)+'% ('+fm(o.i)+' kg)']))}<small>Tip: melt a single item alone once a week to see its true recovery here.</small></div>`:''}
+  <h3>Buying price calculator</h3><div class="cd"><div class="g">${F('ibr','Ingot sale rate ₹/kg','number','oninput="mx()"')}${F('irc','Item recovery %','number','oninput="mx()"')}</div>${F('itg','Target profit ₹/kg ingot','number','oninput="mx()" value="3"')}
+   <div>Maximum buying rate: <span class="big" id="mxr">–</span></div><small style="color:var(--mu)">Based on your last 30 days’ average transport, pellet and costs (dross income not counted).</small></div>`};
+function per(days){const st=days=='m'?today().slice(0,8)+'01':days?ymd(Date.now()-(days-1)*864e5):'0',R=C.R.filter(r=>r.date>=st);
+ const s=(t,f)=>R.filter(r=>r.t==t).reduce((a,r)=>a+(f(r)||0),0);
+ return{bk:s('buy',r=>r.kg),bv:s('buy',r=>r.tot),bt:s('buy',r=>r.tr),ub:s('buy',r=>r.bill=='No'?r.tot:0),mi:s('melt',r=>r.inp),mg:s('melt',r=>r.ing),md:s('melt',r=>r.dr),mp:s('melt',r=>r.pel),mc:s('melt',r=>r.cost),mo:s('melt',r=>r.oth+(r.lab||0)),
+  sk:s('sell',r=>r.kg),sa:s('sell',r=>r.amt),stt:s('sell',r=>r.tr),sp:s('sell',r=>r.profit),di:s('dsell',r=>r.inc)+s('drem',r=>r.inc),
+  tin:s('buy',r=>r.tr)+s('pel',r=>r.tr)+s('tbuy',r=>r.tr),tout:s('sell',r=>r.tr)+s('tsell',r=>r.tr),tdr:s('dpro',r=>r.to+r.ti)+s('prem',r=>r.tr)+s('drem',r=>r.tr),
+  lab:s('melt',r=>r.oth+(r.lab||0))+s('drem',r=>r.oth)+s('dpro',r=>r.lab)+s('prem',r=>r.lab)+s('tbuy',r=>r.oth)+s('tsell',r=>r.oth),pc:s('melt',r=>r.pc)+s('drem',r=>r.pc)+s('prem',r=>r.pc),
+  tp:s('tsell',r=>r.profit),tk:s('tsell',r=>r.kg),ta:s('tsell',r=>r.amt),dps:s('dpro',r=>r.sent),dpb:s('dpro',r=>r.back),prk:s('prem',r=>r.kg),prg:s('prem',r=>r.got),dpc:s('dpro',r=>r.cost),own:s('prem',r=>r.own)}}
+const T2=a=>`<table>${a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+const kpi=P=>{const tt=P.sp+P.di+P.tp,ex=P.tin+P.tout+P.tdr+P.lab+P.pc;return`<div class="kp"><div><small>Total profit</small><b class="${cls(tt)}">₹${fm(tt)}</b></div><div><small>Recovery</small><b>${fm(dv(P.mg,P.mi)*100,1)}%</b></div><div><small>Trading profit</small><b class="${cls(P.tp)}">₹${fm(P.tp)}</b></div><div><small>Transport+labour+pellet</small><b>₹${fm(ex)}</b></div></div>`};
+const more=P=>{const fr=P.tin+P.tout+P.tdr,ex=fr+P.lab+P.pc,dc=P.dpc+P.own,tips=[];
+ if(P.dps>0)tips.push(`1 kg of dross gave ${fm(dv(P.prg,P.dps),2)} kg ingot obtained; process+remelt cost ₹${fm(dv(dc,P.prg),1)}/kg ingot. Compare this with the direct dross selling rate.`);
+ if(P.tk>0)tips.push(dv(P.tp,P.tk)<1?`<span class="wr">Trading margin is only ₹${fm(dv(P.tp,P.tk),2)}/kg – check transport and costs.</span>`:`Trading margin ₹${fm(dv(P.tp,P.tk),2)}/kg.`);
+ if(P.bk>0)tips.push(`Average inward transport on purchases ₹${fm(dv(P.tin,P.bk),2)}/kg; Sales transport ₹${fm(dv(P.tout,P.sk+P.tk),2)}/kg.`);
+ return`<h3>Cost details – transport, labour, pellet</h3><div class="cd">${T2([['Transport: purchase/pellet/trade (inward)','₹'+fm(P.tin)],['Transport: dross process/remelt','₹'+fm(P.tdr)],['Transport: sales (outward)','₹'+fm(P.tout)],['<b>Total transport</b>','₹'+fm(fr)],['Labour / process charges / other costs','₹'+fm(P.lab)],['Pellet cost','₹'+fm(P.pc)],['<b>Total cost</b>','₹'+fm(ex)]])}</div>
+ <h3>Dross process</h3><div class="cd">${T2([['Dross sent → returned',`${fm(P.dps)} → ${fm(P.dpb)} kg (${fm(dv(P.dpb,P.dps)*100)}%)`],['Remelt → Ingot',`${fm(P.prk)} → ${fm(P.prg)} kg (${fm(dv(P.prg,P.prk)*100)}%)`],['Ingot from dross (overall)',fm(dv(P.prg,P.dps)*100)+'%'],['Process + remelt cost','₹'+fm(dc)]])}</div>
+ <h3>Trading</h3><div class="cd">${T2([['Sales',fm(P.tk)+' kg'],['Sales amount','₹'+fm(P.ta)],['Profit',`<span class="${cls(P.tp)}">₹${fm(P.tp)}</span>`],['Profit per kg','₹'+fm(dv(P.tp,P.tk),2)]])}</div>
+ ${tips.length?`<h3>Suggestions</h3><div class="cd">${tips.join('<br>')}</div>`:''}${audit()}`};
+const live=P=>{const S=C.S,mk=Math.max(1,...Object.values(S.it).map(a=>a.k),...Object.values(S.tr).map(a=>a.k),S.ing.k,S.pm.k,S.dr,S.pel.k);
+ const sk=(l,k,s)=>`<div class="sk"><small>${l}</small><b class="${k<-0.5?'bad':''}">${fm(k)} <u>kg</u></b>${s?`<em>${s}</em>`:''}<i style="width:${Math.max(0,Math.min(100,k/mk*100))}%"></i></div>`,pr=a=>'₹'+fm(dv(a.v,a.k),1)+'/kg';
+ const tl=[...Object.entries(S.it).filter(([x,a])=>Math.abs(a.k)>0.5).map(([x,a])=>sk(esc(x),a.k,pr(a))),sk('Finished ingot',S.ing.k,pr(S.ing)),sk('Dross',S.dr),...(Math.abs(S.pm.k)>0.5?[sk('Processed metal',S.pm.k,pr(S.pm))]:[]),sk('Pellet',S.pel.k,pr(S.pel)),...Object.entries(S.tr).filter(([x,a])=>Math.abs(a.k)>0.5).map(([x,a])=>sk('Trade: '+esc(x),a.k,pr(a)))];
+ const fr=P.tin+P.tout+P.tdr,tk=P.bk+P.sk+P.tk+P.dps,bx=(l,x,s)=>`<div class="sk"><small>${l}</small><b>₹${fm(x)}</b>${s?`<em>${s}</em>`:''}</div>`;
+ return`<div class="qa">${[['buy','🛒','Purchase'],['foundry','🔥','Melting'],['sell','🚚','Sales'],['dross','♻️','Dross'],['trade','🤝','Trade']].map(([k,i,l])=>`<button onclick="cur='${k}';render()"><span>${i}</span>${l}</button>`).join('')}</div>
+ <h3>📦 Live stock</h3><div class="sg">${tl.join('')}</div>
+ <h3>🚛 Transport – for the selected period</h3><div class="sg">${bx('Inward (purchase/pellet/trade)',P.tin)}${bx('Dross process/remelt',P.tdr)}${bx('Sales (outward)',P.tout)}${bx('Total transport',fr,'₹'+fm(dv(fr,tk),2)+'/kg avg')}</div>`};
+/* ---------- AI insights: learns recovery per item from your melting history ---------- */
+const sol=(A,b)=>{const n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(M[j][i])>Math.abs(M[p][i]))p=j;[M[i],M[p]]=[M[p],M[i]];const d=M[i][i]||1e-9;for(let j=i;j<=n;j++)M[i][j]/=d;for(let k=0;k<n;k++)if(k!=i){const f=M[k][i];for(let j=i;j<=n;j++)M[k][j]-=f*M[i][j]}}return M.map(r=>r[n])};
+let LR,LD,LP,EC,SN=[];
+const MB=()=>C.R.filter(r=>r.t=='melt'&&r.inp>0).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.ts-b.ts);
+function learn(key){const B=MB(),nm=[...new Set(B.flatMap(r=>Object.keys(r.use)))];if(B.length<3||!nm.length)return null;
+ const tot=B.reduce((a,r)=>a+r.inp,0),av=tot/B.length,m=B.reduce((a,r)=>a+r[key],0)/tot,A=nm.map((_,i)=>nm.map((_,j)=>i==j?.05:0)),b=nm.map(()=>m*.05);
+ B.forEach(r=>{const w=r.inp/av,f=nm.map(x=>(r.use[x]||0)/r.inp),y=r[key]/r.inp;f.forEach((fi,i)=>{b[i]+=w*fi*y;f.forEach((fj,j)=>{A[i][j]+=w*fi*fj})})});
+ const s=sol(A,b),o={},cn={};nm.forEach((q,i)=>{o[q]=Math.max(0,s[i]);cn[q]=B.filter(r=>r.use[q]).length});
+ return{o,cn,m,pr:r=>nm.reduce((a,q)=>a+(r.use[q]||0)/r.inp*o[q],0)}}
+const g=(L,x)=>L?(L.o[x]!=null?L.o[x]:L.m):0;
+const unit=x=>{const a=C.S.it[x]||{};return a.k>0?a.v/a.k:(a.last||0)};
+function econ(){const M=MB(),S=C.S,sl=C.R.filter(r=>r.t=='sell').sort((a,b)=>a.date<b.date?1:-1),ds=C.R.filter(r=>r.t=='dsell').sort((a,b)=>a.date<b.date?1:-1),inp=M.reduce((a,r)=>a+r.inp,0),sk=sl.reduce((a,r)=>a+r.kg,0);
+ return{rate:sl[0]?sl[0].rate:0,dr:ds[0]?ds[0].rate:0,pel:S.pel.k>0?S.pel.v/S.pel.k:(S.pel.last||0),oth:dv(M.reduce((a,r)=>a+r.oth+(r.lab||0),0),inp),outF:dv(sl.reduce((a,r)=>a+r.tr,0),sk)}}
+function pred(use){const q=Object.values(use).reduce((a,b)=>a+b,0);let ing=0,dr=0,pel=0,mc=0;for(const[x,kg]of Object.entries(use)){ing+=kg*g(LR,x);dr+=kg*g(LD,x);pel+=kg*g(LP,x);mc+=kg*unit(x)}
+ const cost=mc+pel*EC.pel+q*EC.oth;return{q,ing,dr,pel,cost,profit:EC.rate?ing*(EC.rate-EC.outF)+dr*EC.dr-cost:null}}
+const score=(x,m)=>m=='r'?g(LR,x):g(LR,x)*(EC.rate-EC.outF)+g(LD,x)*EC.dr-unit(x)-g(LP,x)*EC.pel-EC.oth;
+function plan(Q,m){const use={};let left=Q;Object.keys(C.S.it).filter(x=>C.S.it[x].k>0.5).sort((a,b)=>score(b,m)-score(a,m)).forEach(x=>{const kg=Math.min(C.S.it[x].k,Q*.6,left);if(kg>=1){use[x]=Math.round(kg);left-=kg}});return use}
+const mix=u=>Object.entries(u).map(([x,k])=>`${esc(x)} ${fm(k)}`).join(' + ');
+function mixHTML(u){if(!Object.keys(u).length)return'<small>No item in stock / enter kg</small>';if(!LR)return'<small>AI needs at least 3 melting batches</small>';const p=pred(u);
+ return`<div><b>${mix(u)} kg</b></div>`+T2([['Expected ingot',`${fm(p.ing)} kg (${fm(dv(p.ing,p.q)*100,1)}%)`],['Dross / pellet',`${fm(p.dr)} / ${fm(p.pel)} kg`],['Estimated cost','₹'+fm(p.cost)],['Estimated profit',p.profit==null?'– (record one sale for the rate)':`<span class='${cls(p.profit)}'>₹${fm(p.profit)} (₹${fm(dv(p.profit,p.q),2)}/kg)</span>`]])}
+function pl(){const e=document.getElementById('pq');if(!e)return;const Q=n(e.value)||1500;$('#pl').innerHTML=['r','p'].map(m=>`<h3>${m=='r'?'🎯 For best recovery':'💰 For best profit'}</h3>`+mixHTML(plan(Q,m))).join('')}
+function sim(){if(!document.getElementById('sm0'))return;const u={};SN.forEach((x,i)=>{const k=n(v('sm'+i));if(k>0)u[x]=k});let h=mixHTML(u);
+ if(LR&&Object.keys(u).length){const q=Object.values(u).reduce((a,b)=>a+b,0),cs=r=>{const ks=new Set([...Object.keys(u),...Object.keys(r.use)]);let d=0,a=0,b=0;ks.forEach(x=>{const p=(u[x]||0)/q,s=(r.use[x]||0)/r.inp;d+=p*s;a+=p*p;b+=s*s});return d/Math.sqrt(a*b||1)};
+ h+='<h3>🔎 Most similar past melts</h3>'+MB().map(r=>[cs(r),r]).sort((a,b)=>b[0]-a[0]).slice(0,2).map(([s,r])=>`<div class='it'>${r.date.slice(5)} · ${mix(r.use)} kg<small>Recovery ${fm(r.rec*100,1)}% · similarity ${fm(s*100)}%</small></div>`).join('')}
+ $('#sm').innerHTML=h}
+const bar=(l,x,mx,t,c)=>`<div class='br'><span>${l}</span><div><i style='width:${Math.max(3,Math.min(100,x/mx*100))}%;${c?'background:'+c:''}'></i></div><b>${t}</b></div>`;
+const spark=a=>{if(a.length<2)return'';const lo=Math.min(...a),hi=Math.max(...a),r=hi-lo||1;return`<svg viewBox='0 0 100 28' width='100' height='28'><polyline fill='none' stroke='var(--ac)' stroke-width='2' points='${a.map((y,i)=>`${(i/(a.length-1)*100).toFixed(1)},${(26-(y-lo)/r*24).toFixed(1)}`).join(' ')}'/></svg>`};
+function INS(){LR=learn('ing');LD=learn('dr');LP=learn('pel');EC=econ();SN=names();const S=C.S,M=MB();
+ const rows=SN.filter(x=>unit(x)>0||(LR&&LR.o[x]!=null)).map(x=>{const r=g(LR,x),d=g(LD,x),p=g(LP,x),u=unit(x);return{x,r,d,p,u,c:LR?LR.cn[x]||0:0,mg:EC.rate?score(x,'p'):null,ec:r?(u+p*EC.pel+EC.oth-d*EC.dr)/r:0}}).sort((a,b)=>EC.rate?b.mg-a.mg:b.r-a.r);
+ const cs=[...Object.entries(S.it).map(([x,a])=>[esc(x),unit(x),a.k]),['Finished ingot',dv(S.ing.v,S.ing.k),S.ing.k],['Processed metal',dv(S.pm.v,S.pm.k),S.pm.k],['Pellet',dv(S.pel.v,S.pel.k),S.pel.k],...Object.entries(S.tr).map(([x,a])=>['Trade '+esc(x),dv(a.v,a.k),a.k])].filter(a=>a[1]>0&&a[2]>0.5).sort((a,b)=>b[1]-a[1]);
+ const ad=[];
+ if(!LR)ad.push(`🧠 AI needs at least 3 melting batches to learn (with item-wise kg in each). Right now there are ${M.length} batches. It learns automatically as you record more melts.`);
+ else{const best=[...M].sort((a,b)=>b.rec-a.rec)[0],top=rows[0],low=rows[rows.length-1];
+  ad.push(`🏆 Best batch: ${best.date.slice(5)} – ${mix(best.use)} kg → Recovery ${fm(best.rec*100,1)}%`);
+  if(rows.length>1)ad.push(EC.rate?`✅ Most profitable item: <b>${esc(top.x)}</b> (₹${fm(top.mg,1)}/kg input) · ⚠ Lowest: <b>${esc(low.x)}</b> (₹${fm(low.mg,1)})`:`✅ Highest recovery: <b>${esc(top.x)}</b> ${fm(top.r*100,1)}% · lowest: <b>${esc(low.x)}</b> ${fm(low.r*100,1)}%`);
+  rows.filter(o=>o.c<3&&o.u>0).forEach(o=>ad.push(`🧪 <b>${esc(o.x)}</b>: Little data (${o.c} batches) – add 15-20% in the next batch to test it`));
+  M.slice(-20).forEach(r=>{const d=r.rec-LR.pr(r);if(d<-0.02)ad.push(`⚠ ${r.date.slice(5)}: Recovery ${fm(r.rec*100,1)}% – expected (${fm(LR.pr(r)*100,1)}%) which is ${fm(-d*100,1)} points lower. Check weighing / moisture / material`);if(LP&&r.pel>LP.pr(r)*r.inp*1.25)ad.push(`🔥 ${r.date.slice(5)}: Pellet used more than expected`)});
+  const u=plan(1500,'p');if(Object.keys(u).length)ad.push(`📋 Suggestion for 1500 kg from today’s stock: <b>${mix(u)} kg</b>`)}
+ const tr={};C.R.filter(r=>r.t=='buy').forEach(r=>(tr[r.item]=tr[r.item]||[]).push(r.land));
+ const rb=M.slice(-12);
+ return`<h2>💡 Insights (AI advice)</h2><div class='ai'><b>🧠 AI what it learned: ${M.length} batches, ${fm(M.reduce((a,r)=>a+r.inp,0))} kg Melting</b>${ad.slice(0,9).map(x=>`<div>${x}</div>`).join('')}</div>${extra()}
+ <h3>💰 Stock cost ranking (₹/kg) – dearest to cheapest</h3><div class='cd'>${cs.length?cs.map((a,i)=>bar(a[0],a[1],cs[0][1],'₹'+fm(a[1],1)+(i==0&&cs.length>1?' 🔺':i==cs.length-1&&cs.length>1?' 🔻':''),i==0&&cs.length>1?'var(--bad)':i==cs.length-1&&cs.length>1?'var(--ok)':'')).join(''):'<small>No stock</small>'}</div>
+ <h3>📈 Purchase rate trend (landed ₹/kg)</h3><div class='cd'>${Object.keys(tr).length?Object.entries(tr).map(([x,a])=>{a=a.slice(-30);const av=a.reduce((p,q)=>p+q,0)/a.length,l=a[a.length-1];return`<div class='sp'><span><b>${esc(x)}</b><br><small>Low ₹${fm(Math.min(...a),1)} · avg ₹${fm(av,1)} · High ₹${fm(Math.max(...a),1)}<br>Last ₹${fm(l,1)} ${l>av*1.03?'<span class=bad>▲ above average</span>':l<av*.97?'<span class=ok>▼ below average</span>':''}</small></span>${spark(a)}</div>`}).join(''):'<small>Record purchases</small>'}</div>
+ <h3>🔥 Batch recovery: actual (AI expected)</h3><div class='cd'>${rb.length?rb.map(r=>{const p=LR?LR.pr(r):null;return bar(r.date.slice(5).split('-').reverse().join('/'),r.rec,1,fm(r.rec*100,1)+'%'+(p!=null?` (${fm(p*100,1)})`:''),p!=null&&r.rec-p<-0.02?'var(--bad)':'')}).join(''):'<small>Record melts</small>'}</div>
+ <h3>🧬 Learned performance of each item</h3><div class='cd'><table class='tb'><tr><td></td><td><small>Recovery</small></td><td><small>Cost/kg ingot</small></td><td><small>Margin</small></td><td><small>batches</small></td></tr>${rows.map(o=>`<tr><td>${esc(o.x)}</td><td>${fm(o.r*100,1)}%</td><td>₹${fm(o.ec,1)}</td><td class='${o.mg==null?'':cls(o.mg)}'>${o.mg==null?'–':'₹'+fm(o.mg,1)}</td><td>${o.c}${o.c<3?' ⚠':''}</td></tr>`).join('')}</table><small style='color:var(--mu)'>Margin = ₹ per kg input (ingot rate ₹${fm(EC.rate,1)}, less transport, pellet, costs). ⚠ = little data.</small></div>
+ <h3>📋 Suggested mix (from your stock)</h3><div class='cd'><label>How many kg to melt<input id='pq' type='number' inputmode='decimal' value='1500' oninput='pl()'></label><div id='pl'></div><small style='color:var(--mu)'>No single item exceeds 60%, to stay within the learned range.</small></div>
+ <h3>🧪 Mix calculator – estimate before melting</h3><div class='cd'><div class='g'>${SN.map((x,i)=>F('sm'+i,esc(x)+' kg','number','oninput="sim()"')).join('')}</div><div id='sm'></div></div>`}
+function extra(){const R=C.R,M=MB(),S=C.S,out=[],now=today(),d30=ymd(Date.now()-29*864e5),buys=R.filter(r=>r.t=='buy'),M30=M.filter(r=>r.date>=d30);
+ /* 1 cost structure per kg of ingot (last 30 days) */
+ const ing=M30.reduce((a,r)=>a+r.ing,0);let box='';
+ if(ing>0){const mat=M30.reduce((a,r)=>a+r.cost-r.pc-r.oth-(r.lab||0),0),pel=M30.reduce((a,r)=>a+r.pc,0),lab=M30.reduce((a,r)=>a+(r.lab||0),0),oth=M30.reduce((a,r)=>a+r.oth,0),tot=mat+pel+lab+oth,dr=R.filter(r=>r.t=='dsell'&&r.date>=d30).reduce((a,r)=>a+r.inc,0);
+  box+=`<h3>🧮 Where the money goes (₹ per kg of ingot, last 30 days)</h3><div class='cd'>${[['Raw material',mat,'var(--ac)'],['Pellet',pel,'#8e44ad'],['Labour',lab,'#16a085'],['Other',oth,'#7f8c8d']].map(([l,x,c])=>bar(l,x,tot,'₹'+fm(x/ing,1)+' ('+fm(x/tot*100)+'%)',c)).join('')}<small style='color:var(--mu)'>Total ₹${fm(tot/ing,1)}/kg ingot. Dross sold in this period: ₹${fm(dr)} (not deducted above).</small></div>`;
+  const hf=M.filter(r=>r.date<d30).slice(-30),pl0=hf.reduce((a,r)=>a+r.inp,0),lb0=hf.reduce((a,r)=>a+(r.lab||0),0),lbi=M30.reduce((a,r)=>a+r.inp,0),lb1=M30.reduce((a,r)=>a+(r.lab||0),0);
+  if(pl0>0&&lbi>0&&lb1/lbi>lb0/pl0*1.15)out.push(`👷 Labour cost rose to ₹${fm(lb1/lbi,2)}/kg input from ₹${fm(lb0/pl0,2)}/kg earlier — check the rate being paid.`)}
+ /* 2 party price comparison per item */
+ const by={};buys.forEach(r=>{const o=((by[r.item]=by[r.item]||{})[r.party]=by[r.item][r.party]||{k:0,a:0,n:0});o.k+=r.kg;o.a+=r.kg*r.rate;o.n++});
+ let pc='';Object.entries(by).forEach(([it,ps])=>{const L=Object.entries(ps).map(([p,o])=>({p,r:o.a/o.k,k:o.k,n:o.n})),ak=L.reduce((a,o)=>a+o.k,0),av=L.reduce((a,o)=>a+o.r*o.k,0)/ak;if(L.length<2)return;L.sort((a,b)=>a.r-b.r);
+  pc+=`<div class='sp'><span><b>${esc(it)}</b> (avg ₹${fm(av,1)})<br><small>Cheapest: ${esc(L[0].p)} ₹${fm(L[0].r,1)} · Dearest: ${esc(L[L.length-1].p)} ₹${fm(L[L.length-1].r,1)}</small></span></div>`;
+  if(L[L.length-1].r>av*1.04&&L[L.length-1].n>=2)out.push(`🤝 ${esc(L[L.length-1].p)} sells ${esc(it)} ₹${fm(L[L.length-1].r-av,1)}/kg above average — negotiate or buy from ${esc(L[0].p)}.`)});
+ if(pc)box+=`<h3>🤝 Party price comparison</h3><div class='cd'>${pc}</div>`;
+ /* 3 stock cover */
+ const days=Math.max(1,(Date.now()-new Date(d30))/864e5),rawK=Object.values(S.it).reduce((a,x)=>a+Math.max(0,x.k),0),useD=M30.reduce((a,r)=>a+r.inp,0)/Math.min(30,days);
+ if(useD>0){const cv=rawK/useD;out.push(cv>10?`📦 Raw material cover is ${fm(cv,1)} days of melting — stock is heavy, slow down buying.`:cv<2?`📦 Raw material cover is only ${fm(cv,1)} days — buy more.`:`📦 Raw material cover: ${fm(cv,1)} days of melting.`)}
+ /* 4 dross route: process+remelt vs sell */
+ const dps=R.filter(r=>r.t=='dpro').reduce((a,r)=>a+r.sent,0),dpb=R.filter(r=>r.t=='dpro').reduce((a,r)=>a+r.back,0),prk=R.filter(r=>r.t=='prem').reduce((a,r)=>a+r.kg,0),prg=R.filter(r=>r.t=='prem').reduce((a,r)=>a+r.got,0),cst=R.filter(r=>r.t=='dpro'||r.t=='prem').reduce((a,r)=>a+(r.t=='dpro'?r.cost:r.own),0);
+ if(dps>0&&prk>0&&EC.rate){const y=dv(dpb,dps)*dv(prg,prk),cpk=cst/dps,v=y*(EC.rate-EC.outF)-cpk;box+=`<h3>♻️ Dross: process or sell?</h3><div class='cd'>1 kg dross → ${fm(y,2)} kg ingot, process+remelt cost ₹${fm(cpk,1)}/kg dross.<br>Process route value ₹${fm(v,1)}/kg vs selling dross ₹${fm(EC.dr,1)}/kg → <b class='${v>EC.dr?'ok':'bad'}'>${v>EC.dr?'PROCESS & REMELT':'SELL DIRECT'}</b> (gain ₹${fm(Math.abs(v-EC.dr),1)}/kg)</div>`;out.push(`♻️ Dross: ${v>EC.dr?'processing + remelting':'selling directly'} earns ₹${fm(Math.abs(v-EC.dr),1)}/kg more.`)}
+ /* 5 recovery drift + best day/mix */
+ if(LR&&M.length>=8){const a=M.slice(-5),b=M.slice(-15,-5),ra=a.reduce((s,r)=>s+r.ing,0)/a.reduce((s,r)=>s+r.inp,0),rb=b.reduce((s,r)=>s+r.ing,0)/b.reduce((s,r)=>s+r.inp,0);if(ra<rb-0.015)out.push(`📉 Last 5 batches recover ${fm(ra*100,1)}% vs ${fm(rb*100,1)}% before — check scrap quality, furnace, or weighing.`);else if(ra>rb+0.015)out.push(`📈 Recovery is improving: ${fm(ra*100,1)}% in the last 5 batches vs ${fm(rb*100,1)}%.`)}
+ /* 6 inbound transport & price spikes */
+ const bk=buys.filter(r=>r.date>=d30),bkk=bk.reduce((a,r)=>a+r.kg,0);if(bkk>0){const pk=bk.reduce((a,r)=>a+r.tr,0)/bkk;if(pk>0)out.push(`🚚 Inbound transport averages ₹${fm(pk,2)}/kg purchased (${fm(dv(pk,bk.reduce((a,r)=>a+r.kg*r.rate,0)/bkk)*100,1)}% of price).`)}
+ return `<div class='ai'><b>🔎 Smart findings</b>${out.length?out.map(x=>`<div>${x}</div>`).join(''):'<div>Keep entering data — findings appear automatically.</div>'}</div>`+box}
+
+function mx(){const p=per(30),br=n(v('ibr')),rc=n(v('irc'))/100,tg=n(v('itg'));
+ const out=dv(p.stt,p.sk),inn=dv(p.bt,p.bk),oth=dv(p.mo,p.mi),pk=p.mi?dv(p.mp,p.mi):0.11,pa=dv(C.S.pel.v,C.S.pel.k);
+ $('#mxr').textContent=br&&rc?'₹'+fm(rc*(br-out-tg)-oth-pk*pa-inn,1)+'/kg':'–'}
+
+/* ---- DB rows -> engine events ---- */
+const DK2=['Send for processing','Remelt processed metal','Remelt dross directly','Sell dross'],KN=k=>k=='Sent for processing'?DK2[0]:k=='Remelt'?DK2[1]:k,TD=['Buy','Sell'],tsOf=r=>Date.parse(r.created_at)||Date.now();
+const iN=id=>(IT.find(i=>i.id==id)||{}).name||'?',pN=id=>(PT.find(p=>p.id==id)||{}).name||'';
+const evP=r=>({id:r.id,t:'buy',date:r.date,ts:tsOf(r),party:pN(r.party_id),item:iN(r.item_id),kg:n(r.kg),rate:n(r.rate),tr:n(r.transport)});
+const evE=r=>{const d=r.data||{},b={id:r.id,date:r.date,ts:tsOf(r)};
+ if(r.module=='pellet')return{...b,t:'pel',kg:n(d.kg),rate:n(d.rate),tr:n(d.tr)};
+ if(r.module=='foundry')return{...b,t:'melt',use:d.use||{},pel:n(d.pel),ing:n(d.ing),dr:n(d.dr),oth:n(d.oth),lab:n(d.labr)*Object.values(d.use||{}).reduce((a,x)=>a+n(x),0)};
+ if(r.module=='dross'){const kd=KN(d.kind);return kd==DK2[0]?{...b,t:'dpro',sent:n(d.kg),back:n(d.back),lab:n(d.chg)*n(d.kg),to:n(d.tr),ti:0}:kd==DK2[1]?{...b,t:'prem',kg:n(d.kg),got:n(d.back),pel:n(d.pel),lab:n(d.chg)*n(d.kg),tr:n(d.tr)}:kd==DK2[2]?{...b,t:'drem',kg:n(d.kg),got:n(d.back),pel:n(d.pel),oth:n(d.chg)*n(d.kg),tr:n(d.tr),res:n(d.res),rr:n(d.rr)}:{...b,t:'dsell',kg:n(d.kg),rate:n(d.rate)}}
+ if(r.module=='sell')return{...b,t:'sell',buyer:d.buyer||'',kg:n(d.kg),rate:n(d.rate),tr:n(d.tr)};
+ return{...b,t:d.dir==TD[0]?'tbuy':'tsell',party:d.party||'',item:d.item||'',kg:n(d.kg),rate:n(d.rate),tr:n(d.tr),oth:n(d.oth),bill:''}};
+
+/* ---- dross: three routes ---- */
+let dk=DK2[0];
+const DF={};
+DF[DK2[0]]=[['kg','Dross kg sent for processing'],['back','Processed metal returned kg'],['chg','Process charge ₹ per kg of dross'],['tr','Transport ₹ (total, going + back)']];
+DF[DK2[1]]=[['kg','Processed metal remelted kg'],['back','Ingot obtained kg'],['pel','Pellet used kg'],['chg','Labour ₹ per kg remelted'],['tr','Transport ₹ (total)']];
+DF[DK2[2]]=[['kg','Dross remelted kg'],['back','Ingot obtained kg'],['pel','Pellet used kg'],['chg','Labour ₹ per kg of dross'],['tr','Transport ₹ (total, if any)'],['res','Residue left kg (optional)'],['rr','Residue rate ₹/kg (optional)']];
+DF[DK2[3]]=[['kg','Dross sold kg'],['rate','Sale rate ₹/kg']];
+const ROUTE=()=>`<h3>What do you want to do with the dross?</h3><div class="pl">${[[0,'1a · Send for processing'],[1,'1b · Melt processed metal'],[2,'2 · Remelt directly'],[3,'3 · Sell directly']].map(([i,l])=>`<button class="${dk==DK2[i]?'on':''}" onclick="dk=DK2[${i}];ed=null;render()">${l}</button>`).join('')}</div><small>Route 1: process first (1a), then melt the returned metal (1b) · Route 2: melt the dross yourself · Route 3: sell the dross as it is.</small>`;
+/* ---- stock shown while entering ---- */
+function liveStk(){if(!P||!canEdit())return;const m=cur,mp=[];if(m=='buy'){const it=IT.find(i=>i.id==v('it'));if(it)mp.push(['kg',it.name,1])}
+ if(m=='pellet')mp.push(['kg','Pellet',1]);if(m=='sell')mp.push(['kg','Finished ingot',-1]);if(m=='trade'&&v('item').trim())mp.push(['kg','Trade: '+v('item').trim(),v('dir')=='Buy'?1:-1]);
+ if(m=='foundry'){document.querySelectorAll('.um').forEach(e=>mp.push([e.id,e.dataset.n,-1]));mp.push(['pel','Pellet',-1])}
+ if(m=='dross'){mp.push(['kg',dk==DK2[1]?'Processed metal':'Dross',-1]);if(dk==DK2[1]||dk==DK2[2])mp.push(['pel','Pellet',-1])}
+ const own=ed&&(m=='buy'?ed.party_id:ed.module==m)?kgOf(m=='buy'?evP(ed):evE(ed)):{};document.querySelectorAll('.fh').forEach(x=>x.remove());
+ mp.forEach(([id,k,s])=>{const el=document.getElementById(id);if(!el||(!adm()&&k=='Finished ingot'))return;const c=(STK[k]||0)-(own[k]||0),q=n(el.value),a=c+s*q;
+  el.insertAdjacentHTML('beforebegin',`<div class="fh">📦 In stock: <b class="${c<-0.5?'bad':''}">${fm(c,1)} kg</b>${q?` → after this entry: <b class="${a<-0.5?'bad':'ok'}">${fm(a,1)} kg</b>`:''}</div>`)})}
+document.addEventListener('input',liveStk);document.addEventListener('change',liveStk);
+/* ---- purchase averages: separate from stock cost (only purchases made inside each window) ---- */
+const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+const bw=(d,off,it)=>{const hi=ymd(Date.now()-off*864e5),lo=ymd(Date.now()-(off+d-1)*864e5);return E.filter(e=>e.t=='buy'&&(!it||e.item==it)&&e.date>=lo&&e.date<=hi)};
+const bs=a=>{const k=a.reduce((s,e)=>s+e.kg,0);return{k,n:a.length,r:dv(a.reduce((s,e)=>s+e.kg*e.rate,0),k),l:dv(a.reduce((s,e)=>s+e.kg*e.rate+e.tr,0),k)}};
+function avgView(){const B=E.filter(e=>e.t=='buy'),items=[...new Set(B.map(e=>e.item))];
+ if(!items.length)return'<h2>📈 Purchase averages</h2><div class="cd"><small>Record purchases to see weekly, 15-day, monthly and 3-month averages.</small></div>';
+ const W=[[7,'Last 7 days'],[15,'Last 15 days'],[30,'Last 30 days'],[90,'Last 3 months']];
+ const card=(t,it)=>`<h3>${t}</h3><div class="cd"><table><tr><td><small>Period</small></td><td><small>Bought</small></td><td><small>Avg rate</small></td><td><small>vs previous</small></td></tr>${W.map(([d,l])=>{const c=bs(bw(d,0,it)),p=bs(bw(d,d,it)),ch=c.k&&p.k?(c.r/p.r-1)*100:null;return`<tr><td style="text-align:left;font-weight:400">${l}</td><td style="text-align:right;font-weight:400">${fm(c.k)} kg<br><small>${c.n} buys</small></td><td>₹${fm(c.r,2)}<br><small>landed ₹${fm(c.l,2)}</small></td><td>${ch==null?'–':`<span class="${ch>0?'bad':'ok'}">${ch>0?'▲':'▼'} ${fm(Math.abs(ch),1)}%</span>`}</td></tr>`}).join('')}</table></div>`;
+ const top=items.map(x=>[x,B.filter(e=>e.item==x).reduce((s,e)=>s+e.kg,0)]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(a=>a[0]);
+ const mon=()=>{const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x},wk=[];
+ for(let i=0;i<8;i++){const s=mon();s.setDate(s.getDate()-7*i);const e=new Date(s);e.setDate(e.getDate()+6);wk.push([iso(s),iso(e)])}
+ return`<h2>📈 Purchase averages</h2><small style='color:var(--mu)'>Each figure uses only purchases made in that period (weighted by kg), so old stock does not mix in. Landed = with transport. “vs previous” compares with the period just before.</small>`+card('All items together',null)+items.map(x=>card(esc(x),x)).join('')
+  +`<h3>Week by week (Monday to Sunday) – average rate ₹/kg</h3><div class="cd"><table><tr><td><small>Week of</small></td>${top.map(x=>`<td><small>${esc(x)}</small></td>`).join('')}</tr>${wk.map(([a,b],i)=>`<tr><td style="text-align:left;font-weight:400">${a.slice(5).split('-').reverse().join('/')}${i?'':' <small>(this)</small>'}</td>${top.map(x=>{const c=bs(B.filter(e=>e.item==x&&e.date>=a&&e.date<=b));return`<td>${c.k?'₹'+fm(c.r,1)+'<br><small>'+fm(c.k)+' kg</small>':'–'}</td>`}).join('')}</tr>`).join('')}</table></div>`}
+
+async function fetchAll(tb){let o=[],f=0;for(;;){const{data,error}=await SB.from(tb).select('*').eq('deleted',false).order('id').range(f,f+999);if(error)throw new Error('Could not load data. Check internet and open again.');o=o.concat(data);if(data.length<1000)break;f+=1000}return o}
+let STK={};
+async function loadStk(){if(!canEdit()){STK={};return}const{data,error}=await SB.rpc('stock_kg');if(error)throw new Error('Could not load stock. '+error.message);STK={};(data||[]).forEach(r=>STK[r.pool]=+r.kg)}
+const kgOf=e=>e?pools(calc([e]).S):{};
+async function loadData(){const[a,b]=await Promise.all([fetchAll('purchases'),fetchAll('entries')]);E=[...a.map(evP),...b.map(evE)];C=calc();return C}
+/* would this change make stock negative on any PAST day? */
+async function dips(id,ne){await loadData();const key=i=>i.id+'|'+i.pool,was=new Set(C.allIssues.map(key));return calc(E.filter(e=>e.id!==id).concat(ne?[ne]:[])).allIssues.filter(i=>i.short>0.5&&!was.has(key(i))).slice(0,3)}
+async function chk(tb,row){await loadStk();const ne=tb=='purchases'?evP(row):evE(row);if(ed&&ed.created_at)ne.ts=tsOf(ed);
+ const ok=EE.validateEntry(ne);if(!ok.ok){toast(ok.why);return false}if(ok.warn.length&&!confirm(ok.warn.join('\n')+'\n\nSave anyway?'))return false;
+ const od=ed&&ed.id===row.id?kgOf(tb=='purchases'?evP(ed):evE(ed)):{},nd=kgOf(ne),ks=[...new Set([...Object.keys(od),...Object.keys(nd)])],see=k=>adm()||!(k=='Finished ingot'||k.startsWith('Trade: '));
+ let bad=ks.filter(see).map(k=>[k,(STK[k]||0)-(od[k]||0)+(nd[k]||0),(nd[k]||0)-(od[k]||0)]).filter(a=>a[1]<-0.5&&a[2]<-0.01).map(a=>`<b>${esc(a[0])}</b> – ${fm(-a[1],1)} kg short`);
+ if(!bad.length&&adm())bad=(await dips(row.id,ne)).map(i=>`<b>${esc(i.pool)}</b> – ${fm(i.short,1)} kg short on ${dm(i.date)}`);
+ if(!bad.length)return true;document.querySelectorAll('.wn').forEach(x=>x.remove());$('#app').insertAdjacentHTML('afterbegin',`<div class="wn">⚠ Stock is short: ${bad.join(', ')}.<br>First record that stock (purchase / pellet / melting), then save this entry.</div>`);scrollTo(0,0);return false}
+V.home=async()=>{await loadData();const{count}=await SB.from('profiles').select('id',{count:'exact',head:true}).eq('active',false);return(count?`<div class="wn">🔔 ${count} user(s) waiting for your approval. <a href="#" onclick="cur='users';render();return false">Open Users</a></div>`:'')+(await priceCard())+repView()+lotView()};
+const lotView=()=>{const L=Object.entries(C.S.it).map(([x,a])=>[x,a,a.lots.filter(l=>l.kg>0.5)]).filter(a=>a[2].length);return L.length?`<h3>🏭 Scrap in yard, lot by lot (FIFO: oldest is melted first)</h3>`+L.map(([x,a,ls])=>`<div class="cd"><b>${esc(x)}</b>: ${fm(a.k,1)} kg · ₹${fm(a.v)} · ₹${fm(dv(a.v,a.k),2)}/kg${ls.map(l=>`<div class="it">${dm(l.date)} · ${esc(l.party||'')} · ${fm(l.kg,1)} kg left @ ₹${fm(l.pk,2)} = ₹${fm(l.kg*l.pk)}</div>`).join('')}</div>`).join(''):''};
+V.ins=async()=>{await loadData();return INS()};
+V.avg=async()=>{await loadData();return avgView()};
+FD.sell=[['buyer','Buyer / vehicle no.','text'],['kg','Weight kg'],['rate','Rate ₹/kg'],['tr','Transport ₹']];
+FD.trade=[['dir','Type','sel',TD],['party','Party / company','text'],['item','Item (UBC/Turning/Ingot)','text'],['kg','Weight kg'],['rate','Rate ₹/kg'],['tr','Transport ₹'],['oth','Other cost ₹ (commission/labour)']];
+TT.sell='🚚 Ingot sales';TT.trade='🤝 Trading (direct deals)';
+const sm=(m,d)=>m=='sell'?`${esc(d.buyer||'')} ${fm(d.kg)} kg @ ₹${fm(d.rate,2)} · Transport ₹${fm(d.tr)}`:m=='trade'?`${esc(d.dir)} · ${esc(d.party||'')} · ${esc(d.item||'')} ${fm(d.kg)} kg @ ₹${fm(d.rate,2)} · Transport ₹${fm(d.tr)} · other cost ₹${fm(d.oth)}`:sm0(m,d);
+
+
+/* ---- party history + smart rate hint at purchase entry ---- */
+let HIST=[],IAVG=null;
+async function loadHist(){const box=$('#hist');if(!box)return;const p=PT.find(x=>x.code==v('pt').split(' · ')[0].trim());
+ if(!p){box.innerHTML='';HIST=[];IAVG=null;hint();return}
+ const[a,b]=await Promise.all([SB.rpc('party_recent',{p:p.id}),SB.rpc('item_avg',{it:+v('it')||0})]);HIST=a.data||[];IAVG=b.data;
+ box.innerHTML=HIST.length?`<div class="sub"><b>${esc(p.name)} (${esc(p.code)}) – last ${HIST.length} purchases</b><table>${HIST.map(r=>`<tr><td>${dm(r.date)}<br><small>${esc(r.item)}</small></td><td>${fm(r.kg)} kg</td><td>₹${fm(r.rate,2)}/kg</td><td>₹${fm(r.transport)}</td></tr>`).join('')}</table><small>Columns: date/item · weight · rate · transport</small></div>`:`<div class="sub">First purchase from ${esc(p.name)} – no history yet.</div>`;hint()}
+function hint(){const el=$('#hint');if(!el)return;const r=n(v('rt')),it=(IT.find(i=>i.id==v('it'))||{}).name,last=HIST.find(x=>x.item==it);let m='';
+ if(last)m+=`Last ${esc(it)} from this party: <b>₹${fm(last.rate,2)}</b> (${dm(last.date)}). `;if(IAVG)m+=`30-day average${P.role=='ext'?' of your own purchases':''}: <b>₹${fm(IAVG,2)}</b>. `;
+ if(r&&last&&r>last.rate*1.05)m+=`<br><b class="bad">⚠ ${fm((r/last.rate-1)*100,1)}% above this party’s last rate.</b>`;else if(r&&IAVG&&r>IAVG*1.05)m+=`<br><b class="bad">⚠ ${fm((r/IAVG-1)*100,1)}% above the 30-day average.</b>`;
+ el.innerHTML=m}
+
+
+/* ---------- PRICES: LME / USD-INR / NALCO, learning from your own data. Weekends and holidays are skipped (trading-day clock). ---------- */
+/* Price intelligence v3: NALCO announces before that evening's LME close, so the announcement day's own close is never used to explain it.
+   Price intelligence v2. Clock = trading days of the LME series (weekends and holidays are skipped).
+   NALCO only changes on revision days; its level is carried forward between revisions. */
+(function(root){
+const iso=t=>new Date(t).toISOString().slice(0,10),T=d=>Date.parse(d+'T00:00:00Z');
+function asof(pts,d){let lo=0,hi=pts.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(pts[m].d<=d){r=m;lo=m+1}else hi=m-1}return r<0?null:pts[r].v}
+const srt=a=>a.filter(p=>p&&p.v>0).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
+function stats(x,y){const n=x.length;if(n<3)return null;const mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,syy=0,sxy=0;
+ for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;syy+=(y[i]-my)**2;sxy+=(x[i]-mx)*(y[i]-my)}
+ if(sxx<=0||syy<=0)return null;const beta=sxy/sxx,r=sxy/Math.sqrt(sxx*syy);let se=0;for(let i=0;i<n;i++)se+=(y[i]-my-beta*(x[i]-mx))**2;
+ return{n,beta,r,sd:Math.sqrt(se/Math.max(1,n-2))}}
+/* LME in rupees per kg if USD/INR is available, else USD per tonne. All as clock-aligned array. */
+function clockOf(raw){const lme=srt(raw.lme||[]),fx=srt(raw.fx||[]);const clock=lme.map(p=>p.d);
+ const lv=lme.map(p=>{if(!fx.length)return p.v;const f=asof(fx,p.d);return f?p.v*f/1000:null});return{clock,lme:lv,inr:fx.length>0}}
+function onClock(pts,clock){const s=srt(pts);return clock.map(d=>asof(s,d))}
+/* generic lead-lag, lag counted in trading days */
+function leadLag(src,dst,maxLag,win){maxLag=maxLag==null?8:maxLag;win=win||4;let best=null;
+ for(let L=0;L<=maxLag;L++){const x=[],y=[];
+  for(let t=win;t+L<dst.length;t++){const a=src[t],b=src[t-win],c=dst[t+L],d=dst[t+L-win];
+   if(a&&b&&c&&d){x.push(Math.log(a/b));y.push(Math.log(c/d))}}
+  const s=stats(x,y);if(!s)continue;s.lag=L;s.nEff=Math.floor(s.n/win);if(!best||Math.abs(s.r)>Math.abs(best.r))best=s}
+ return best}
+function grade(s){if(!s)return{k:'none',t:'No result: not enough data'};
+ if(s.nEff<12)return{k:'low',t:'Too little data ('+s.nEff+' independent periods, needs at least 12)'};
+ if(Math.abs(s.r)<0.3)return{k:'low',t:'No clear link in your data (r='+s.r.toFixed(2)+')'};
+ if(Math.abs(s.r)<0.6)return{k:'mid',t:'Weak to medium link (r='+s.r.toFixed(2)+')'};
+ return{k:'high',t:'Strong link (r='+s.r.toFixed(2)+')'}}
+/* last LME close NALCO could have known: trading day before the announcement day (announcement = last trading day before the effective date) */
+function pricedIdx(clock,e){let k=-1;for(let i=0;i<clock.length;i++){if(clock[i]<e)k=i;else break}return k-1}
+/* NALCO revision model: % move of NALCO at a revision vs LME change over the N trading days before it */
+function revisionModel(raw,opt){opt=opt||{};const C=clockOf(raw),nal=srt(raw.nalco||[]);if(C.clock.length<15||nal.length<4)return null;
+ const rev=[];for(let i=1;i<nal.length;i++){const e=nal[i].d,p=nal[i-1].v,ch=nal[i].v/p-1;if(Math.abs(ch)<1e-9||(T(e)-T(nal[i-1].d))>25*864e5)continue;rev.push({e,p,pct:ch*100,rs:nal[i].v-p})}
+ /* index of last clock day strictly before the effective date */
+ const before=e=>pricedIdx(C.clock,e);
+ let best=null;const tab=[];
+ for(let N=2;N<=8;N++){const xs=[],ys=[];
+  for(const r of rev){const k=before(r.e);if(k-N<0||!C.lme[k]||!C.lme[k-N])continue;xs.push((C.lme[k]/C.lme[k-N]-1)*100);ys.push(r.pct)}
+  if(xs.length<6)continue;let sxy=0,sxx=0,syy=0;xs.forEach((x,i)=>{sxy+=x*ys[i];sxx+=x*x;syy+=ys[i]*ys[i]});
+  const beta=sxy/sxx,r=sxy/Math.sqrt(sxx*syy);let se=0,hit=0,tot=0;xs.forEach((x,i)=>{se+=(ys[i]-beta*x)**2;if(Math.abs(x)>0.3){tot++;if((x>0)==(ys[i]>0))hit++}});
+  const m={N,n:xs.length,beta,r,r2:r*r,sd:Math.sqrt(se/xs.length),hit,tot};tab.push(m);if(!best||m.r2>best.r2)best=m}
+ if(!best)return null;
+ /* timing: chance of a revision on each trading day, by trading days since the previous revision (effective dates) */
+ const idx=d=>{let k=-1;for(let i=0;i<C.clock.length;i++){if(C.clock[i]<=d)k=i;else break}return k};
+ const revDays=nal.map(p=>idx(p.d)),isRev=new Set(revDays.slice(1));const ageStat={};
+ for(let i=1;i<nal.length;i++){const a=idx(nal[i-1].d),b=idx(nal[i].d);if(a<0||b<0||b-a>12||(T(nal[i].d)-T(nal[i-1].d))>25*864e5)continue;
+  for(let t=a+1;t<=b;t++){const g=Math.min(t-a,7),c=ageStat[g]||(ageStat[g]={n:0,k:0});c.n++;if(t===b)c.k++}}
+ const gaps=[];for(let i=1;i<revDays.length;i++){const g=revDays[i]-revDays[i-1];if(g>0&&g<=12)gaps.push(g)}gaps.sort((a,b)=>a-b);
+ const wd=[0,0,0,0,0,0,0];rev.forEach(r=>wd[new Date(r.e+'T00:00:00Z').getUTCDay()]++);
+ return{best,tab,n:rev.length,ageStat,medianGap:gaps.length?gaps[gaps.length>>1]:null,weekdays:wd,inr:C.inr,clock:C.clock,lme:C.lme,lastNalco:nal[nal.length-1],lastRevIdx:idx(nal[nal.length-1].d)}}
+/* today's signal: only the LME move that NALCO has not priced yet counts (closes after the one its last revision was based on, at most N days) */
+function signal(raw,M){M=M||revisionModel(raw);if(!M)return null;const L=M.lme,k=L.length-1,N=M.best.N,e=M.lastNalco.d;
+ const bi=pricedIdx(M.clock,e);
+ const steps=Math.min(N,k-bi);if(steps<1||!L[k]||!L[k-steps])return{x:0,steps:0,N,pct:0,lo:0,hi:0,rs:0,rsLo:0,rsHi:0,level:M.lastNalco.v,age:k-M.lastRevIdx,pNext:null,date:M.clock[k],fresh:true};
+ const x=(L[k]/L[k-steps]-1)*100,pct=M.best.beta*x,sd=1.6*M.best.sd,lvl=M.lastNalco.v,age=k-M.lastRevIdx,ag=M.ageStat[Math.min(Math.max(age+1,1),7)];
+ return{x,steps,N,pct,lo:pct-sd,hi:pct+sd,rs:pct*lvl/100,rsLo:(pct-sd)*lvl/100,rsHi:(pct+sd)*lvl/100,level:lvl,age,pNext:ag&&ag.n>=4?ag.k/ag.n:null,date:M.clock[k]}}
+function predict(s,pct){const e=s.beta*pct,sd=s.sd*100;return{pct:e,lo:e-sd,hi:e+sd,lag:s.lag}}
+const PAIRS=[['nalco','ubc','NALCO → your UBC buying rate'],['nalco','ing','NALCO → your ingot selling rate'],['lme','ubc','LME → your UBC buying rate']];
+function analyse(raw,opt){opt=opt||{};const C=clockOf(raw);if(C.clock.length<10)return{pairs:[],days:C.clock.length,inr:C.inr,model:null,signal:null};
+ const D={lme:C.lme,nalco:onClock(raw.nalco||[],C.clock),ubc:onClock(raw.ubc||[],C.clock),ing:onClock(raw.ing||[],C.clock)};
+ const pairs=PAIRS.filter(([a,b])=>(raw[a]||[]).length&&(raw[b]||[]).length).map(([a,b,label])=>{const s=leadLag(D[a],D[b],opt.maxLag,opt.win||4);return{src:a,dst:b,label,s,g:grade(s)}});
+ const model=revisionModel(raw),sig=model?signal(raw,model):null;
+ return{pairs,days:C.clock.length,inr:C.inr,model,signal:sig}}
+const api={stats,leadLag,predict,grade,analyse,revisionModel,signal,clockOf,asof};
+if(typeof module!=='undefined')module.exports=api;else root.PI=api})(this);
+
+let MP=[],PITEM=null;
+const MPQ=async()=>{const{data}=await SB.from('market_prices').select('*').gte('at',ymd(Date.now()-400*864e5)).order('at',{ascending:false}).limit(1000);MP=data||[];return MP};
+const mpSeries=s=>MP.filter(x=>x.source==s).map(x=>({d:x.at,v:+x.price})).sort((a,b)=>a.d<b.d?-1:1);
+const pnum=t=>(String(t).match(/\d[\d,]*\.?\d*/g)||[]).map(x=>+x.replace(/,/g,'')).filter(x=>x>0);
+const sg=(x,d=1)=>(x>0?'+':'')+fm(x,d);
+function parseRows(t){const o=[];String(t).split(/\n/).forEach(l=>{const m=l.match(/(\d\d)[-\/.](\d\d)[-\/.](\d{4})\s+([\d,]+\.?\d*)/);if(m)o.push({at:`${m[3]}-${m[2]}-${m[1]}`,price:+m[4].replace(/,/g,'')})});return o}
+function parseNalco(t){const o=[],seen={},re=/w\.e\.f\.?\s*(\d\d)\.(\d\d)\.(\d{4})\s+(increases|decreases)[\s\S]{0,140}?Rs\.?\s*([\d,]+)/gi;let m;
+ while((m=re.exec(String(t)))){const at=`${m[3]}-${m[2]}-${m[1]}`;if(seen[at])continue;seen[at]=1;o.push({at,delta:(m[4].toLowerCase()=='increases'?1:-1)*(+m[5].replace(/,/g,''))/1000})}return o.sort((a,b)=>a.at<b.at?-1:1)}
+function impPreview(){const k=v('is'),t=$('#ib').value;let h='';
+ if(k=='nalco_n'){const r=parseNalco(t);window.IMPR=r;const gp=r.findIndex((x,i)=>i&&Date.parse(x.at)-Date.parse(r[i-1].at)>25*864e5);h=r.length?`${r.length} NALCO changes found (${dm(r[0].at)} to ${dm(r[r.length-1].at)}): ${r.slice(0,6).map(x=>sg(x.delta,2)).join(', ')}${r.length>6?' …':''}`+(gp>0?`<div class="wn">⚠ Nothing between ${dm(r[gp-1].at)} and ${dm(r[gp].at)}. If changes are missing there, import the two parts separately, each with its own starting price. Otherwise all later prices will be wrong.</div>`:''):'No NALCO change found in the text.'}
+ else{const r=parseRows(t);window.IMPR=r;h=r.length?`${r.length} prices found (${dm(r[r.length-1].at)} to ${dm(r[0].at)}). Latest ${fm(r[0].price,2)}.`:'No date and price found. Paste the rows from Investing.com (date, price).'}
+ $('#ip').innerHTML=h;$('#ibl').parentElement.style.display=k=='nalco_n'?'block':'none'}
+async function impSave(){const k=v('is'),r=window.IMPR||[];if(!r.length)return toast('Nothing to import');let rows;
+ if(k=='nalco_n'){let lv=n(v('ibl'));const prior=MP.filter(x=>x.source=='nalco'&&x.at<r[0].at).sort((a,b)=>a.at<b.at?1:-1)[0];if(!(lv>0)&&prior)lv=+prior.price;if(!(lv>0))return toast('Enter the NALCO price just before the first change');
+  rows=r.map(x=>{lv=Math.round((lv+x.delta)*100)/100;return{source:'nalco',at:x.at,price:lv,note:'Rs '+fm(Math.abs(x.delta)*1000)+'/PMT '+(x.delta>0?'up':'down')}})}
+ else rows=r.map(x=>({source:k,at:x.at,price:x.price}));
+ for(let i=0;i<rows.length;i+=200){const{error}=await SB.from('market_prices').upsert(rows.slice(i,i+200),{onConflict:'source,at',ignoreDuplicates:true});if(error)return toast(error.message)}
+ toast(rows.length+' prices processed (existing dates are kept)');render()}
+function pastePick(){const c=pnum($('#pp').value).filter(x=>x>=50&&x<=100000);$('#pc').innerHTML=c.length?c.slice(0,10).map(x=>`<button class="lk" onclick="$('#mpv').value=${x}">${fm(x,2)}</button>`).join(' '):'<small>No price found in the text.</small>'}
+async function saveMP(){const src=v('mps'),at=v('mpd');let p=n(v('mpv'));const ch=n(v('mpc'));if(!at)return toast('Enter the date');
+ if(src=='nalco'&&!(p>0)&&ch){const prior=MP.filter(x=>x.source=='nalco'&&x.at<=at).sort((a,b)=>a.at<b.at?1:-1)[0];if(!prior)return toast('Enter the full NALCO price once, then changes can be used');p=Math.round((+prior.price+ch/1000)*100)/100}
+ if(!(p>0))return toast('Enter the price');
+ const last=MP.filter(x=>x.source==src&&x.at<=at).sort((a,b)=>a.at<b.at?1:-1)[0];if(last&&Math.abs(p/last.price-1)>.25&&!confirm('This is '+fm((p/last.price-1)*100,1)+'% different from the last '+src.toUpperCase()+' price. Save anyway?'))return;
+ const{error}=await SB.from('market_prices').upsert({source:src,at,price:p,note:v('mpn')||null},{onConflict:'source,at'});if(error)return toast(error.message);toast('Saved');render()}
+async function delMP(id){if(!confirm('Delete this price?'))return;const{error}=await SB.from('market_prices').delete().eq('id',id);if(error)return toast(error.message);render()}
+function pwhat(){const x=n(v('wx')),R=window.PRES,el=$('#wr');if(!R||!el)return;const M=R.model;let h='';
+ if(M&&M.n>=8){const b=M.best,e=b.beta*x,lv=M.lastNalco.v;h+=`<div class="it"><b>LME → NALCO</b><br>If LME (in ₹) moves <b>${sg(x)}%</b> over ${b.N} trading days, NALCO usually changes by about <b>${sg(e)}%</b> (about <b>${sg(e*lv/100)} ₹/kg</b>, usually between ${sg((e-b.sd)*lv/100)} and ${sg((e+b.sd)*lv/100)}). It comes at the next revision, normally within a few trading days.</div>`}
+ h+=R.pairs.filter(p=>p.s&&p.g.k!='none'&&p.g.k!='low').map(p=>{const q=PI.predict(p.s,x);return`<div class="it"><b>${esc(p.label)}</b><br>If the first moves <b>${sg(x)}%</b>, expect about <b>${sg(q.pct)}%</b> (usually between ${sg(q.lo)}% and ${sg(q.hi)}%) after about <b>${q.lag} trading day(s)</b>.</div>`}).join('');
+ el.innerHTML=h||'<small>No reliable link yet, so no suggestion.</small>'}
+function sigCard(R){const S=R.signal,M=R.model;if(!M||M.n<8)return`<div class="it">Add at least 8 NALCO price changes and the LME prices for the same period. Then this card will warn you about the next NALCO change.</div>`;
+ if(!S)return'<div class="it">Not enough LME days yet.</div>';
+ const when=S.pNext!=null?` Chance of a NALCO revision on the next trading day: about <b>${fm(S.pNext*100,0)}%</b>.`:'';
+ if(S.fresh||S.steps<1)return`<div class="it">NALCO last changed to <b>₹${fm(S.level,2)}</b>. LME has not moved since then, so no new change is expected yet.${when}</div>`;
+ const cls=Math.abs(S.rs)>=5?(S.rs<0?'bad':'ok'):'';
+ return`<div class="it"><b class="${cls}">LME (in ₹) moved ${sg(S.x)}% in the last ${S.steps} trading day(s), and NALCO has not priced it yet.</b><br>Expected next NALCO change: about <b>${sg(S.rs)} ₹/kg</b> (about 2 times out of 3 it lands between ${sg(S.rsLo)} and ${sg(S.rsHi)}), from ₹${fm(S.level,2)}.${when}<br><small>Last NALCO change was ${S.age} trading day(s) ago. NALCO normally revises about every ${M.medianGap||4} trading days.</small></div>`}
+async function priceCard(){try{await MPQ();const raw={lme:mpSeries('lme'),fx:mpSeries('fx'),nalco:mpSeries('nalco')};if(raw.lme.length<10)return'';const R=PI.analyse(raw);return`<div class="cd"><h3 style="margin-top:0">💹 NALCO warning <a href="#" onclick="cur='prices';render();return false" style="font-size:12px">Open Prices</a></h3>${sigCard(R)}</div>`}catch(e){return''}}
+V.prices=async()=>{await MPQ();const it=IT.length?IT:((await SB.from('items').select('*').order('name')).data||[]);IT=it;PITEM=PITEM||(IT.find(i=>i.name=='UBC')||IT[0]||{}).id;
+ const since=new Date(Date.now()-400*864e5).toISOString().slice(0,10);
+ const[{data:pu},{data:sl}]=await Promise.all([SB.from('purchases').select('date,kg,rate').eq('item_id',PITEM).eq('deleted',false).gte('date',since).gt('rate',0),SB.from('entries').select('date,data').eq('module','sell').eq('deleted',false).gte('date',since)]);
+ const agg=(rows,kg,rt)=>{const o={};rows.forEach(r=>{const k=r.date,w=+kg(r)||0,p=+rt(r)||0;if(w>0&&p>0){(o[k]=o[k]||{w:0,a:0}).w+=w;o[k].a+=w*p}});return Object.keys(o).sort().map(d=>({d,v:o[d].a/o[d].w}))};
+ const raw={lme:mpSeries('lme'),fx:mpSeries('fx'),nalco:mpSeries('nalco'),ubc:agg(pu||[],r=>r.kg,r=>r.rate),ing:agg(sl||[],r=>r.data.kg,r=>r.data.rate)};
+ const R=PI.analyse(raw);window.PRES=R;setTimeout(()=>{try{pwhat();impPreview()}catch(e){}},0);const M=R.model;
+ const cnt=k=>raw[k].length,last=k=>raw[k].length?raw[k][raw[k].length-1]:null;
+ const line=(l,k,u)=>{const x=last(k);return`<div class="it"><b>${l}</b>: ${cnt(k)} prices${x?` · latest ${fm(x.v,2)} ${u} (${dm(x.d)})`:''}</div>`};
+ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ const rhythm=M?`<div class="it">${M.n} NALCO changes seen. Usual gap: <b>${M.medianGap||'?'} trading days</b>. Changes by weekday: ${WD.map((w,i)=>M.weekdays[i]?w+' '+M.weekdays[i]:'').filter(Boolean).join(', ')}. NALCO does not change daily, and LME and USD/INR do not trade on weekends and holidays, so the app counts only trading days.</div>
+  <div class="it"><b>How well it fits</b>: LME change of ${M.best.N} trading days explains about <b>${fm(M.best.r2*100,0)}%</b> of NALCO's change size, and the direction matched ${M.best.hit} of ${M.best.tot} times. ${M.n<20?'<br><b class="bad">Few examples so far, so treat it as a rough guide.</b>':''}</div>`:'<div class="it">Add NALCO changes (with LME prices) to see the pattern.</div>';
+ const res=R.pairs.map(p=>`<div class="it"><b>${esc(p.label)}</b><br>${p.s?`Change shows after <b>${p.s.lag} trading day(s)</b>, passes on about <b>${fm(p.s.beta*100,0)}%</b> of the move. ${esc(p.g.t)}.`:esc(p.g.t)}</div>`).join('');
+ return`<h2>💹 Prices and learning</h2>
+ <div class="cd"><h3 style="margin-top:0">Next NALCO change</h3>${sigCard(R)}<small>Tested on your Jun–Dec 2026 data, using only what was known the evening before: direction right 15 of 17 times, size off by about ₹5/kg on average. Earlier than 2 trading days before a change it is no better than a guess. It is a guide, not a promise.</small></div>
+ <div class="cd"><h3 style="margin-top:0">NALCO pattern</h3>${rhythm}${res}</div>
+ <div class="cd"><h3 style="margin-top:0">What if the price moves?</h3>${fld('wx','LME move in % (for example -2 for a 2% fall)','number','value="-2" oninput="pwhat()"')}<div id="wr"></div><small>Exchange rate, demand and local events also move prices.</small></div>
+ <div class="cd"><h3 style="margin-top:0">Add today's price</h3><div class="g">${fld('mpd','Date','date',`value="${today()}"`)}<label>Source<select id="mps"><option value="lme">LME (USD/t)</option><option value="fx">USD/INR</option><option value="nalco">NALCO (₹/kg)</option></select></label>${fld('mpv','Price','number')}</div><div class="wn" style="font-size:12.5px">Investing.com shows Price, Open, High, Low. Enter only the <b>Price</b> column (day close) of a finished day.</div>
+ ${fld('mpc','NALCO only: or change in ₹/PMT (+ rise, − fall)','number')}${fld('mpn','Note (optional)','text')}
+ <label>Paste a NALCO / LME message, then tap the price<textarea id="pp" rows="2" oninput="pastePick()" style="width:100%"></textarea></label><div id="pc"></div>
+ <button class="pr" onclick="saveMP()">Save price</button><small>LME and USD/INR: enter once a day on trading days. NALCO: only when it changes (use the effective date).</small></div>
+ <div class="cd"><h3 style="margin-top:0">Import many at once</h3><label>What are you pasting?<select id="is" onchange="impPreview()"><option value="lme">LME rows (date, price)</option><option value="fx">USD/INR rows (date, price)</option><option value="nalco_n">NALCO notification list</option></select></label>
+ <label>Paste here<textarea id="ib" rows="4" oninput="impPreview()" style="width:100%"></textarea></label><label style="display:none">NALCO price (₹/kg) just before the first change, only if no earlier NALCO price is saved<input id="ibl" type="number" inputmode="decimal" step="any"></label><div id="ip"></div><button class="pr" onclick="impSave()">Import</button><small>Dates that already exist are kept as they are.</small></div>
+ <div class="cd"><h3 style="margin-top:0">Data collected</h3>${line('LME','lme','USD/t')}${line('USD/INR','fx','')}${line('NALCO','nalco','₹/kg')}${line('Your buying rate','ubc','₹/kg')}${line('Your ingot selling rate','ing','₹/kg')}
+ <label>Item for buying rate<select id="pit" onchange="PITEM=+this.value;render()">${IT.map(i=>`<option value="${i.id}" ${i.id==PITEM?'selected':''}>${esc(i.name)}</option>`).join('')}</select></label>
+ <small>${R.inr?'LME is converted to rupees using USD/INR.':'Add USD/INR to convert LME to rupees.'}</small></div>
+ <div class="cd"><h3 style="margin-top:0">Saved prices</h3>${MP.slice(0,40).map(x=>`<div class="it"><b>${dm(x.at)}/${x.at.slice(2,4)}</b> · ${x.source=='fx'?'USD/INR':x.source.toUpperCase()} · ${fm(x.price,x.source=='lme'?2:3)}${x.note?' · '+esc(x.note):''} <button class="lk" onclick="delMP(${x.id})">Delete</button></div>`).join('')||'<small>Nothing saved yet.</small>'}</div>`};
+
+/* one tap = one entry: a second tap while saving is ignored */
+let busy=false;const once=f=>async(...a)=>{if(busy)return toast('Saving, please wait…');busy=true;try{return await f(...a)}catch(e){toast('Not saved: '+e.message)}finally{busy=false}};
+saveBuy=once(saveBuy);saveMod=once(saveMod);addParty=once(addParty);saveMP=once(saveMP);impSave=once(impSave);
+SB.auth.onAuthStateChange(()=>{});init();
+</script></body></html>
