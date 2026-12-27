@@ -18,7 +18,7 @@ input[type=checkbox]{display:inline;width:auto;margin:0 4px 0 0}input:focus,sele
 .it{padding:9px 0;border-bottom:1px solid var(--bd);font-size:13.5px}.it:last-child{border:0}.it small{display:block;color:var(--mu)}.ac{float:right}
 .kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.kp div{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px}.kp small{display:block;color:var(--mu);font-size:12px}.kp b{font-size:19px}
 .wn{background:#fff3cd;border:1.5px solid #e0a800;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:13.5px}
-.th{width:64px;height:64px;object-fit:cover;border-radius:6px;margin:4px 4px 0 0;border:1px solid var(--bd)}#pv{display:none;max-width:100%;max-height:220px;margin:0 0 10px;border-radius:8px}
+.th{width:64px;height:64px;object-fit:cover;border-radius:6px;margin:4px 4px 0 0;border:1px solid var(--bd)}.pv{display:none;max-width:100%;max-height:170px;margin:0 0 10px;border-radius:8px}.arb button{padding:9px 12px}#pv{display:none;max-width:100%;max-height:220px;margin:0 0 10px;border-radius:8px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:0 0 auto;min-width:68px;padding:9px 8px;background:none;border:0;font:inherit;font-size:11.5px;color:var(--mu)}nav .on{color:var(--ac);font-weight:700;box-shadow:inset 0 3px var(--ac)}
 #t{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:9;font-size:14px;max-width:90%}
@@ -49,11 +49,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fm=(x,d=0)=>Number(x||0).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
 const ymd=d=>new Date(d-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>ymd(Date.now());
 const dm=s=>s.slice(5).split('-').reverse().join('/'),sum=(a,k)=>a.reduce((s,r)=>s+(+r[k]||0),0);
-const MODS={buy:'🛒<br>Purchase',pellet:'🔥<br>Pellet',foundry:'🏭<br>Melting',dross:'♻️<br>Dross'},ADM={home:'📊<br>Dashboard',cmp:'⚖️<br>FIFO / Avg',rpt:'📑<br>Report',open:'📥<br>Stock set',conf:'⚙️<br>Settings',ins:'💡<br>Insights',avg:'📈<br>Averages',sell:'🚚<br>Sales',trade:'🤝<br>Trade',party:'👥<br>Party',users:'🔑<br>Users',items:'📦<br>Items',audit:'🕘<br>History',prices:'💹<br>Prices'};
-let P,IT=[],PT=[],cur='',ed=null,PH=null,PID=null;
+const MODS={buy:'🛒<br>Purchase',foundry:'🏭<br>Melting',dross:'♻️<br>Dross'},ADM={home:'📊<br>Dashboard',cmp:'⚖️<br>FIFO / Avg',rpt:'📑<br>Report',open:'📥<br>Stock set',conf:'⚙️<br>Settings',ins:'💡<br>Insights',avg:'📈<br>Averages',sell:'🚚<br>Sales',trade:'🤝<br>Trade',party:'👥<br>Party',users:'🔑<br>Users',items:'📦<br>Items',audit:'🕘<br>History',prices:'💹<br>Prices'};
+let P,IT=[],PT=[],cur='',ed=null,PH=null,PHS={},PID=null;
 const adm=()=>P.role=='admin',canEdit=()=>P.role!='ext';
-const tabs=()=>adm()?['home','cmp',...Object.keys(MODS),'sell','trade','rpt','avg','ins','prices','open','conf','party','users','items','audit']:Object.keys(MODS).filter(m=>P.modules.includes(m));
-const myItems=()=>IT.filter(i=>i.active&&(adm()||!P.items.length||P.items.includes(i.id)));
+const kindOf=id=>(IT.find(i=>i.id==id)||{}).kind||'scrap',SCRAP=()=>IT.filter(i=>i.active&&(i.kind||'scrap')=='scrap'),KL={scrap:'Scrap – goes to melting',pellet:'Pellet – fuel',ingot:'Ingot – ready to sell',dross:'Dross'};
+const poolOfItem=id=>({pellet:'Pellet',ingot:'Finished ingot',dross:'Dross',new:'New item'})[kindOf(id)]||(IT.find(i=>i.id==id)||{}).name||'?';
+const nrm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9\u0a80-\u0aff]/g,''),ed2=(a,b)=>{const m=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return m[a.length][b.length]};
+const simItem=nm=>{const a=nrm(nm);return IT.find(i=>{const b=nrm(i.name);return i.kind!='new'&&a&&b&&(a==b||(Math.min(a.length,b.length)>=4&&(a.includes(b)||b.includes(a)))||(Math.min(a.length,b.length)>=4&&ed2(a,b)<=2))})};
+const tabs=()=>adm()?['home','buy','foundry','sell','dross','cmp','trade','rpt','avg','ins','prices','open','conf','party','users','items','audit']:Object.keys(MODS).filter(m=>P.modules.includes(m));
+const myItems=()=>IT.filter(i=>i.active&&(i.kind=='new'?!adm():adm()||!P.items.length||P.items.includes(i.id))).sort((a,b)=>(a.kind=='new')-(b.kind=='new'));
 const toast=m=>{const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)};
 const fld=(id,l,t='text',x='')=>`<label>${l}<input id="${id}" type="${t}" ${t=='number'?'inputmode="decimal" step="any"':''} ${x}></label>`;
 const dlim=()=>`max="${today()}" ${adm()?'':`min="${ymd(Date.now()-3*864e5)}"`}`;
@@ -76,9 +80,10 @@ async function init(){const{data:{user}}=await SB.auth.getUser();if(!user)return
  if(!P||!P.active){$('#app').innerHTML=`<div class="cd"><h2>⏳ Approval pending</h2><p>The admin will activate your account. Then log in again.</p><button class="pr" onclick="out()">Log out</button></div>`;return}
  $('#lo').style.display='block';$('#who').textContent=`${P.name} · ${{admin:'Admin',ext:'Purchaser',int:'Melting unit staff'}[P.role]}`;
  const[i,pt]=await Promise.all([SB.from('items').select('*').order('name'),SB.from('parties').select('*').order('name')]);IT=i.data||[];PT=pt.data||[];
+ if(location.hash=='#arr'&&P.role=='admin')cur='buy';if(P.role=='admin'&&location.protocol=='https:')Promise.resolve(SB.rpc('conf_set',{k:'app_url',val:location.origin+location.pathname})).catch(()=>{});
  cur=tabs().includes(cur)?cur:tabs()[0];render()}
-async function render(){const t=tabs();$('#nav').innerHTML=t.map(m=>`<button class="${cur==m?'on':''}" onclick="cur='${m}';ed=null;PH=null;render()">${MODS[m]||ADM[m]}</button>`).join('');
- try{$('#app').innerHTML=await(V[cur]||(()=>modView(cur)))()}catch(e){$('#app').innerHTML='<div class="cd bad">Error: '+esc(e.message)+'</div>'}if(cur=='ins'){pl();sim()}if(cur=='buy')loadHist();liveStk();scrollTo(0,0)}
+async function render(){const t=tabs();$('#nav').innerHTML=t.map(m=>`<button class="${cur==m?'on':''}" onclick="cur='${m}';ed=null;PHS={};render()">${MODS[m]||ADM[m]}</button>`).join('');
+ try{$('#app').innerHTML=await(V[cur]||(()=>modView(cur)))()}catch(e){$('#app').innerHTML='<div class="cd bad">Error: '+esc(e.message)+'</div>'}if(cur=='ins'){pl();sim()}if(cur=='buy'){loadHist();itCh()}liveStk();scrollTo(0,0)}
 
 /* ---------- common row actions ---------- */
 async function editRow(tb,id){const{data}=await SB.from(tb).select('*').eq('id',id).single();ed=data;cur=tb=='purchases'?'buy':data.module;render()}
@@ -90,28 +95,63 @@ const wn=()=>ed?'<div class="wn">✏️ Edit mode – make your changes and tap 
 
 /* ---------- BUY (party + photo) ---------- */
 const V={};
-V.buy=async()=>{await loadStk();const{data}=await SB.from('purchases').select('*,parties(code,name),items(name)').eq('deleted',false).order('created_at',{ascending:false}).limit(25);
- return`<h2>🛒 Purchase</h2><div class="cd">${wn()}${dateBox(ed?ed.date:today())}
- <label>Party (type name or code)<input id="pt" list="pl" autocomplete="off" oninput="loadHist()" ${val(ed&&pcode(ed.party_id))}></label><datalist id="pl">${PT.map(p=>`<option value="${esc(p.code+' · '+p.name)}">${esc(p.place||'')}</option>`).join('')}</datalist>
- <button class="lk" onclick="newParty()">＋ Add new party</button><div id="np"></div><div id="hist"></div>
- <label>Item<select id="it" onchange="loadHist()">${myItems().map(i=>`<option value="${i.id}" ${ed&&ed.item_id==i.id?'selected':''}>${esc(i.name)}</option>`).join('')}</select></label>
+const PHL=[['f','🚚 Vehicle – front','photo_f'],['b','🚚 Vehicle – back','photo_b'],['s','🧾 Weight slip','photo']];
+const pOf=r=>PHL.map(x=>r[x[2]]).filter(x=>/^[0-9a-f-]+\/[0-9a-f-]+\.jpg$/.test(x||'')),mob=x=>String(x||'').replace(/\D/g,'');
+async function signed(paths){if(!paths.length)return{};const{data}=await SB.storage.from('slips').createSignedUrls(paths,3600),u={};(data||[]).forEach(x=>{if(x&&x.signedUrl)u[x.path]=x.signedUrl});return u}
+const thumbs=(r,u)=>pOf(r).map(p=>u[p]?`<a href="${esc(u[p])}" target="_blank"><img class="th" src="${esc(u[p])}" alt="photo"></a>`:`<a href="#" onclick="openPh('${p}');return false">📷</a> `).join('');
+const inm=r=>kindOf(r.item_id)=='new'?'🆕 '+esc(r.new_item||'New item'):esc(r.items.name);
+const pline=r=>`${inm(r)} <b>${fm(r.kg)} kg</b> @ ₹${fm(r.rate,2)} · Transport ₹${fm(r.transport)}`;
+/* admin: purchases waiting for "Arrived" */
+async function arrList(){if(!adm())return'';const{data,error}=await SB.from('purchases').select('*,parties(code,name,phone,place),items(name)').eq('ok',false).eq('deleted',false).order('created_at',{ascending:false}).limit(60);const d=error?[]:data||[];if(!d.length)return'';
+ const nm={};((await SB.from('profiles').select('id,name')).data||[]).forEach(x=>nm[x.id]=x.name);const u=await signed(d.flatMap(pOf));
+ return`<h3>🚚 Waiting for arrival: ${d.length}</h3><div class="cd">${d.map(r=>`<div class="it"><b>${dm(r.date)} · ${esc(r.parties.name)}</b><small>${esc(r.parties.code)}${r.parties.place?' · '+esc(r.parties.place):''} · 📞 ${esc(r.parties.phone||'no mobile')} · by ${esc(nm[r.created_by]||'?')}</small>${pline(r)} · Total ₹${fm(r.kg*r.rate+ +r.transport)}${r.late_reason?`<small class="wr">Late entry: ${esc(r.late_reason)}</small>`:''}
+  ${r.status=='no'?`<div class="note2 bad">❌ Sent back: ${esc(r.rej_note||'')}. Waiting for the purchaser to fix it.</div>`:''}${kindOf(r.item_id)=='new'?`<div class="note2">🆕 Purchaser wrote: <b>${esc(r.new_item||'')}</b>. Choose the real item, then it can arrive.</div>`:''}<div>${thumbs(r,u)}</div>
+  <div class="pl arb" style="margin-top:8px">${kindOf(r.item_id)=='new'?`<button class="on" onclick="editRow('purchases','${r.id}')">✏️ Choose item, then arrived</button>`:`<button class="on" onclick="arrive('${r.id}')">✅ Arrived</button><button onclick="editRow('purchases','${r.id}')">✏️ Change, then arrived</button>`}${r.status=='no'?'':`<button onclick="rejBox('${r.id}')">❌ Not OK</button>`}</div><div id="rj_${r.id}"></div></div>`).join('')}</div>`}
+async function arrive(id){const{data,error}=await SB.from('purchases').update({status:'ok'}).eq('id',id).select();if(error)return toast(oldDb(error));if(!data||!data.length)return toast('Not found');toast('Marked arrived ✔ Now counted in stock');render()}
+function rejBox(id){$('#rj_'+id).innerHTML=`<div class="sub">${fld('rn','What is wrong? (the purchaser will see this)')}<button class="pr" onclick="rejArr('${id}')">Send back to purchaser</button></div>`}
+async function rejArr(id){const why=v('rn').trim();if(why.length<3)return toast('Write what is wrong');const{error}=await SB.from('purchases').update({status:'no',rej_note:why}).eq('id',id);if(error)return toast(oldDb(error));toast('Sent back to the purchaser');render()}
+V.buy=async()=>{const[,itr]=await Promise.all([loadStk(),SB.from('items').select('*').order('name')]);if(itr&&itr.data)IT=itr.data;const A=adm(),edW=!!(ed&&ed.ok===false);
+ const{data}=await SB.from('purchases').select('*,parties(code,name,phone),items(name)').eq('deleted',false).order('created_at',{ascending:false}).limit(A?25:100),rows=data||[];
+ const wait=A?[]:rows.filter(r=>r.ok===false&&r.created_by==P.id),done=rows.filter(r=>r.ok!==false).slice(0,A?25:20),pu=await signed(wait.flatMap(pOf));
+ return`<h2>🛒 Purchase</h2>${A&&!ed?await arrList():''}<div class="cd">${wn()}${edW&&A?'<div class="note2" style="margin:0 0 10px">Check weight and rate as received. Change if needed, then tap <b>Save & mark arrived</b>.</div>':''}${dateBox(ed?ed.date:today())}
+ <label>Party (type name or code)<input id="pt" list="pl" autocomplete="off" oninput="loadHist()" ${val(ed&&pcode(ed.party_id))}></label><datalist id="pl">${PT.map(p=>`<option value="${esc(p.code+' · '+p.name)}">${esc([p.place,p.phone].filter(Boolean).join(' · '))}</option>`).join('')}</datalist>
+ <button class="lk" onclick="newParty()">＋ Add new party</button><div id="np"></div><div id="pph"></div><div id="hist"></div>
+ ${A&&ed&&kindOf(ed.item_id)=='new'?`<div class="wn">🆕 Purchaser wrote: <b>${esc(ed.new_item||'')}</b>. Choose the item it really is. If it is not in the list, tap “＋ Create item”.</div>`:''}<label>Item<select id="it" onchange="loadHist();itCh()">${A&&ed&&kindOf(ed.item_id)=='new'?'<option value="" selected>— choose the item —</option>':''}${myItems().map(i=>`<option value="${i.id}" ${ed&&ed.item_id==i.id?'selected':''}>${i.kind=='new'?'🆕 New item – not in the list':esc(i.name)+(i.kind=='pellet'?' (pellet)':i.kind=='ingot'?' (ingot)':i.kind=='dross'?' (dross)':'')}</option>`).join('')}</select></label><div id="nib"></div>${A?'<button class="lk" onclick="newIt()">＋ Create item</button><div id="nip"></div>':''}
  <div class="g">${fld('kg','Weight kg','number',val(ed&&ed.kg))}${fld('rt','Rate ₹/kg','number',val(ed&&ed.rate)+' oninput="hint()"')}${fld('tr','Transport ₹','number',val(ed&&ed.transport))}</div><div id="hint" style="font-size:13px;margin:-2px 0 10px"></div>
- <label>📷 Photo of the hand-written weight slip${ed&&ed.photo?' (take a new one to replace)':''}<input id="ph" type="file" accept="image/*" capture="environment" onchange="pick(this)"></label><img id="pv" alt="">
- <button class="pr" onclick="saveBuy()">${ed?'Update':'Save'}</button></div>
- <h3>${P.role=='ext'?'My recent entries':'Recent purchases'}</h3><div class="cd">${(data||[]).map(r=>`<div class="it"><b>${dm(r.date)} · ${esc(r.parties.code)} ${esc(r.parties.name)}</b>${r.ok===false?' <b class="wr">waiting for approval</b>':r.late_reason?` <small class="wr">Late entry: ${esc(r.late_reason)}</small>`:''}${rowBtns('purchases',r.id)}<br>${esc(r.items.name)} ${fm(r.kg)} kg @ ₹${fm(r.rate,2)} · Transport ₹${fm(r.transport)} ${/^[0-9a-f-]+\/[0-9a-f-]+\.jpg$/.test(r.photo||'')?`<a href="#" onclick="openPh('${r.photo}');return false">📷</a>`:''}</div>`).join('')||'<small>No entries yet</small>'}</div>`};
-function newParty(){$('#np').innerHTML=`<div class="sub">${fld('pn','Party name')}${fld('pp','Mobile (optional)','tel')}${fld('pq','Village / place (optional)')}<button class="pr" onclick="addParty()">Save party</button></div>`}
-async function addParty(){const name=v('pn').trim();if(!name)return toast('Enter party name');const{data,error}=await SB.from('parties').insert({name,phone:v('pp'),place:v('pq')}).select().single();if(error)return toast(error.message);PT.push(data);$('#np').innerHTML='';$('#pt').value=data.code+' · '+data.name;loadHist();toast('Party added: '+data.code)}
-async function pick(el){const f=el.files[0];if(!f)return;const im=await createImageBitmap(f),s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
- PH=await new Promise(r=>c.toBlob(r,'image/jpeg',.72));$('#pv').src=URL.createObjectURL(PH);$('#pv').style.display='block'}
-async function saveBuy(){const pa=PT.find(p=>p.code==v('pt').split(' · ')[0].trim());if(!pa)return toast('Select a party from the list');const kg=n(v('kg'));if(kg<=0)return toast('Enter weight');const rt=n(v('rt'));if(rt<=0)return toast('Enter rate');if(lateBad())return toast('Write the reason for the late entry');await loadHist();
+ ${PHL.map(([k,l,c])=>`<label>📷 ${l}${A?' (optional)':''}${ed&&ed[c]?' – saved. Take a new one only to replace it':''}<input id="ph_${k}" type="file" accept="image/*" capture="environment" onchange="pick(this,'${k}')"></label><img id="pv_${k}" class="pv" alt="">`).join('')}
+ <button class="pr" onclick="saveBuy()">${ed?(edW&&A?'Save & mark arrived':'Update'):'Save'}</button>${A?'':'<small style="display:block;margin-top:8px;color:var(--mu)">It is counted in stock only after the admin confirms the goods have arrived.</small>'}</div>
+ ${wait.length?`<h3>⏳ Waiting for arrival</h3><div class="cd">${wait.map(r=>`<div class="it"><b>${dm(r.date)} · ${esc(r.parties.code)} ${esc(r.parties.name)}</b><span class="ac"><a href="#" onclick="editRow('purchases','${r.id}');return false">✏️</a> &nbsp; <a href="#" onclick="delRow('purchases','${r.id}');return false">🗑</a></span><br>${pline(r)}${r.status=='no'?`<div class="note2 bad">❌ Admin says: ${esc(r.rej_note||'Not OK')}. Tap ✏️, fix it and save again.</div>`:'<small class="wr">Waiting for the admin to confirm arrival</small>'}<div>${thumbs(r,pu)}</div></div>`).join('')}</div>`:''}
+ <h3>${A?'Recent purchases':'✅ Arrived'}</h3><div class="cd">${done.map(r=>`<div class="it"><b>${dm(r.date)} · ${esc(r.parties.code)} ${esc(r.parties.name)}</b>${r.late_reason?` <small class="wr">Late entry: ${esc(r.late_reason)}</small>`:''}${A?rowBtns('purchases',r.id):''}<br>${pline(r)} ${pOf(r).map(p=>`<a href="#" onclick="openPh('${p}');return false">📷</a>`).join(' ')}</div>`).join('')||'<small>No entries yet</small>'}${P.role!='admin'?'<small style="display:block;margin-top:6px;color:var(--mu)">You see the last 3 arrived purchases of each party.</small>':''}</div>${A?`<button class="lk" onclick="cur='pellet';ed=null;render()">Old pellet entries (made in the old Pellet tab)</button>`:''}
+ ${A?'':`<h3>🔎 Party history</h3><div class="cd"><label>Search party<input id="ps" list="pl" autocomplete="off"></label><button class="pr" onclick="phist()">Show last 3 purchases</button><div id="psr"></div></div>`}`};
+function itCh(){const b=$('#nib');if(!b)return;const it=IT.find(i=>i.id==v('it'));b.innerHTML=it&&it.kind=='new'?fld('ni','What is this item? Write its name (the admin will put it in the right stock)','text',val(ed&&ed.new_item)):''}
+function newIt(){$('#nip').innerHTML=`<div class="sub">${fld('ni2','Item name','text',val(ed&&ed.new_item))}<label>Type – decides which stock it goes to<select id="nk">${Object.entries(KL).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label><button class="pr" onclick="addIt2()">Create item</button></div>`}
+async function addIt2(){const name=v('ni2').trim();if(name.length<2)return toast('Enter item name');const sm=simItem(name);if(sm&&!confirm(`"${name}" looks like "${sm.name}", which is already in the list. Create it anyway?`))return;
+ const{data,error}=await SB.from('items').insert({name,kind:v('nk')}).select().single();if(error)return toast(/duplicate|unique/i.test(error.message)?'This item is already in the list':oldDb(error));IT.push(data);const s=$('#it');s.insertAdjacentHTML('beforeend',`<option value="${data.id}">${esc(data.name)}</option>`);s.value=data.id;$('#nip').innerHTML='';itCh();liveStk();toast('Item created: '+data.name)}
+async function phist(){const p=PT.find(x=>x.code==v('ps').split(' · ')[0].trim());if(!p)return toast('Select a party from the list');const{data,error}=await SB.rpc('party_recent',{p:p.id});if(error)return toast(error.message);const h=data||[];
+ $('#psr').innerHTML=`<div class="sub" style="margin-top:10px"><b>${esc(p.name)} (${esc(p.code)})</b>${p.phone?` · 📞 ${esc(p.phone)}`:''}${h.length?`<table>${h.map(r=>`<tr><td>${dm(r.date)}<br><small>${esc(r.item)}</small></td><td>${fm(r.kg)} kg</td><td>₹${fm(r.rate,2)}/kg</td></tr>`).join('')}</table>`:'<br><small>No arrived purchase yet.</small>'}</div>`}
+function newParty(){$('#np').innerHTML=`<div class="sub">${fld('pn','Party name')}${fld('pp','Party mobile number','tel','inputmode="tel"')}${fld('pq','Village / place (optional)')}<button class="pr" onclick="addParty()">Save party</button></div>`}
+async function addParty(){const name=v('pn').trim();if(!name)return toast('Enter party name');if(mob(v('pp')).length<10)return toast('Enter the party mobile number (10 digits)');
+ const same=PT.find(p=>mob(p.phone).length>=10&&mob(p.phone).slice(-10)==mob(v('pp')).slice(-10));if(same&&!confirm(`This mobile is already saved for ${same.code} · ${same.name}. Add a new party anyway?`))return;
+ const{data,error}=await SB.from('parties').insert({name,phone:v('pp'),place:v('pq')}).select().single();if(error)return toast(error.message);PT.push(data);$('#np').innerHTML='';$('#pt').value=data.code+' · '+data.name;loadHist();toast('Party added: '+data.code)}
+async function setPh(id){if(mob(v('pp2')).length<10)return toast('Enter the party mobile number (10 digits)');const{error}=await SB.rpc('party_phone',{p:id,ph:v('pp2')});if(error)return toast(oldDb(error));const p=PT.find(x=>x.id==id);if(p)p.phone=mob(v('pp2'));loadHist();toast('Mobile saved ✔')}
+async function pick(el,k){const f=el.files[0];if(!f)return;const im=await createImageBitmap(f),mx=k=='s'?1400:1024,s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ PHS[k]=await new Promise(r=>c.toBlob(r,'image/jpeg',k=='s'?.7:.6));const p=$('#pv_'+k);p.src=URL.createObjectURL(PHS[k]);p.style.display='block'}
+let BUSY=false;
+async function saveBuy(){if(BUSY)return;const A=adm(),pa=PT.find(p=>p.code==v('pt').split(' · ')[0].trim());if(!pa)return toast('Select a party from the list');if(!A&&mob(pa.phone).length<10)return toast('Add the party mobile number first');
+ const itm=IT.find(i=>i.id==v('it'));if(!itm)return toast('Choose the item');if(itm.kind=='new'){if(A)return toast('Choose the real item');if(v('ni').trim().length<2)return toast('Write the name of the new item')}
+ const kg=n(v('kg'));if(kg<=0)return toast('Enter weight');const rt=n(v('rt'));if(rt<=0)return toast('Enter rate');if(lateBad())return toast('Write the reason for the late entry');
+ if(!A&&!ed&&PHL.some(([k])=>!PHS[k]))return toast('Take all 3 photos: vehicle front, vehicle back and weight slip');
+ BUSY=true;try{await loadHist();
  if(IAVG&&(rt>IAVG*3||rt<IAVG/3))return toast('Rate ₹'+rt+' looks like a typing mistake (30-day average ₹'+fm(IAVG,2)+')');
  if(IAVG&&Math.abs(rt/IAVG-1)>.25&&!confirm('Rate ₹'+rt+' is far from the 30-day average ₹'+fm(IAVG,2)+'. Save anyway?'))return;
- let path=ed?ed.photo:null;if(PH){path=`${P.id}/${crypto.randomUUID()}.jpg`;const{error}=await SB.storage.from('slips').upload(path,PH,{contentType:'image/jpeg'});if(error)return toast('Photo upload failed – try again')}
- else if(!ed&&P.role=='ext')return toast('A photo of the slip is required');
- const row={date:v('dt'),party_id:pa.id,item_id:+v('it'),kg,rate:n(v('rt')),transport:n(v('tr')),photo:path,...lateOf()},lt=isLate();
- if(P.role!='ext'&&!(await chk('purchases',{...row,id:ed?ed.id:'new'})))return;
- const r=ed?await SB.from('purchases').update(row).eq('id',ed.id):await SB.from('purchases').insert(row);
- if(r.error)return toast(r.error.message);PH=null;ed=null;toast(okMsg(lt));render()}
+ const ph={};if(ed)PHL.forEach(([,,c])=>ph[c]=ed[c]||null);
+ for(const[k,,c]of PHL)if(PHS[k]){const path=`${P.id}/${crypto.randomUUID()}.jpg`;const{error}=await SB.storage.from('slips').upload(path,PHS[k],{contentType:'image/jpeg'});if(error)return toast('Photo upload failed – try again');ph[c]=path}
+ if(!A&&PHL.some(([,,c])=>!ph[c]))return toast('Take all 3 photos: vehicle front, vehicle back and weight slip');
+ const lt=isLate(),arr=A&&!!ed&&ed.ok===false,row={date:v('dt'),party_id:pa.id,item_id:+v('it'),kg,rate:rt,transport:n(v('tr')),...ph,...lateOf()};if(itm.kind=='new')row.new_item=v('ni').trim();if(arr)row.status='ok';
+ if(A&&!(await chk('purchases',{...row,id:ed?ed.id:'new'})))return;
+ const r=ed?await SB.from('purchases').update(row).eq('id',ed.id).select():await SB.from('purchases').insert(row);
+ if(r.error)return toast(oldDb(r.error));if(ed&&(!r.data||!r.data.length))return toast('This purchase has arrived. Only the admin can change it now.');
+ PHS={};ed=null;toast(arr?'Saved and marked arrived ✔':A?okMsg(lt):(lt?'Late entry saved ✔ ':'Saved ✔ ')+'Waiting for the admin to confirm arrival');render()}finally{BUSY=false}}
 
 /* ---------- PELLET / FOUNDRY / DROSS (entries) ---------- */
 const DK=['Sent for processing','Remelt','Sell dross'];
@@ -122,10 +162,10 @@ const TT={pellet:'🔥 Pellet purchase',foundry:'🏭 Melting (foundry)',dross:'
 const sm0=(m,d)=>m=='pellet'?`${esc(d.sup||'')} ${fm(d.kg)} kg @ ₹${fm(d.rate,2)} · transport ₹${fm(d.tr)}`:m=='foundry'?`${Object.entries(d.use||{}).map(([k,x])=>esc(k)+' '+fm(x)).join(' + ')} → ingot ${fm(d.ing)} · dross ${fm(d.dr)} · pellet ${fm(d.pel)} · labour ₹${fm(d.labr,2)}/kg`:`${esc(KN(d.kind))}${d.proc?' · '+esc(d.proc):''} · ${fm(d.kg)} kg`+(KN(d.kind)==DK2[3]?` @ ₹${fm(d.rate,2)}/kg`:` → ${fm(d.back)} kg · charge ₹${fm(d.chg,2)}/kg · transport ₹${fm(d.tr)}`);
 async function modView(m){await loadStk();const{data}=await SB.from('entries').select('*').eq('module',m).eq('deleted',false).order('created_at',{ascending:false}).limit(25),own=ed&&ed.module==m,d=own?ed.data:{};if(own&&m=='dross')dk=KN(d.kind);
  const f=([k,l,t,o])=>t=='sel'?`<label>${l}<select id="${k}">${o.map(x=>`<option ${d[k]==x?'selected':''}>${x}</option>`).join('')}</select></label>`:fld(k,l,t||'number',val(d[k]));
- const use=m=='foundry'?'<h3>Which item, how many kg charged</h3>'+IT.filter(i=>i.active).map((i,x)=>fld('u'+x,esc(i.name)+' kg','number',`class="um" data-n="${esc(i.name)}" ${val(d.use&&d.use[i.name])}`)).join(''):'',sp=m=='dross'?DF[dk]:FD[m];
+ const use=m=='foundry'?'<h3>Which item, how many kg charged</h3>'+SCRAP().map((i,x)=>fld('u'+x,esc(i.name)+' kg','number',`class="um" data-n="${esc(i.name)}" ${val(d.use&&d.use[i.name])}`)).join(''):'',sp=m=='dross'?DF[dk]:FD[m];
  return`<h2>${TT[m]}${m=='dross'?' – '+esc(dk):''}</h2><div class="cd">${wn()}${m=='dross'?ROUTE():''}${dateBox(own?ed.date:today())}${use}${sp.map(f).join('')}<button class="pr" onclick="saveMod('${m}')">${own?'Update':'Save'}</button></div>
  <h3>Recent entries</h3><div class="cd">${(data||[]).map(r=>`<div class="it"><b>${dm(r.date)}</b>${r.ok===false?' <b class="wr">waiting for approval</b>':r.late_reason?` <small class="wr">Late entry: ${esc(r.late_reason)}</small>`:''}${rowBtns('entries',r.id)}<br>${sm(m,r.data)}</div>`).join('')||'<small>No entries yet</small>'}</div>`}
-V.sell=async()=>{const b=await modView('sell');if(ed)return b;await loadData();const sl=C.R.filter(r=>r.t=='sell').reverse().slice(0,30),rt=C.R.filter(r=>r.t=='sret').reverse();
+V.sell=async()=>{FD.sell=[['item','What are you selling?','sel',['Finished ingot',...SCRAP().map(i=>esc(i.name))]],...FDS0];const b=await modView('sell');if(ed)return b;await loadData();const sl=C.R.filter(r=>r.t=='sell').reverse().slice(0,30),rt=C.R.filter(r=>r.t=='sret').reverse();
  return b+(sl.length?`<h3>↩️ Buyer sent ingot back</h3><details class="cd"><summary>Record a sale return</summary><div style="margin-top:10px"><label>Which sale<select id="rf">${sl.map(r=>`<option value="${r.id}">${dm(r.date)} · ${esc(r.buyer)} · ${fm(r.kg)} kg @ ₹${fm(r.rate,2)}</option>`).join('')}</select></label><div class="fh2">📦 Finished ingot in stock: <b>${fm(C.S.ing.k,1)} kg</b></div>${fld('rk','Returned kg','number')}<button class="pr" onclick="saveRet()">Save return</button></div></details>`:'')+(rt.length?`<div class="cd">${rt.map(r=>`<div class="it"><b>${dm(r.date)}</b> · returned ${fm(r.kg)} kg · profit effect ₹${fm(r.profit)}<a href="#" class="ac" onclick="delRow('entries','${r.id}');return false">🗑</a></div>`).join('')}</div>`:'')};
 async function saveRet(){const q=n(v('rk'));if(q<=0)return toast('Enter returned kg');const row={module:'ret',date:today(),data:{ref:v('rf'),kg:q}};if((await dips('new',evE({...row,id:'new'}))).length)return toast('Return is more than that sale');const{error}=await SB.from('entries').insert(row);if(error)return toast(oldDb(error));toast('Return saved ✔');render()}
 async function saveMod(m){const data={};(m=='dross'?DF[dk]:FD[m]).forEach(([k,,t])=>{data[k]=t=='text'||t=='sel'?v(k):n(v(k))});if(m=='dross')data.kind=dk;
@@ -136,11 +176,11 @@ async function saveMod(m){const data={};(m=='dross'?DF[dk]:FD[m]).forEach(([k,,t
  if(r.error)return toast(r.error.message);ed=null;toast(okMsg(lt));render()}
 
 /* ---------- ADMIN: party history with slip photos ---------- */
-V.party=async()=>{let h='';if(PID){const{data}=await SB.from('purchases').select('*,items(name)').eq('party_id',PID).eq('deleted',false).order('date',{ascending:false}),d=data||[],kg=sum(d,'kg'),amt=d.reduce((a,r)=>a+r.kg*r.rate,0),paths=d.filter(r=>r.photo).map(r=>r.photo),by={};
- const su=paths.length?(await SB.storage.from('slips').createSignedUrls(paths,3600)).data||[]:[],url={};su.forEach(s=>url[s.path]=s.signedUrl);d.forEach(r=>{const o=by[r.items.name]||(by[r.items.name]={k:0,a:0});o.k+=r.kg;o.a+=r.kg*r.rate});
- h=`<h3>${esc(pcode(PID))}</h3><div class="kp"><div><small>Number of visits</small><b>${d.length}</b></div><div><small>Total scrap</small><b>${fm(kg)} kg</b></div><div><small>Average rate</small><b>₹${fm(kg?amt/kg:0,1)}</b></div><div><small>Total transport</small><b>₹${fm(sum(d,'transport'))}</b></div></div>
+V.party=async()=>{let h='';if(PID){const{data}=await SB.from('purchases').select('*,items(name)').eq('party_id',PID).eq('deleted',false).order('date',{ascending:false}),all=data||[],d=all.filter(r=>r.ok!==false),kg=sum(d,'kg'),amt=d.reduce((a,r)=>a+r.kg*r.rate,0),by={},pa=PT.find(x=>x.id==PID)||{};
+ const url=await signed(all.flatMap(pOf));d.forEach(r=>{const o=by[r.items.name]||(by[r.items.name]={k:0,a:0});o.k+=r.kg;o.a+=r.kg*r.rate});
+ h=`<h3>${esc(pcode(PID))}${pa.phone?' · 📞 '+esc(pa.phone):''}${pa.place?' · '+esc(pa.place):''}</h3><div class="kp"><div><small>Number of visits</small><b>${d.length}</b></div><div><small>Total scrap</small><b>${fm(kg)} kg</b></div><div><small>Average rate</small><b>₹${fm(kg?amt/kg:0,1)}</b></div><div><small>Total transport</small><b>₹${fm(sum(d,'transport'))}</b></div></div>
  <div class="cd">${Object.entries(by).map(([k,o])=>`<div class="it"><b>${esc(k)}</b> · ${fm(o.k)} kg · ₹${fm(o.a/o.k,1)}/kg</div>`).join('')}</div>
- <div class="cd">${d.map(r=>`<div class="it"><b>${r.date.split('-').reverse().join('/')}</b> · ${esc(r.items.name)} ${fm(r.kg)} kg @ ₹${fm(r.rate,2)} · Transport ₹${fm(r.transport)}${rowBtns('purchases',r.id)}${r.photo&&url[r.photo]?`<br><a href="${esc(url[r.photo])}" target="_blank"><img class="th" src="${esc(url[r.photo])}" alt="slip"></a>`:''}</div>`).join('')}</div>`}
+ <div class="cd">${all.map(r=>`<div class="it"><b>${r.date.split('-').reverse().join('/')}</b> · ${esc(r.items.name)} ${fm(r.kg)} kg @ ₹${fm(r.rate,2)} · Transport ₹${fm(r.transport)}${r.ok===false?' <b class="wr">waiting for arrival</b>':rowBtns('purchases',r.id)}<div>${thumbs(r,url)}</div></div>`).join('')}</div>`}
  return`<h2>👥 Party history</h2><div class="cd"><label>Party<input id="pt2" list="pl2" autocomplete="off"></label><datalist id="pl2">${PT.map(p=>`<option value="${esc(p.code+' · '+p.name)}">${esc(p.place||'')}</option>`).join('')}</datalist><button class="pr" onclick="showParty()">Show history</button></div>`+h};
 function showParty(){const p=PT.find(x=>x.code==v('pt2').split(' · ')[0].trim());if(!p)return toast('Select a party from the list');PID=p.id;render()}
 
@@ -150,17 +190,18 @@ V.users=async()=>{const{data}=await SB.from('profiles').select('*').order('creat
  <label class="ck"><input type="checkbox" id="a${u.id}" ${u.active?'checked':''}> Account active</label>
  <label>Role<select id="r${u.id}">${[['ext','Purchaser (purchase entry only)'],['int','Melting unit staff'],['admin','Admin']].map(([k,l])=>`<option value="${k}" ${u.role==k?'selected':''}>${l}</option>`).join('')}</select></label>
  <div><small>Modules</small><br>${Object.entries(MODS).map(([k,l])=>`<label class="ck"><input type="checkbox" class="m${u.id}" value="${k}" ${u.modules.includes(k)?'checked':''}> ${l.replace('<br>',' ')}</label>`).join('')}</div>
- <div><small>Items allowed to buy (none ticked = all)</small><br>${IT.filter(i=>i.active).map(i=>`<label class="ck"><input type="checkbox" class="i${u.id}" value="${i.id}" ${u.items.includes(i.id)?'checked':''}> ${esc(i.name)}</label>`).join('')}</div>
+ <div><small>Items allowed to buy (none ticked = all). Every purchaser can also choose “New item”.</small><br>${IT.filter(i=>i.active&&i.kind!='new').map(i=>`<label class="ck"><input type="checkbox" class="i${u.id}" value="${i.id}" ${u.items.includes(i.id)?'checked':''}> ${esc(i.name)}</label>`).join('')}</div>
  <button class="pr" onclick="saveUser('${u.id}')">Save</button></div>`).join('')};
 async function saveUser(id){const ck=c=>[...document.querySelectorAll('.'+c+id+':checked')].map(x=>x.value);
  const{error}=await SB.from('profiles').update({active:document.getElementById('a'+id).checked,role:v('r'+id),modules:ck('m'),items:ck('i').map(Number)}).eq('id',id);error?toast(error.message):toast('Saved ✔')}
 
 /* ---------- ADMIN: items (add / remove) ---------- */
 V.items=async()=>{const{data}=await SB.from('items').select('*').order('name');IT=data||[];
- return`<h2>📦 Items (purchase list)</h2><div class="cd">${fld('in','New item name')}<button class="pr" onclick="addItem()">Add item</button></div>
- <div class="cd">${IT.map(i=>`<div class="it"><b>${esc(i.name)}</b> ${i.active?'':'<span class="bad">(disabled)</span>'}<span class="ac"><a href="#" onclick="togItem(${i.id},${!i.active});return false">${i.active?'🗑 Remove':'↩ Re-enable'}</a></span></div>`).join('')}</div>
- <small style="color:var(--mu)">Removed items will not appear in new entries; old history is kept.</small>`};
-async function addItem(){const name=v('in').trim();if(!name)return toast('Enter name');const{error}=await SB.from('items').insert({name});error?toast(error.message):render()}
+ return`<h2>📦 Items</h2><div class="cd">${fld('in','New item name')}<label>Type – decides which stock it goes to<select id="ik">${Object.entries(KL).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label><button class="pr" onclick="addItem()">Add item</button></div>
+ <div class="cd">${IT.map(i=>`<div class="it"><b>${esc(i.kind=='new'?'🆕 '+i.name:i.name)}</b> ${i.active?'':'<span class="bad">(disabled)</span>'}${i.kind=='new'?'<small>Purchasers choose this for something not in the list and write its name. You pick the real item when it arrives.</small>':`<span class="ac"><a href="#" onclick="togItem(${i.id},${!i.active});return false">${i.active?'🗑 Remove':'↩ Re-enable'}</a></span><small>${KL[i.kind||'scrap']||''}</small>`}</div>`).join('')}</div>
+ <small style="color:var(--mu)">Scrap items appear in Melting and can be sold from the yard in Sales. Pellet goes to pellet stock, Ingot to finished ingot stock, Dross to dross stock. Removed items do not appear in new entries; old history is kept.</small>`};
+async function addItem(){const name=v('in').trim();if(name.length<2)return toast('Enter name');const sm=simItem(name);if(sm&&!confirm(`"${name}" looks like "${sm.name}", which is already in the list. Add it anyway?`))return;
+ const{error}=await SB.from('items').insert({name,kind:v('ik')});error?toast(/duplicate|unique/i.test(error.message)?'This item is already in the list':oldDb(error)):render()}
 async function togItem(id,a){await SB.from('items').update({active:a}).eq('id',id);render()}
 
 /* ---------- ADMIN: audit log ---------- */
@@ -174,7 +215,7 @@ let E=[],C={R:[],S:{}},rp=0;
 const dv=(a,b)=>b?a/b:0;
 const cls=x=>x<0?'bad':'ok';
 const F=(id,l,t='number',x='')=>fld(id,l,t,x);
-const names=()=>[...new Set([...IT.filter(i=>i.active).map(i=>i.name),...E.filter(e=>e.item).map(e=>e.item)])];
+const names=()=>[...new Set([...SCRAP().map(i=>i.name),...E.filter(e=>e.item).map(e=>e.item)])];
 const audit=()=>'';
 /* ---------- calculation: FIFO for scrap, average for pellet / ingot / processed metal ---------- */
 /* Eagles Eye engine v3: FIFO scrap lots, average pellet/ingot/processed metal, real-life rules */
@@ -184,7 +225,7 @@ const daysBetween=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 
 /* ---------- replay: the single source of truth ---------- */
 function replay(events,opts){const AVGM=!!(opts&&opts.avg);
- const S={it:{},pel:{k:0,v:0},ing:{k:0,v:0},pm:{k:0,v:0},tr:{},dr:0},R=[],issues=[],seen={};
+ const S={it:{},pel:{k:0,v:0},ing:{k:0,v:0},pm:{k:0,v:0},tr:{},dr:0,drv:0},R=[],issues=[],seen={};
  const A=x=>S.it[x]||(S.it[x]={k:0,v:0,lots:[],last:0}),TI=x=>S.tr[x]||(S.tr[x]={k:0,v:0,last:0});
  let lotNo=0;const retK={};
  const take=(a,kg)=>{const ap=a.k>0?a.v/a.k:(a.last||0);let need=kg,c=0;const used=[];
@@ -194,6 +235,7 @@ function replay(events,opts){const AVGM=!!(opts&&opts.avg);
   a.k-=kg;a.v-=c;return{c,used}};
  const avgTake=(P,kg)=>{const c=(P.k>0?P.v/P.k:P.last||0)*kg;P.k-=kg;P.v-=c;return c};
  const pcost=kg=>avgTake(S.pel,kg);
+ const drTake=kg=>{const c=S.dr>EPS&&S.drv>0?S.drv/S.dr*Math.min(kg,S.dr):0;S.dr-=kg;S.drv-=c;if(S.dr<=EPS)S.drv=0;return c};
  const pools=()=>{const o={};for(const[x,a]of Object.entries(S.it))o[x]=a.k;for(const[x,a]of Object.entries(S.tr))o['Trade: '+x]=a.k;o['Finished ingot']=S.ing.k;o['Dross']=S.dr;o['Processed metal']=S.pm.k;o['Pellet']=S.pel.k;return o};
  const ord=events.map((e,i)=>[e,i]).filter(p=>!p[0].del&&p[0].status!=='pending'&&p[0].status!=='rejected')
    .sort((a,b)=>a[0].date<b[0].date?-1:a[0].date>b[0].date?1:((a[0].t=='open'?0:1)-(b[0].t=='open'?0:1))||(a[0].ts-b[0].ts)||(idn(a[0])-idn(b[0]))||a[1]-b[1]).map(p=>p[0]);
@@ -205,10 +247,13 @@ function replay(events,opts){const AVGM=!!(opts&&opts.avg);
    d.mat=mc;d.inp=inp;const p=pcost(e.pel);d.pc=p;d.cost=mc+p+e.oth+(e.lab||0);
    S.ing.k+=e.ing;S.ing.v+=d.cost;S.ing.last=dv(d.cost,e.ing);S.dr+=e.dr;
    d.rec=dv(e.ing,inp);d.loss=dv(inp-e.ing-e.dr,inp);d.lossKg=inp-e.ing-e.dr;d.lossVal=d.lossKg*dv(mc,inp);d.cpk=dv(d.cost,e.ing)}
-  else if(e.t=='dsell'){S.dr-=e.kg;d.inc=e.kg*e.rate}
-  else if(e.t=='drem'){const p=pcost(e.pel),c=p+e.oth+(e.tr||0);d.pc=p;d.cost=c;S.dr-=e.kg;S.ing.k+=e.got;S.ing.v+=c;d.inc=e.res*e.rr;d.rec=dv(e.got,e.kg)}
-  else if(e.t=='dpro'){const c=e.lab+e.to+e.ti;S.dr-=e.sent;S.pm.k+=e.back;S.pm.v+=c;S.pm.last=dv(c,e.back);d.cost=c;d.eff=dv(e.back,e.sent)}
+  else if(e.t=='dsell'){const c=drTake(e.kg);d.cg=c;d.inc=e.kg*e.rate-c}
+  else if(e.t=='drem'){const p=pcost(e.pel),c=p+e.oth+(e.tr||0);d.pc=p;d.cost=c;const dvv=drTake(e.kg);d.dv=dvv;S.ing.k+=e.got;S.ing.v+=c+dvv;d.inc=e.res*e.rr;d.rec=dv(e.got,e.kg)}
+  else if(e.t=='dpro'){const c=e.lab+e.to+e.ti;const dvv=drTake(e.sent);d.dv=dvv;S.pm.k+=e.back;S.pm.v+=c+dvv;S.pm.last=dv(c+dvv,e.back);d.cost=c;d.eff=dv(e.back,e.sent)}
   else if(e.t=='prem'){const a=avgTake(S.pm,e.kg),p=pcost(e.pel);d.pc=p;d.own=p+e.lab+e.tr;d.cost=a+d.own;S.ing.k+=e.got;S.ing.v+=d.cost;d.eff=dv(e.got,e.kg)}
+  else if(e.t=='ibuy'){const t=e.kg*e.rate+e.tr;S.ing.k+=e.kg;S.ing.v+=t;S.ing.last=t/e.kg;d.tot=t}
+  else if(e.t=='dbuy'){const t=e.kg*e.rate+e.tr;S.dr+=e.kg;S.drv+=t;d.tot=t}
+  else if(e.t=='ssell'){const r=take(A(e.item),e.kg),paid=e.rcv!=null&&e.rcv!==''?n(e.rcv):e.kg;d.amt=paid*e.rate;d.cg=r.c;d.used=r.used;d.cpk=dv(r.c,e.kg);d.profit=d.amt-r.c-e.tr;d.short=e.kg-paid}
   else if(e.t=='tbuy'){const a=TI(e.item),t=e.kg*e.rate+e.tr+e.oth;a.k+=e.kg;a.v+=t;a.last=t/e.kg;d.tot=t}
   else if(e.t=='tsell'){const a=TI(e.item),cp=a.k>0?dv(a.v,a.k):a.last,cg=cp*e.kg;a.k-=e.kg;a.v-=cg;d.amt=e.kg*e.rate;d.profit=d.amt-cg-e.tr-e.oth;d.cpk=cp}
   else if(e.t=='sell'){const cp=S.ing.k>0?dv(S.ing.v,S.ing.k):S.ing.last,cg=cp*e.kg,paid=e.rcv!=null&&e.rcv!==''?n(e.rcv):e.kg;S.ing.k-=e.kg;S.ing.v-=cg;d.amt=paid*e.rate;d.cpk=cp;d.cg=cg;d.profit=d.amt-cg-e.tr;d.short=e.kg-paid;d.shortVal=d.short*e.rate}
@@ -220,7 +265,7 @@ function replay(events,opts){const AVGM=!!(opts&&opts.avg);
   else if(e.t=='adj'){const [pt,nm]=String(e.pool).split(':'),dl=e.kg;d.profit=0;
    if(pt=='it'){const a=A(nm);if(dl<0){const r=take(a,-dl);d.wo=r.c}else{const rate=e.rate!=null?e.rate:(a.k>0?a.v/a.k:a.last||0),c=dl*rate;a.k+=dl;a.v+=c;a.lots.push({id:e.id||('L'+(++lotNo)),date:e.date,party:'COUNT',kg0:dl,kg:dl,pk:rate});d.found=c}}
    else if(pt=='pel'||pt=='ing'||pt=='pm'){const P=pt=='pel'?S.pel:pt=='ing'?S.ing:S.pm;if(dl<0)d.wo=avgTake(P,-dl);else{const c=dl*(P.k>0?P.v/P.k:P.last||0);P.k+=dl;P.v+=c;d.found=c}}
-   else if(pt=='dr')S.dr+=dl;
+   else if(pt=='dr'){if(dl<0)d.wo=drTake(-dl);else S.dr+=dl}
    d.profit=(d.found||0)-(d.wo||0)}
   R.push(d);seen[e.id]=d;
   const p=pools();for(const[k,v]of Object.entries(p))if(v<-0.001&&!issues.some(i=>i.pool==k&&!i.cleared))issues.push({id:e.id,date:e.date,t:e.t,pool:k,short:-v});
@@ -241,7 +286,7 @@ function validateEntry(e){const w=[];const bad=m=>({ok:false,why:m,warn:w});
   if(e.pel/inp>0.25)w.push('Pellet use is very high');return{ok:true,warn:w}}
  if(e.t=='dpro'){if(e.back>e.sent)return bad('Processed metal cannot be more than dross sent');return pos(e.sent,'Dross sent')||{ok:true,warn:w}}
  if(e.t=='prem'||e.t=='drem'){if(e.got>e.kg)return bad('Ingot cannot be more than metal melted');return pos(e.kg,'Weight')||{ok:true,warn:w}}
- if(e.t=='sell'||e.t=='tsell'){if(n(e.rcv)>e.kg)return bad('Received kg cannot be more than sent kg');return pos(e.kg,'Weight')||pos(e.rate,'Rate')||{ok:true,warn:w}}
+ if(e.t=='sell'||e.t=='tsell'||e.t=='ssell'){if(n(e.rcv)>e.kg)return bad('Received kg cannot be more than sent kg');return pos(e.kg,'Weight')||pos(e.rate,'Rate')||{ok:true,warn:w}}
  if(e.t=='open')return pos(e.kg,'Weight')||(e.pool!='dr'?pos(e.rate,'Rate'):null)||{ok:true,warn:w};
  if(e.t=='sret'){return pos(e.kg,'Return kg')||{ok:true,warn:w}}
  return{ok:true,warn:w}}
@@ -312,12 +357,12 @@ const repView=()=>{const days=[7,30,'m',0][rp],P=per(days),S=C.S,T=a=>`<table>${
 const stOf=days=>days=='m'?today().slice(0,8)+'01':days?ymd(Date.now()-(days-1)*864e5):'0';
 let PEND=[],LATE=[],CA={R:[],S:{it:{}}};
 const per=(days,RR)=>perR(stOf(days),'9999',RR);
-const PTT=P=>P.sp+P.di+P.tp+(P.adj||0)+(P.sr||0);
+const PTT=P=>P.sp+P.di+P.tp+(P.adj||0)+(P.sr||0)+(P.ssp||0);
 function perR(st,en,RR=C.R){const R=RR.filter(r=>r.date>=st&&r.date<=en);
  const s=(t,f)=>R.filter(r=>r.t==t).reduce((a,r)=>a+(f(r)||0),0);
  return{bk:s('buy',r=>r.kg),bv:s('buy',r=>r.tot),bt:s('buy',r=>r.tr),ub:s('buy',r=>r.bill=='No'?r.tot:0),mi:s('melt',r=>r.inp),mg:s('melt',r=>r.ing),md:s('melt',r=>r.dr),mp:s('melt',r=>r.pel),mc:s('melt',r=>r.cost),mo:s('melt',r=>r.oth+(r.lab||0)),
-  sk:s('sell',r=>r.kg),sa:s('sell',r=>r.amt),stt:s('sell',r=>r.tr),sp:s('sell',r=>r.profit),di:s('dsell',r=>r.inc)+s('drem',r=>r.inc),
-  tin:s('buy',r=>r.tr)+s('pel',r=>r.tr)+s('tbuy',r=>r.tr),tout:s('sell',r=>r.tr)+s('tsell',r=>r.tr),tdr:s('dpro',r=>r.to+r.ti)+s('prem',r=>r.tr)+s('drem',r=>r.tr),
+  sk:s('sell',r=>r.kg),sa:s('sell',r=>r.amt),stt:s('sell',r=>r.tr),sp:s('sell',r=>r.profit),ssk:s('ssell',r=>r.kg),ssa:s('ssell',r=>r.amt),ssp:s('ssell',r=>r.profit),di:s('dsell',r=>r.inc)+s('drem',r=>r.inc),
+  tin:s('buy',r=>r.tr)+s('pel',r=>r.tr)+s('tbuy',r=>r.tr)+s('ibuy',r=>r.tr)+s('dbuy',r=>r.tr),tout:s('sell',r=>r.tr)+s('tsell',r=>r.tr)+s('ssell',r=>r.tr),tdr:s('dpro',r=>r.to+r.ti)+s('prem',r=>r.tr)+s('drem',r=>r.tr),
   lab:s('melt',r=>r.oth+(r.lab||0))+s('drem',r=>r.oth)+s('dpro',r=>r.lab)+s('prem',r=>r.lab)+s('tbuy',r=>r.oth)+s('tsell',r=>r.oth),pc:s('melt',r=>r.pc)+s('drem',r=>r.pc)+s('prem',r=>r.pc),
   tp:s('tsell',r=>r.profit),tk:s('tsell',r=>r.kg),ta:s('tsell',r=>r.amt),dps:s('dpro',r=>r.sent),dpb:s('dpro',r=>r.back),prk:s('prem',r=>r.kg),prg:s('prem',r=>r.got),dpc:s('dpro',r=>r.cost),own:s('prem',r=>r.own),lv:s('melt',r=>r.lossVal),mat:s('melt',r=>r.mat),mpc:s('melt',r=>r.pc),nm:R.filter(r=>r.t=='melt').length,adj:s('adj',r=>r.profit),sr:s('sret',r=>r.profit),sh:s('sell',r=>r.shortVal)}}
 const T2=a=>`<table>${a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
@@ -416,14 +461,14 @@ function mx(){const p=per(30),br=n(v('ibr')),rc=n(v('irc'))/100,tg=n(v('itg'));
 /* ---- DB rows -> engine events ---- */
 const DK2=['Send for processing','Remelt processed metal','Remelt dross directly','Sell dross'],KN=k=>k=='Sent for processing'?DK2[0]:k=='Remelt'?DK2[1]:k,TD=['Buy','Sell'],tsOf=r=>Date.parse(r.created_at)||Date.now();
 const iN=id=>(IT.find(i=>i.id==id)||{}).name||'?',pN=id=>(PT.find(p=>p.id==id)||{}).name||'';
-const evP=r=>({id:r.id,t:'buy',date:r.date,ts:tsOf(r),party:pN(r.party_id),item:iN(r.item_id),kg:n(r.kg),rate:n(r.rate),tr:n(r.transport)});
+const evP=r=>{const k=kindOf(r.item_id),b={id:r.id,date:r.date,ts:tsOf(r),kg:n(r.kg),rate:n(r.rate),tr:n(r.transport),party:pN(r.party_id)};if(k=='pellet')return{...b,t:'pel',sup:b.party};if(k=='ingot')return{...b,t:'ibuy'};if(k=='dross')return{...b,t:'dbuy'};if(k=='new')return null;return{...b,t:'buy',item:iN(r.item_id)}};
 const evE=r=>{const d=r.data||{},b={id:r.id,date:r.date,ts:tsOf(r)};
  if(r.module=='pellet')return{...b,t:'pel',kg:n(d.kg),rate:n(d.rate),tr:n(d.tr)};
  if(r.module=='foundry')return{...b,t:'melt',use:d.use||{},pel:n(d.pel),ing:n(d.ing),dr:n(d.dr),oth:n(d.oth),lab:n(d.labr)*Object.values(d.use||{}).reduce((a,x)=>a+n(x),0)};
  if(r.module=='dross'){const kd=KN(d.kind);return kd==DK2[0]?{...b,t:'dpro',proc:(d.proc||'').trim(),sent:n(d.kg),back:n(d.back),lab:n(d.chg)*n(d.kg),to:n(d.tr),ti:0}:kd==DK2[1]?{...b,t:'prem',kg:n(d.kg),got:n(d.back),pel:n(d.pel),lab:n(d.chg)*n(d.kg),tr:n(d.tr)}:kd==DK2[2]?{...b,t:'drem',kg:n(d.kg),got:n(d.back),pel:n(d.pel),oth:n(d.chg)*n(d.kg),tr:n(d.tr),res:n(d.res),rr:n(d.rr)}:{...b,t:'dsell',kg:n(d.kg),rate:n(d.rate)}}
  if(r.module=='open')return{...b,t:'open',pool:d.pool,kg:n(d.kg),rate:n(d.rate)};
  if(r.module=='count')return{...b,t:'adj',pool:d.pool,kg:n(d.kg)};
- if(r.module=='sell')return{...b,t:'sell',buyer:d.buyer||'',kg:n(d.kg),rate:n(d.rate),tr:n(d.tr),rcv:n(d.rcv)>0?n(d.rcv):null};
+ if(r.module=='sell')return{...b,t:d.item&&d.item!='Finished ingot'?'ssell':'sell',item:d.item&&d.item!='Finished ingot'?d.item:undefined,buyer:d.buyer||'',kg:n(d.kg),rate:n(d.rate),tr:n(d.tr),rcv:n(d.rcv)>0?n(d.rcv):null};
  if(r.module=='ret')return{...b,t:'sret',ref:d.ref,kg:n(d.kg)};
  return{...b,t:d.dir==TD[0]?'tbuy':'tsell',party:d.party||'',item:d.item||'',kg:n(d.kg),rate:n(d.rate),tr:n(d.tr),oth:n(d.oth),bill:''}};
 
@@ -436,8 +481,8 @@ DF[DK2[2]]=[['kg','Dross remelted kg'],['back','Ingot obtained kg'],['pel','Pell
 DF[DK2[3]]=[['kg','Dross sold kg'],['rate','Sale rate ₹/kg']];
 const ROUTE=()=>`<h3>What do you want to do with the dross?</h3><div class="pl">${[[0,'1a · Send for processing'],[1,'1b · Melt processed metal'],[2,'2 · Remelt directly'],[3,'3 · Sell directly']].map(([i,l])=>`<button class="${dk==DK2[i]?'on':''}" onclick="dk=DK2[${i}];ed=null;render()">${l}</button>`).join('')}</div><small>Route 1: process first (1a), then melt the returned metal (1b) · Route 2: melt the dross yourself · Route 3: sell the dross as it is.</small>`;
 /* ---- stock shown while entering ---- */
-function liveStk(){if(!P||!canEdit())return;const m=cur,mp=[];if(m=='buy'){const it=IT.find(i=>i.id==v('it'));if(it)mp.push(['kg',it.name,1])}
- if(m=='pellet')mp.push(['kg','Pellet',1]);if(m=='sell')mp.push(['kg','Finished ingot',-1]);if(m=='trade'&&v('item').trim())mp.push(['kg','Trade: '+v('item').trim(),v('dir')=='Buy'?1:-1]);
+function liveStk(){if(!P||!canEdit())return;const m=cur,mp=[];if(m=='buy'){const it=IT.find(i=>i.id==v('it'));if(it&&it.kind!='new')mp.push(['kg',poolOfItem(it.id),1])}
+ if(m=='pellet')mp.push(['kg','Pellet',1]);if(m=='sell')mp.push(['kg',v('item')||'Finished ingot',-1]);if(m=='trade'&&v('item').trim())mp.push(['kg','Trade: '+v('item').trim(),v('dir')=='Buy'?1:-1]);
  if(m=='foundry'){document.querySelectorAll('.um').forEach(e=>mp.push([e.id,e.dataset.n,-1]));mp.push(['pel','Pellet',-1])}
  if(m=='dross'){mp.push(['kg',dk==DK2[1]?'Processed metal':'Dross',-1]);if(dk==DK2[1]||dk==DK2[2])mp.push(['pel','Pellet',-1])}
  const own=ed&&(m=='buy'?ed.party_id:ed.module==m)?kgOf(m=='buy'?evP(ed):evE(ed)):{};document.querySelectorAll('.fh').forEach(x=>x.remove());
@@ -462,12 +507,12 @@ async function fetchAll(tb){let o=[],f=0;for(;;){const{data,error}=await SB.from
 let STK={};
 async function loadStk(){if(!canEdit()){STK={};return}const{data,error}=await SB.rpc('stock_kg');if(error)throw new Error('Could not load stock. '+error.message);STK={};(data||[]).forEach(r=>STK[r.pool]=+r.kg)}
 const kgOf=e=>e?pools(calc([e]).S):{};
-async function loadData(){const[a,b,pt,im]=await Promise.all([fetchAll('purchases'),fetchAll('entries'),SB.from('parties').select('*').order('name'),SB.from('items').select('*').order('name')]);if(pt.data)PT=pt.data;if(im.data)IT=im.data;LATE=[...a.map(x=>['purchases',x]),...b.map(x=>['entries',x])].filter(x=>x[1].late_reason&&Date.parse(x[1].created_at)>Date.now()-30*864e5).sort((p,q)=>p[1].created_at<q[1].created_at?1:-1);PEND=[...a.filter(x=>x.ok===false).map(x=>['purchases',x]),...b.filter(x=>x.ok===false).map(x=>['entries',x])];E=[...a.filter(x=>x.ok!==false).map(evP),...b.filter(x=>x.ok!==false).map(evE)];C=calc();CA=EE.replay(E,{avg:true});return C}
+async function loadData(){const[a,b,pt,im]=await Promise.all([fetchAll('purchases'),fetchAll('entries'),SB.from('parties').select('*').order('name'),SB.from('items').select('*').order('name')]);if(pt.data)PT=pt.data;if(im.data)IT=im.data;LATE=[...a.map(x=>['purchases',x]),...b.map(x=>['entries',x])].filter(x=>x[1].late_reason&&Date.parse(x[1].created_at)>Date.now()-30*864e5).sort((p,q)=>p[1].created_at<q[1].created_at?1:-1);PEND=[...a.filter(x=>x.ok===false).map(x=>['purchases',x]),...b.filter(x=>x.ok===false).map(x=>['entries',x])];E=[...a.filter(x=>x.ok!==false).map(evP).filter(Boolean),...b.filter(x=>x.ok!==false).map(evE)];C=calc();CA=EE.replay(E,{avg:true});return C}
 /* would this change make stock negative on any PAST day? */
 async function dips(id,ne){await loadData();const key=i=>i.id+'|'+i.pool,was=new Set(C.allIssues.map(key));return calc(E.filter(e=>e.id!==id).concat(ne?[ne]:[])).allIssues.filter(i=>i.short>0.5&&!was.has(key(i))).slice(0,3)}
 async function chk(tb,row){await loadStk();const ne=tb=='purchases'?evP(row):evE(row);if(ed&&ed.created_at)ne.ts=tsOf(ed);
  const ok=EE.validateEntry(ne);if(!ok.ok){toast(ok.why);return false}if(ok.warn.length&&!confirm(ok.warn.join('\n')+'\n\nSave anyway?'))return false;
- const od=ed&&ed.id===row.id?kgOf(tb=='purchases'?evP(ed):evE(ed)):{},nd=kgOf(ne),ks=[...new Set([...Object.keys(od),...Object.keys(nd)])],see=k=>adm()||!(k=='Finished ingot'||k.startsWith('Trade: '));
+ const od=ed&&ed.id===row.id&&ed.ok!==false?kgOf(tb=='purchases'?evP(ed):evE(ed)):{},nd=kgOf(ne),ks=[...new Set([...Object.keys(od),...Object.keys(nd)])],see=k=>adm()||!(k=='Finished ingot'||k.startsWith('Trade: '));
  let bad=ks.filter(see).map(k=>[k,(STK[k]||0)-(od[k]||0)+(nd[k]||0),(nd[k]||0)-(od[k]||0)]).filter(a=>a[1]<-0.5&&a[2]<-0.01).map(a=>`<b>${esc(a[0])}</b> – ${fm(-a[1],1)} kg short`);
  if(!bad.length&&adm())bad=(await dips(row.id,ne)).map(i=>`<b>${esc(i.pool)}</b> – ${fm(i.short,1)} kg short on ${dm(i.date)}`);
  if(!bad.length)return true;document.querySelectorAll('.wn').forEach(x=>x.remove());$('#app').insertAdjacentHTML('afterbegin',`<div class="wn">⚠ Stock is short: ${bad.join(', ')}.<br>First record that stock (purchase / pellet / melting), then save this entry.</div>`);scrollTo(0,0);return false}
@@ -483,10 +528,11 @@ function csvOf(d){const q=x=>{let s=String(x??'');if(/^[=+\-@]/.test(s)&&isNaN(s
  return'\ufeff'+[['Date','Type','Party','Item','Kg','Rate','Transport','Amount','Details','Entered by','Late reason'],...R.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)].map(r=>r.map(q).join(',')).join('\r\n')}
 async function xlSave(){toast('Preparing…');const{data,error}=await SB.rpc('backup_get',{m:'now'});if(error)return toast(error.message);dl(`eagles-eye-entries-${today()}.csv`,csvOf(data),'text/csv');toast('List saved ✔ It opens in Excel')}
 async function bkBack(el){const f=el.files[0];if(!f)return;let j;try{j=JSON.parse(await f.text())}catch(e){return toast('This file cannot be read')}if(!confirm('Put this backup into this app?'))return;const{data,error}=await SB.rpc('backup_restore',{j});if(error)return toast(error.message);toast(data);cur='home';render()}
-const pendView=()=>PEND.length?`<h3>⏳ Late entries waiting for you</h3><div class="cd">${PEND.map(([t,x])=>`<div class="it"><b>${dm(x.date)}</b> · ${t=='purchases'?`${esc(pN(x.party_id))} · ${esc(iN(x.item_id))} ${fm(x.kg)} kg @ ₹${fm(x.rate,2)}`:sm(x.module,x.data)}<small>Reason: ${esc(x.late_reason||'')}</small><button class="pr" style="width:auto;padding:8px 14px;font-size:14px" onclick="appr('${t}','${x.id}')">Approve</button> <button class="lk" style="padding:8px" onclick="rej('${t}','${x.id}')">Reject</button></div>`).join('')}</div>`:'';
+const pendView=()=>PEND.some(x=>x[0]=='entries')?`<h3>⏳ Late entries waiting for you</h3><div class="cd">${PEND.filter(x=>x[0]=='entries').map(([t,x])=>`<div class="it"><b>${dm(x.date)}</b> · ${t=='purchases'?`${esc(pN(x.party_id))} · ${esc(iN(x.item_id))} ${fm(x.kg)} kg @ ₹${fm(x.rate,2)}`:sm(x.module,x.data)}<small>Reason: ${esc(x.late_reason||'')}</small><button class="pr" style="width:auto;padding:8px 14px;font-size:14px" onclick="appr('${t}','${x.id}')">Approve</button> <button class="lk" style="padding:8px" onclick="rej('${t}','${x.id}')">Reject</button></div>`).join('')}</div>`:'';
 async function appr(t,id){const x=PEND.find(p=>p[1].id==id)[1],b=await dips(id,t=='purchases'?evP(x):evE(x));if(b.length)return toast('Cannot approve: '+b.map(i=>i.pool+' '+fm(i.short,1)+' kg short on '+dm(i.date)).join(', '));const{error}=await SB.from(t).update({ok:true}).eq('id',id);if(error)return toast(error.message);toast('Approved ✔');render()}
 async function rej(t,id){if(!confirm('Reject this entry?'))return;const{error}=await SB.from(t).update({deleted:true}).eq('id',id);if(error)return toast(error.message);toast('Rejected');render()}
-V.home=async()=>{const[,{count},lw]=await Promise.all([loadData(),SB.from('profiles').select('id',{count:'exact',head:true}).eq('active',false),SB.rpc('low_list')]);if(!BK){const b=await SB.rpc('backup_due');if(b.data)BK=b.data}const nm={};if(LATE.length)((await SB.from('profiles').select('id,name')).data||[]).forEach(x=>nm[x.id]=x.name);return lowView(lw.data)+bkView()+(count?`<div class="wn">🔔 ${count} user(s) waiting for your approval. <a href="#" onclick="cur='users';render();return false">Open Users</a></div>`:'')+pendView()+procWarn()+lateView(nm)+(await priceCard())+repView()};
+V.home=async()=>{const[,{count},lw]=await Promise.all([loadData(),SB.from('profiles').select('id',{count:'exact',head:true}).eq('active',false),SB.rpc('low_list')]);if(!BK){const b=await SB.rpc('backup_due');if(b.data)BK=b.data}const nm={};if(LATE.length)((await SB.from('profiles').select('id,name')).data||[]).forEach(x=>nm[x.id]=x.name);Promise.resolve(SB.rpc('tg_check')).catch(()=>{});return lowView(lw.data)+(await arrList())+bkView()+(count?`<div class="wn">🔔 ${count} user(s) waiting for your approval. <a href="#" onclick="cur='users';render();return false">Open Users</a></div>`:'')+pendView()+procWarn()+lateView(nm)+(await priceCard())+repView()};
+V.trade=async()=>(await modView('trade')).replace('</h2>','</h2><div class="wn">Trade is only for deals where goods go straight from seller to buyer. Goods that come to your yard (bought in Purchase, like UBC) are sold in <b>Sales</b>.</div>');
 V.ins=async()=>{await loadData();return INS()};
 V.avg=async()=>{await loadData();return avgView()};
 /* ================= Report ================= */
@@ -505,7 +551,7 @@ V.rpt=async()=>{await loadData();const R=rptRanges(),A=perR(R.c[0],R.c[1]),B=R.p
  const cr=(P,f)=>P?f(P):null,ing=P=>P.mg,cogs=P=>P.sa-P.sp-P.stt,net=P=>PTT(P);
  const hd=[R.p?ld(R.c[0])+' – '+ld(R.c[1]):'All time',R.p?ld(R.p[0])+' – '+ld(R.p[1]):''];
  const row=(l,f,g,o={})=>({l,a:f(A),p:B?f(B):null,f:o.f||rupee,g,b:o.b});
- const pl=[{sep:'Profit and loss'},row('Ingot sales revenue',P=>P.sa,1),row('Cost of ingots sold (FIFO scrap + pellet + labour)',P=>cogs(P),-1),row('Sales transport',P=>P.stt,-1),row('Ingot gross profit',P=>P.sp,1,{b:1}),row('Dross income',P=>P.di,1),row('Trading profit',P=>P.tp,1),row('Stock count differences',P=>P.adj,1),row('Sale returns effect',P=>P.sr,1),row('Short weight at buyers (already in sales)',P=>P.sh,-1),row('NET PROFIT',net,1,{b:1}),row('Profit per kg of ingot sold',P=>dv(P.sp+P.di,P.sk),1,{f:r2})];
+ const pl=[{sep:'Profit and loss'},row('Ingot sales revenue',P=>P.sa,1),row('Cost of ingots sold (FIFO scrap + pellet + labour)',P=>cogs(P),-1),row('Sales transport',P=>P.stt,-1),row('Ingot gross profit',P=>P.sp,1,{b:1}),row('Dross income',P=>P.di,1),row('Scrap sold from yard',P=>P.ssp||0,1),row('Trading profit',P=>P.tp,1),row('Stock count differences',P=>P.adj,1),row('Sale returns effect',P=>P.sr,1),row('Short weight at buyers (already in sales)',P=>P.sh,-1),row('NET PROFIT',net,1,{b:1}),row('Profit per kg of ingot sold',P=>dv(P.sp+P.di,P.sk),1,{f:r2})];
  const unit=[{sep:'Cost build-up per kg of ingot made'},row('Scrap cost (FIFO)',P=>dv(P.mat,P.mg),-1,{f:r2}),row('Pellet',P=>dv(P.mpc,P.mg),-1,{f:r2}),row('Labour and other',P=>dv(P.mo,P.mg),-1,{f:r2}),row('Ingot cost per kg',P=>dv(P.mc,P.mg),-1,{f:r2,b:1}),row('Average sale rate',P=>dv(P.sa,P.sk),1,{f:r2}),row('Margin per kg (rate − cost − transport)',P=>P.sk&&P.mg?dv(P.sa,P.sk)-dv(P.mc,P.mg)-dv(P.stt,P.sk):0,1,{f:r2,b:1})];
  const yl=[{sep:'Production yield'},row('Melting batches',P=>P.nm,0,{f:x=>fm(x)}),row('Scrap melted',P=>P.mi,0,{f:kg}),row('Ingot obtained',P=>P.mg,0,{f:kg}),row('Recovery',P=>dv(P.mg,P.mi)*100,1,{f:pc,b:1}),row('Dross',P=>dv(P.md,P.mi)*100,0,{f:pc}),row('Metal lost',P=>dv(P.mi-P.mg-P.md,P.mi)*100,-1,{f:pc}),row('Metal lost in money',P=>P.lv,-1),row('Pellet per ton melted',P=>dv(P.mp,P.mi)*1000,-1,{f:kg})];
  const bp=[{sep:'Buying'},row('Scrap bought (net kg)',P=>P.bk,0,{f:kg}),row('Average landed rate',P=>dv(P.bv,P.bk),-1,{f:r2}),row('Inward transport per kg',P=>dv(P.tin,P.bk),-1,{f:r2}),row('Ingot sold',P=>P.sk,0,{f:kg})];
@@ -583,7 +629,7 @@ V.cmp=async()=>{await loadData();return`<h2>⚖️ FIFO and Average</h2><div cla
 /* ================= Settings: phone alerts and month close ================= */
 const EV={buy:'New purchase',melt:'Melting, pellet purchase and dross',low:'Stock running low',user:'New user waiting for approval',chg:'Staff changed or deleted an entry',sale:'Sale, trade and return',bak:'Monthly backup saved'};
 V.conf=async()=>{const{data:c,error}=await SB.rpc('conf_get');if(error)return'<h2>⚙️ Settings</h2><div class="wn">Run 4_update.sql in Supabase first, then open this page again.</div>';const on=(c.on||'').split(','),lm=c.low||{};await loadData();const PO=POOLS().map(([p,k])=>[plb(p),k]);if(!BK){const b=await SB.rpc('backup_due');if(b.data)BK=b.data}
- return`<h2>⚙️ Settings</h2><h3>📲 Telegram alerts on your phone</h3><div class="cd"><div class="note2" style="margin:0 0 10px">Status: <b class="${c.telegram?'ok':'bad'}">${c.telegram?'Connected':'Not connected yet'}</b></div>
+ return`<h2>⚙️ Settings</h2><h3>📲 Telegram alerts on your phone</h3><div class="cd"><div class="note2" style="margin:0 0 10px">Status: <b class="${c.telegram?'ok':'bad'}">${c.telegram?'Connected':'Not connected yet'}</b></div>${c.telegram?`<div class="note2" style="margin:0 0 10px">✅ Arrived / ❌ Not OK buttons in Telegram: <b>${!c.v5?'<span class="bad">run 5_update.sql first</span>':c.tg&&c.tg.job?'read every 30-60 seconds':'read when you open the app'}</b>${c.tg&&c.tg.at?` · last check ${ago(c.tg.at)}`:''}</div>`:''}
  ${c.telegram?`<button class="pr" onclick="tgTest()">Send test message</button><div id="tgr" class="fh2"></div><button class="lk" style="padding-top:10px" onclick="tgOff()">Disconnect Telegram</button>`:`<div class="it"><b>1.</b> In Telegram search <b>@BotFather</b>, open it and send <b>/newbot</b>. Give any name, then a username ending in <b>bot</b>.</div><div class="it"><b>2.</b> BotFather sends a long token. Copy it and paste it here.</div><div class="it"><b>3.</b> Open your new bot in Telegram and press <b>Start</b>.</div><div class="it"><b>4.</b> Press the button below.</div>
  <div style="height:10px"></div>${fld('tk','Bot token','password','autocomplete="off"')}<button class="pr" onclick="tgFind()">Find my Telegram and connect</button><div id="tgr" class="fh2"></div>`}</div>
  <h3>Alert me about</h3><div class="cd">${Object.entries(EV).map(([k,l])=>`<label class="ck" style="display:block;margin-bottom:10px"><input type="checkbox" class="ev" value="${k}" ${on.includes(k)?'checked':''}> ${l}</label>`).join('')}<button class="pr" onclick="evSave()">Save choices</button></div>
@@ -591,6 +637,7 @@ V.conf=async()=>{const{data:c,error}=await SB.rpc('conf_get');if(error)return'<h
  <h3>💾 Backup</h3><div class="cd"><small>On the 1st of every month the app saves a full copy by itself. Slip photos are not part of it.</small><div class="note2" style="margin:8px 0">${BK&&BK.length?'Saved copies: '+BK.map(b=>`<a href="#" onclick="bkSave('${b.month}');return false">${mName(b.month)}</a>`).join(', '):'No copy yet. The first one is made after your first entry.'}</div><button class="pr" onclick="bkSave('now')">Save full backup file now</button><button class="pr" style="margin-top:8px;background:#26323f" onclick="xlSave()">Save list for Excel</button><details style="margin-top:12px"><summary><small>Put a backup file back (only in an empty app)</small></summary><input type="file" accept=".json" onchange="bkBack(this)"></details></div>
  <h3>🔑 Change my PIN</h3><div class="cd">${fld('np1','New PIN or password (8 or more is safer)','password','autocomplete="new-password"')}<button class="pr" onclick="pinSave()">Change</button></div>
  <h3>🔒 Close old entries</h3><div class="cd"><small>After you close up to a date, nobody can add, change or delete entries of that date or earlier. You can reopen any time.</small><div class="note2" style="margin:8px 0">${c.lock?`Closed up to <b>${c.lock.split('-').reverse().join('/')}</b>`:'Nothing is closed'}</div>${fld('lk','Close up to','date',`max="${ymd(Date.now()-864e5)}" value="${c.lock||''}"`)}<button class="pr" onclick="lockSave(v('lk'))">Close</button>${c.lock?`<button class="lk" style="padding-top:10px" onclick="lockSave('')">Reopen everything</button>`:''}</div>`};
+const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hour(s) ago':Math.round(m/1440)+' day(s) ago'};
 const cset=async(k,val)=>{const{error}=await SB.rpc('conf_set',{k,val});if(error){toast(error.message);return false}return true},tgSay=m=>{const e=$('#tgr');if(e)e.innerHTML=m};let TGT='';
 async function tgFind(){const t=v('tk').trim();if(!/^\d+:[\w-]{30,}$/.test(t))return toast('Paste the full token from BotFather');tgSay('Looking…');let j;try{j=await(await fetch('https://api.telegram.org/bot'+t+'/getUpdates')).json()}catch(e){TGT=t;return tgSay('<span class="bad">Could not reach Telegram from this browser.</span> Check internet and press again, or enter your chat number yourself: in Telegram open <b>@userinfobot</b>, press Start, copy the <b>Id</b> number.'+fld('ci','Your chat number','number')+'<button class="pr" onclick="tgSave(v(\'ci\'))">Connect with this number</button>')}
  if(!j.ok)return tgSay('<span class="bad">Telegram did not accept this token. Copy it again from BotFather.</span>');const m={};j.result.forEach(u=>{const c=(u.message||u.my_chat_member||{}).chat;if(c)m[c.id]=c.title||[c.first_name,c.last_name].filter(Boolean).join(' ')||c.username||String(c.id)});TGT=t;const k=Object.keys(m);
@@ -606,29 +653,30 @@ async function lockSave(d){if(d===''&&!confirm('Reopen all closed entries?'))ret
 
 /* ================= Opening stock and physical count ================= */
 let oc=0;const PL={pel:'Pellet',ing:'Finished ingot',pm:'Processed metal',dr:'Dross'},plb=p=>PL[p]||String(p).replace(/^it:/,'');
-const POOLS=()=>[...new Set([...IT.filter(i=>i.active).map(i=>i.name),...Object.keys(C.S.it)])].map(x=>['it:'+x,(C.S.it[x]||{}).k||0]).concat([['ing',C.S.ing.k],['pel',C.S.pel.k],['dr',C.S.dr],['pm',C.S.pm.k]]);
+const POOLS=()=>[...new Set([...SCRAP().map(i=>i.name),...Object.keys(C.S.it)])].map(x=>['it:'+x,(C.S.it[x]||{}).k||0]).concat([['ing',C.S.ing.k],['pel',C.S.pel.k],['dr',C.S.dr],['pm',C.S.pm.k]]);
 V.open=async()=>{await loadData();const ls=C.R.filter(r=>r.t==(oc?'adj':'open')).reverse(),fst=C.R.filter(r=>r.t!='open'&&r.t!='adj')[0];
  const list=`<h3>Saved entries</h3><div class="cd">${ls.map(r=>`<div class="it"><b>${dm(r.date)}</b> · ${esc(plb(r.pool))} ${oc&&r.kg>0?'+':''}${fm(r.kg,1)} kg${oc?` (₹${fm(r.profit)})`:r.rate?` @ ₹${fm(r.rate,2)}`:''}<a href="#" class="ac" onclick="delRow('entries','${r.id}');return false">🗑</a></div>`).join('')||'<small>Nothing saved yet</small>'}</div>`;
  const box=(p,k,i)=>`<div class="sub"><div class="fh2">📦 ${esc(plb(p))}, in stock now: <b>${fm(k,1)} kg</b></div>`;
  return`<h2>📥 Stock set</h2><div class="pl big3"><button class="${oc?'':'on'}" onclick="oc=0;render()">Opening stock</button><button class="${oc?'on':''}" onclick="oc=1;render()">Physical count</button></div>`+(oc?
  `<div class="cd"><small>Weigh what is really there and type it. Leave a box empty to skip it. The app records only the difference and shows it in profit.</small>${POOLS().map(([p,k],i)=>box(p,k,i)+fld('cn'+i,'Weighed kg','number',`data-p="${esc(p)}" data-k="${k}" oninput="cntPrev(this)"`)+'<small class="cx"></small></div>').join('')}<button class="pr" onclick="saveCount()">Save count</button></div>`:
  `<div class="cd"><small>Enter the material you already had before starting this app. Do it once. If one item is lying at two rates, save the older rate first, then come back and save the second.</small>${fld('dt','Date of opening stock','date',`value="${fst&&fst.date<today()?fst.date:today()}" max="${today()}"`)}${POOLS().map(([p,k],i)=>box(p,k,i)+`<div class="sg">${fld('ok'+i,'Opening kg','number',`data-p="${esc(p)}"`)}${p=='dr'?'':fld('or'+i,p=='ing'||p=='pm'?'Your cost ₹/kg':'Rate ₹/kg with transport')}</div></div>`).join('')}<button class="pr" onclick="saveOpen()">Save opening stock</button></div>`)+list};
-const oldDb=e=>/module|check constraint/i.test(e.message)?'Run 4_update.sql in Supabase first':e.message;
+const oldDb=e=>/kind|new_item|item_pool/i.test(e.message)?'Run 6_update.sql in Supabase first':/photo_f|photo_b|rej_note|party_phone|status/i.test(e.message)?'Run 5_update.sql in Supabase first':/module|check constraint/i.test(e.message)?'Run 4_update.sql in Supabase first':e.message;
 async function saveOpen(){const rows=[],dt=v('dt');if(!dt)return toast('Enter date');if(dt>today())return toast('Future date is not allowed');
  for(const el of document.querySelectorAll('[id^=ok]')){const p=el.dataset.p,q=n(el.value),rt=n(v('or'+el.id.slice(2)));if(el.value==='')continue;if(q<=0)return toast(plb(p)+': kg must be more than 0');if(p!='dr'&&rt<=0)return toast(plb(p)+': enter the rate');rows.push({module:'open',date:dt,data:{pool:p,kg:q,rate:rt}})}
  if(!rows.length)return toast('Enter kg for at least one item');const{error}=await SB.from('entries').insert(rows);if(error)return toast(oldDb(error));toast('Opening stock saved ✔');render()}
 function cntPrev(el){const d=n(el.value)-n(el.dataset.k),o=el.closest('.sub').querySelector('.cx');o.innerHTML=el.value===''?'':Math.abs(d)<=.5?'Matches':`Difference <b class="${d<0?'bad':'ok'}">${d>0?'+':''}${fm(d,1)} kg</b>`}
 async function saveCount(){const rows=[];for(const el of document.querySelectorAll('[id^=cn]')){if(el.value==='')continue;if(n(el.value)<0)return toast('Weight cannot be negative');const d=Math.round((n(el.value)-n(el.dataset.k))*1000)/1000;if(Math.abs(d)>.5)rows.push({module:'count',date:today(),data:{pool:el.dataset.p,kg:d}})}
  if(!rows.length)return toast('No difference to record');const{error}=await SB.from('entries').insert(rows);if(error)return toast(oldDb(error));toast(rows.length+' difference(s) saved ✔');render()}
-FD.sell=[['buyer','Buyer / vehicle no.','text'],['kg','Weight sent kg'],['rcv','Weight received by buyer kg (optional)'],['rate','Rate ₹/kg'],['tr','Transport ₹']];
+const FDS0=[['buyer','Buyer / vehicle no.','text'],['kg','Weight sent kg'],['rcv','Weight received by buyer kg (optional)'],['rate','Rate ₹/kg'],['tr','Transport ₹']];FD.sell=FDS0;
 FD.trade=[['dir','Type','sel',TD],['party','Party / company','text'],['item','Item (UBC/Turning/Ingot)','text'],['kg','Weight kg'],['rate','Rate ₹/kg'],['tr','Transport ₹'],['oth','Other cost ₹ (commission/labour)']];
-TT.sell='🚚 Ingot sales';TT.trade='🤝 Trading (direct deals)';
-const sm=(m,d)=>m=='ret'?`Sale return ${fm(d.kg)} kg`:m=='sell'?`${esc(d.buyer||'')} ${fm(d.kg)} kg${n(d.rcv)>0&&n(d.rcv)<n(d.kg)?` (buyer weighed ${fm(d.rcv)} kg)`:''} @ ₹${fm(d.rate,2)} · Transport ₹${fm(d.tr)}`:m=='trade'?`${esc(d.dir)} · ${esc(d.party||'')} · ${esc(d.item||'')} ${fm(d.kg)} kg @ ₹${fm(d.rate,2)} · Transport ₹${fm(d.tr)} · other cost ₹${fm(d.oth)}`:sm0(m,d);
+TT.sell='🚚 Sales';TT.trade='🤝 Trading (direct deals)';
+const sm=(m,d)=>m=='ret'?`Sale return ${fm(d.kg)} kg`:m=='sell'?`${d.item&&d.item!='Finished ingot'?'<b>'+esc(d.item)+'</b> (scrap) · ':''}${esc(d.buyer||'')} ${fm(d.kg)} kg${n(d.rcv)>0&&n(d.rcv)<n(d.kg)?` (buyer weighed ${fm(d.rcv)} kg)`:''} @ ₹${fm(d.rate,2)} · Transport ₹${fm(d.tr)}`:m=='trade'?`${esc(d.dir)} · ${esc(d.party||'')} · ${esc(d.item||'')} ${fm(d.kg)} kg @ ₹${fm(d.rate,2)} · Transport ₹${fm(d.tr)} · other cost ₹${fm(d.oth)}`:sm0(m,d);
 
 
 /* ---- party history + smart rate hint at purchase entry ---- */
 let HIST=[],IAVG=null;
 async function loadHist(){const box=$('#hist');if(!box)return;const p=PT.find(x=>x.code==v('pt').split(' · ')[0].trim());
+ const pp=$('#pph');if(pp)pp.innerHTML=p&&mob(p.phone).length<10?`<div class="wn">This party has no mobile number. Add it to continue.${fld('pp2','Party mobile number','tel','inputmode="tel"')}<button class="pr" onclick="setPh(${p.id})">Save mobile</button></div>`:'';
  if(!p){box.innerHTML='';HIST=[];IAVG=null;hint();return}
  const[a,b]=await Promise.all([SB.rpc('party_recent',{p:p.id}),SB.rpc('item_avg',{it:+v('it')||0})]);HIST=a.data||[];IAVG=b.data;
  box.innerHTML=HIST.length?`<div class="sub"><b>${esc(p.name)} (${esc(p.code)}) – last ${HIST.length} purchases</b><table>${HIST.map(r=>`<tr><td>${dm(r.date)}<br><small>${esc(r.item)}</small></td><td>${fm(r.kg)} kg</td><td>₹${fm(r.rate,2)}/kg</td><td>₹${fm(r.transport)}</td></tr>`).join('')}</table><small>Columns: date/item · weight · rate · transport</small></div>`:`<div class="sub">First purchase from ${esc(p.name)} – no history yet.</div>`;hint()}
