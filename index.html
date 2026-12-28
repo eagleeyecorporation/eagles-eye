@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#16202a"><title>Eagles Eye</title>
+<meta name="theme-color" content="#0f3f9a"><title>Eagles Eye</title>
 <style>
 :root{--bg:#e8ecef;--cd:#fff;--tx:#16202a;--mu:#5d6b78;--bd:#cdd5db;--ac:#e8590c;--ok:#1b7a45;--bad:#c0392b;--hd:#16202a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Noto Sans Gujarati","Nirmala UI",Shruti,system-ui,sans-serif;padding-bottom:84px}
@@ -36,8 +36,31 @@ nav button{flex:0 0 auto;min-width:68px;padding:9px 8px;background:none;border:0
 summary{cursor:pointer}details.cd{margin-bottom:8px}.sx{overflow-x:auto}.pl.big3 button{flex:1;padding:10px 6px;font-weight:700}
 .kp div{border:0;color:#fff}.kp div:nth-child(1){background:#12806c}.kp div:nth-child(2){background:#2f6fd0}.kp div:nth-child(3){background:#c0453a}.kp div:nth-child(4){background:#26323f}.kp small{color:#ffffffe0}.kp b.ok,.kp b.bad{color:#fff}.kp b{font-size:21px}
 @media(min-width:900px){main{max-width:960px}.sg.q,.kp{grid-template-columns:repeat(4,1fr)}nav button:first-child{margin-left:auto}nav button:last-child{margin-right:auto}}
+/* ===== design 2 ===== */
+:root{--bg:#f4f6fb;--cd:#fff;--tx:#14213d;--mu:#64708a;--bd:#e3e8f2;--ac:#1d5fd1;--ac2b:#0f3f9a;--hd:#0f3f9a;--soft:#eef2fa}
+header{background:linear-gradient(100deg,#0f3f9a,#1d6fd8);position:sticky;top:0;z-index:6}
+.hb{display:flex;gap:8px}.cd{border-radius:14px;box-shadow:0 1px 3px #1420400f}.pr{border-radius:10px;background:var(--ac)}
+input,select,textarea{border-radius:10px}textarea{font:inherit;padding:10px;border:1.5px solid var(--bd);background:#f6f8fc;color:var(--tx)}
+.hero{background:linear-gradient(120deg,#0f3f9a,#2479e0);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px}.hero h2{margin:0;font-size:20px}.hero>small{opacity:.85}
+.hs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.hs div{background:#ffffff1f;border:1px solid #ffffff2e;border-radius:12px;padding:10px}.hs small{display:block;font-size:11.5px;opacity:.85}.hs b{font-size:21px;display:block}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.tl button{border:0;border-radius:14px;color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:13px 4px}.tl span{display:block;font-size:23px;margin-bottom:2px}
+.t1{background:#1d5fd1}.t2{background:#12875f}.t3{background:#d9650d}.t4{background:#7a3fd1}.t5{background:#c0354a}.t6{background:#26324a}
+.pa{display:flex;justify-content:space-between;align-items:center;gap:10px;border-left:5px solid #d9650d}.pa button{border:0;border-radius:9px;background:#d9650d;color:#fff;font:inherit;font-weight:700;padding:9px 14px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mu);display:flex;flex-direction:column;justify-content:flex-end;height:100%}.bars i{display:block;background:linear-gradient(#2479e0,#0f3f9a);border-radius:6px 6px 2px 2px;min-height:2px}
+.act{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);font-size:13.5px}.act:last-child{border:0}.act u{text-decoration:none;font-size:18px}.act small{margin-left:auto;color:var(--mu)}
+.def{font-size:12px;color:var(--mu);margin:-5px 0 10px}
+.help li{margin-bottom:6px}.help summary{font-weight:700}
+nav{flex-wrap:wrap;overflow:visible;justify-content:center;box-shadow:0 -2px 10px #1420400f;z-index:7}
+nav button{flex:1 1 0;min-width:0}nav .x{display:none}nav.open{max-height:70vh;overflow:auto}nav.open button{flex:0 0 25%}nav.open .x{display:block}
+@media(min-width:900px){
+ body{padding:0 0 20px 210px}
+ nav{top:0;right:auto;width:210px;bottom:0;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;overflow-y:auto;background:#0f2f73;border:0;padding:10px 8px;max-height:none}
+ nav button,nav .x,nav.open button{display:block;flex:0 0 auto;text-align:left;color:#d5e0f7;font-size:13.5px;padding:9px 12px;border-radius:9px;margin:0!important}
+ nav button br{display:none}nav .on{background:#ffffff24;color:#fff;box-shadow:none}nav .more{display:none}
+ .hs{grid-template-columns:repeat(4,1fr)}.tl{grid-template-columns:repeat(6,1fr)}
+}
 </style></head><body>
-<header><div><b>🦅 Eagles Eye</b><small id="who"></small></div><button id="lo" onclick="out()" style="display:none">Logout</button></header>
+<header><div><b>🦅 Eagles Eye</b><small id="who"></small></div><div class="hb"><button id="hide" onclick="hideBtn()" style="display:none">🙈 Hide</button><button id="lo" onclick="out()" style="display:none">Logout</button></div></header>
 <main id="app">Loading…</main><nav id="nav"></nav><div id="t"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
 <script>
@@ -55,14 +78,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fm=(x,d=0)=>Number(x||0).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
 const ymd=d=>new Date(d-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>ymd(Date.now());
 const dm=s=>{const a=String(s).slice(0,10).split('-');return a.length==3?a[2]+'/'+a[1]+'/'+a[0]:s},sum=(a,k)=>a.reduce((s,r)=>s+(+r[k]||0),0);
-const MODS={buy:'🛒<br>Purchase',foundry:'🏭<br>Melting',dross:'♻️<br>Dross'},ADM={home:'📊<br>Dashboard',cmp:'⚖️<br>FIFO / Avg',rpt:'📑<br>Report',open:'📥<br>Stock set',conf:'⚙️<br>Settings',ins:'💡<br>Insights',avg:'📈<br>Averages',sell:'🚚<br>Sales',party:'👥<br>Party',pur:'👤<br>Purchasers',rem:'📞<br>Contact',users:'🔑<br>Users',items:'📦<br>Items',audit:'🕘<br>History',prices:'💹<br>Prices'};
+const MODS={buy:'🛒<br>Purchase',foundry:'🏭<br>Melting',dross:'♻️<br>Dross'},ADM={home:'📊<br>Dashboard',cmp:'⚖️<br>FIFO / Avg',rpt:'📑<br>Report',open:'📥<br>Stock set',conf:'⚙️<br>Settings',ins:'💡<br>Insights',avg:'📈<br>Averages',sell:'🚚<br>Sales',party:'👥<br>Party',pur:'👤<br>Purchasers',rem:'📞<br>Contact',users:'🔑<br>Users',items:'📦<br>Items',audit:'🕘<br>History',prices:'💹<br>Prices',help:'❓<br>Help'};
 let P,IT=[],PT=[],cur='',ed=null,PH=null,PHS={},PID=null;
 const adm=()=>P.role=='admin',canEdit=()=>P.role!='ext';
 const kindOf=id=>(IT.find(i=>i.id==id)||{}).kind||'scrap',SCRAP=()=>IT.filter(i=>i.active&&(i.kind||'scrap')=='scrap'),ING=()=>IT.filter(i=>i.active&&i.kind=='ingot'),isG=x=>IT.some(i=>i.kind=='ingot'&&i.name==x),KL={scrap:'Scrap – goes to melting',pellet:'Pellet – fuel',ingot:'Ingot bought to sell (each grade has its own stock)',dross:'Dross'};
 const poolOfItem=id=>({pellet:'Pellet',dross:'Dross',new:'New item'})[kindOf(id)]||(IT.find(i=>i.id==id)||{}).name||'?';
 const nrm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9\u0a80-\u0aff]/g,''),ed2=(a,b)=>{const m=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return m[a.length][b.length]};
 const simItem=nm=>{const a=nrm(nm);return IT.find(i=>{const b=nrm(i.name);return i.kind!='new'&&a&&b&&(a==b||(Math.min(a.length,b.length)>=4&&(a.includes(b)||b.includes(a)))||(Math.min(a.length,b.length)>=4&&ed2(a,b)<=2))})};
-const tabs=()=>adm()?['home','buy','foundry','sell','dross','cmp','rpt','avg','ins','prices','open','conf','party','pur','rem','users','items','audit']:Object.keys(MODS).filter(m=>P.modules.includes(m)).concat(P.remind?['rem']:[]);
+const tabs=()=>adm()?(HID()?['home','buy','help']:['home','buy','foundry','sell','prices','dross','party','pur','rem','rpt','cmp','avg','ins','open','conf','users','items','audit','help']):Object.keys(MODS).filter(m=>P.modules.includes(m)).concat(P.remind?['rem']:[],['help']);
 const myItems=()=>IT.filter(i=>i.active&&(i.kind=='new'?!adm():adm()||!P.items.length||P.items.includes(i.id))).sort((a,b)=>(a.kind=='new')-(b.kind=='new'));
 const toast=m=>{const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)};
 const fld=(id,l,t='text',x='')=>`<label>${l}<input id="${id}" ${t=='number'&&id!='ci'?'type="text" inputmode="decimal" autocomplete="off" data-num="1"':`type="${t}"`} ${x}></label>`;
@@ -79,26 +102,48 @@ function late(){const e=$('#dt');e.readOnly=false;e.max=today();e.min=ymd(Date.n
 const isLate=()=>!adm()&&!ed&&v('dt')<today(),lateOf=()=>isLate()?{late_reason:v('lr').trim()}:{},lateBad=()=>isLate()&&v('lr').trim().length<4,okMsg=l=>l?'Late entry saved ✔':'Saved ✔';
 const val=x=>x!=null&&x!==''?`value="${esc(x)}"`:'';
 
+/* ---------- hide money (screen lock for when someone is looking) ---------- */
+let SHOW=false,HMEM='';
+const hget=()=>{try{return localStorage.getItem('ee_hide')||HMEM}catch(e){return HMEM}},hset=x=>{HMEM=x;try{x?localStorage.setItem('ee_hide',x):localStorage.removeItem('ee_hide')}catch(e){}};
+const HID=()=>!!(P&&P.role=='admin'&&hget());
+const phash=p=>{let h=5381;for(const c of 'ee'+p)h=(h*33+c.charCodeAt(0))>>>0;return String(h)};
+function hideBtn(){if(HID()){$('#app').insertAdjacentHTML('afterbegin',$('#un')?'':`<div class="cd" id="un">${fld('upin','Enter your 4 digit screen PIN','password','inputmode="numeric" data-dig="1"')}<button class="pr" onclick="unhide()">Show everything</button><small>Forgot it? Tap Logout and log in again.</small></div>`);scrollTo(0,0);return}
+ if($('#hp'))return;$('#app').insertAdjacentHTML('afterbegin',`<div class="cd" id="hp">${fld('npin','Choose a 4 digit screen PIN (needed to show profit again)','password','inputmode="numeric" data-dig="1"')}<button class="pr" onclick="doHide()">Hide profit and sales now</button></div>`);scrollTo(0,0)}
+function doHide(){const p=v('npin');if(!/^\d{4}$/.test(p))return toast('Enter exactly 4 digits');hset(phash(p));SHOW=false;ed=null;cur='home';render()}
+function unhide(){if(phash(v('upin'))!==hget())return toast('Wrong PIN');hset('');cur='home';render()}
+
+/* ---------- menu ---------- */
+function navDraw(t){const nv=$('#nav'),main=t.length>5?t.slice(0,4):t;nv.classList.remove('open');
+ nv.innerHTML=t.map(m=>`<button class="${cur==m?'on':''}${main.includes(m)?'':' x'}" onclick="cur='${m}';SHOW=false;ed=null;PHS={};render()">${(MODS[m]||ADM[m]).replace('<br>','<br> ')}</button>`).join('')+(t.length>5?`<button class="more${main.includes(cur)?'':' on'}" onclick="$('#nav').classList.toggle('open')">☰<br>More</button>`:'');
+ const h=$('#hide');if(h){h.style.display=P&&P.role=='admin'?'':'none';h.textContent=HID()?'👁 Show':'🙈 Hide'}}
+
+/* ---------- one admin device ---------- */
+const devName=()=>{const u=navigator.userAgent||'';return(/Android/.test(u)?'Android phone':/iPhone|iPad/.test(u)?'iPhone':/Windows/.test(u)?'Windows PC':/Mac/.test(u)?'Mac':'Device')};
+async function claim(){try{const r=await SB.rpc('admin_claim',{dev:devName()});if(r&&!r.error&&r.data==='ok')await SB.auth.signOut({scope:'others'})}catch(e){}}
+let KICK=false;
+async function chkDev(){if(KICK||!P||P.role!='admin')return false;try{const r=await SB.rpc('admin_state');if(r&&r.data==='replaced'){KICK=true;P=null;try{await SB.auth.signOut({scope:'local'})}catch(e){}$('#nav').innerHTML='';$('#hide').style.display='none';$('#lo').style.display='none';
+ $('#app').innerHTML='<div class="cd"><h2>🔒 Logged out</h2><p>Admin logged in on another device, so this one was logged out. If that was not you, log in here and change your PIN at once.</p><button class="pr" onclick="location.reload()">Login again</button></div>';return true}}catch(e){}return false}
+setInterval(()=>{if(!document.hidden)chkDev()},15000);
 /* ---------- login / signup ---------- */
 const em=p=>p.replace(/\D/g,'')+'@hisab.app';
 function authView(reg){$('#app').innerHTML=`<div class="cd"><h2>${reg?'New account':'Login'}</h2>${reg?fld('nm','Your name'):''}${fld('ph',reg?'Mobile number (10 digits)':'Mobile number','tel',reg?'inputmode="numeric" data-mob="1"':'inputmode="numeric" data-dig="1"')}${fld('pw','PIN (at least 6 digits)','password','inputmode="numeric"')}
  ${reg?'':`<label class="ck" style="display:block;margin:4px 0 12px"><input type="checkbox" id="kp" ${ST.kept()?'checked':''}> Keep me logged in on this device <small style="display:block;color:var(--mu)">Tick only on your own phone. Without it the login ends when this tab or app is closed, and each tab has its own login.</small></label>`}<button class="pr" onclick="${reg?'signUp()':'signIn()'}">${reg?'Create account':'Login'}</button><p><a href="#" onclick="authView(${!reg});return false">${reg?'Go to login':'Create a new account'}</a></p></div>`}
-async function signIn(){const kp=document.getElementById('kp');ST.keep(kp?kp.checked:false);const{error}=await SB.auth.signInWithPassword({email:em(v('ph')),password:v('pw')});error?toast('Wrong number or PIN'):init()}
+async function signIn(){const kp=document.getElementById('kp');ST.keep(kp?kp.checked:false);const{error}=await SB.auth.signInWithPassword({email:em(v('ph')),password:v('pw')});if(error)return toast('Wrong number or PIN');hset('');await claim();init()}
 async function signUp(){if(!v('nm').trim())return toast('Enter name');if(!goodMob(v('ph')))return toast('Enter your 10 digit mobile number');const{error}=await SB.auth.signUp({email:em(v('ph')),password:v('pw'),options:{data:{name:v('nm'),phone:v('ph')}}});if(error)return toast(error.message);toast('Account created. The admin will approve it.');init()}
 function rl(){location.reload()};
-async function out(){await SB.auth.signOut({scope:'local'});location.reload()}
+async function out(){hset('');await SB.auth.signOut({scope:'local'});location.reload()}
 
 /* ---------- start ---------- */
 async function init(){const{data:{user}}=await SB.auth.getUser();if(!user)return authView();
  const{data:p}=await SB.from('profiles').select('*').eq('id',user.id).single();P=p;
  if(!P||!P.active){$('#app').innerHTML=`<div class="cd"><h2>⏳ Approval pending</h2><p>The admin will activate your account. Then log in again.</p><button class="pr" onclick="out()">Log out</button></div>`;return}
- $('#lo').style.display='block';$('#who').textContent=`${P.name} · ${{admin:'Admin',ext:'Purchaser',int:'Melting unit staff'}[P.role]}`;
+ if(await chkDev())return;$('#lo').style.display='block';$('#who').textContent=`${P.name} · ${{admin:'Admin',ext:'Purchaser',int:'Melting unit staff'}[P.role]}`;
  const[i,pt]=await Promise.all([SB.from('items').select('*').order('name'),SB.from('parties').select('*').order('name')]);IT=i.data||[];PT=pt.data||[];
  if(location.hash=='#arr'&&P.role=='admin')cur='buy';if(P.role=='admin'&&location.protocol=='https:')Promise.resolve(SB.rpc('conf_set',{k:'app_url',val:location.origin+location.pathname})).catch(()=>{});
  cur=tabs().includes(cur)?cur:tabs()[0];render()}
 let RQ=0;
-async function render(){const rq=++RQ,t=tabs();$('#nav').innerHTML=t.map(m=>`<button class="${cur==m?'on':''}" onclick="cur='${m}';ed=null;PHS={};render()">${MODS[m]||ADM[m]}</button>`).join('');
- try{const h=await(V[cur]||(()=>modView(cur)))();if(rq!=RQ)return;$('#app').innerHTML=h}catch(e){if(rq!=RQ)return;$('#app').innerHTML='<div class="cd bad">Error: '+esc(e.message)+'</div>'}if(cur=='ins'){pl();sim()}if(cur=='buy'){loadHist();itCh()}liveStk();scrollTo(0,0)}
+async function render(keep){const rq=++RQ,t=tabs();if(!t.includes(cur)&&cur!='pellet'&&cur!='trade')cur=t[0];if(HID()&&adm()&&!t.includes(cur))cur='home';navDraw(t);
+ try{const h=await(V[cur]||(()=>modView(cur)))();if(rq!=RQ)return;$('#app').innerHTML=h}catch(e){if(rq!=RQ)return;$('#app').innerHTML='<div class="cd bad">Error: '+esc(e.message)+'</div>'}if(cur=='ins'){pl();sim()}if(cur=='buy'){loadHist();itCh()}liveStk();keep||scrollTo(0,0)}
 
 /* ---------- common row actions ---------- */
 async function editRow(tb,id){const{data}=await SB.from(tb).select('*').eq('id',id).single();ed=data;cur=tb=='purchases'?'buy':data.module;render()}
@@ -125,18 +170,18 @@ async function arrList(){if(!adm())return'';const{data,error}=await SB.from('pur
 async function arrive(id,rev){let q=SB.from('purchases').update({status:'ok'}).eq('id',id);if(rev!=null)q=q.eq('rev',rev);const{data,error}=await q.select();if(error)return toast(oldDb(error));if(!data||!data.length){toast('This entry was changed. Check the new figures, then tap Arrived again.');return render()}toast('Marked arrived ✔ Now counted in stock');render()}
 function rejBox(id){$('#rj_'+id).innerHTML=`<div class="sub">${fld('rn','What is wrong? (the purchaser will see this)')}<button class="pr" onclick="rejArr('${id}')">Send back to purchaser</button></div>`}
 async function rejArr(id){const why=v('rn').trim();if(why.length<3)return toast('Write what is wrong');const{error}=await SB.from('purchases').update({status:'no',rej_note:why}).eq('id',id);if(error)return toast(oldDb(error));toast('Sent back to the purchaser');render()}
-V.buy=async()=>{const[,itr]=await Promise.all([loadStk(),SB.from('items').select('*').order('name')]);if(itr&&itr.data)IT=itr.data;const A=adm(),edW=!!(ed&&ed.ok===false);
+V.buy=async()=>{const[,itr,ptr]=await Promise.all([loadStk(),SB.from('items').select('*').order('name'),SB.from('parties').select('*').order('name')]);if(itr&&itr.data)IT=itr.data;if(ptr&&ptr.data)PT=ptr.data;const A=adm(),edW=!!(ed&&ed.ok===false);
  const{data}=await SB.from('purchases').select('*,parties(code,name,phone),items(name)').eq('deleted',false).order('created_at',{ascending:false}).limit(A?25:100),rows=data||[];
  const wait=A?[]:rows.filter(r=>r.ok===false&&r.created_by==P.id),done=rows.filter(r=>r.ok!==false).slice(0,A?25:20),pu=await signed(wait.flatMap(pOf));
- return`<h2>🛒 Purchase</h2>${A&&!ed?await arrList():''}<div class="cd">${wn()}${edW&&A?'<div class="note2" style="margin:0 0 10px">Check weight and rate as received. Change if needed, then tap <b>Save & mark arrived</b>.</div>':''}${dateBox(ed?ed.date:today())}
- <label>Party (type name or code)<input id="pt" list="pl" autocomplete="off" oninput="plFill(this);loadHist()" ${val(ed&&pcode(ed.party_id))}></label><datalist id="pl">${(adm()?PT:[]).map(p=>`<option value="${esc(p.code+' · '+p.name)}">${esc([p.place,p.phone].filter(Boolean).join(' · '))}</option>`).join('')}</datalist>
+ return`<h2>🛒 Purchase</h2>${A&&!ed&&!HID()?await arrList():''}<div class="cd">${wn()}${edW&&A?'<div class="note2" style="margin:0 0 10px">Check weight and rate as received. Change if needed, then tap <b>Save & mark arrived</b>.</div>':''}${dateBox(ed?ed.date:today())}
+ <label>Party (type name or code)<input id="pt" list="pl" autocomplete="off" oninput="plFill(this);loadHist()" ${val(ed&&pcode(ed.party_id))}></label><datalist id="pl">${(adm()&&!HID()?PT:[]).map(p=>`<option value="${esc(p.code+' · '+p.name)}">${esc([p.place,p.phone].filter(Boolean).join(' · '))}</option>`).join('')}</datalist>
  <button class="lk" onclick="newParty()">＋ Add new party</button><div id="np"></div><div id="pph"></div><div id="hist"></div>
  ${A&&ed&&kindOf(ed.item_id)=='new'?`<div class="wn">🆕 Purchaser wrote: <b>${esc(ed.new_item||'')}</b>. Choose the item it really is. If it is not in the list, tap “＋ Create item”.</div>`:''}<label>Item<select id="it" onchange="loadHist();itCh()">${A&&ed&&kindOf(ed.item_id)=='new'?'<option value="" selected>— choose the item —</option>':''}${myItems().map(i=>`<option value="${i.id}" ${ed&&ed.item_id==i.id?'selected':''}>${i.kind=='new'?'🆕 New item – not in the list':esc(i.name)+(i.kind=='pellet'?' (pellet)':i.kind=='ingot'?' (ingot)':i.kind=='dross'?' (dross)':'')}</option>`).join('')}</select></label><div id="nib"></div>${A?'<button class="lk" onclick="newIt()">＋ Create item</button><div id="nip"></div>':''}
  <div class="g">${fld('kg','Weight kg','number',val(ed&&ed.kg))}${fld('rt','Rate ₹/kg','number',val(ed&&ed.rate)+' oninput="hint()"')}${fld('tr','Transport ₹','number',val(ed&&ed.transport))}</div><div id="hint" style="font-size:13px;margin:-2px 0 10px"></div>
  ${PHL.map(([k,l,c])=>`<label>📷 ${l}${A?' (optional)':''}${ed&&ed[c]?' – saved. Take a new one only to replace it':''}<input id="ph_${k}" type="file" accept="image/*" capture="environment" onchange="pick(this,'${k}')"></label><img id="pv_${k}" class="pv" alt="">`).join('')}
  <button class="pr" onclick="saveBuy()">${ed?(edW&&A?'Save & mark arrived':'Update'):'Save'}</button>${A?'':'<small style="display:block;margin-top:8px;color:var(--mu)">It is counted in stock only after the admin confirms the goods have arrived.</small>'}</div>
  ${wait.length?`<h3>⏳ Waiting for arrival</h3><div class="cd">${wait.map(r=>`<div class="it"><b>${dm(r.date)} · ${esc(r.parties.code)} ${esc(r.parties.name)}</b><span class="ac"><a href="#" onclick="editRow('purchases','${r.id}');return false">✏️</a> &nbsp; <a href="#" onclick="delRow('purchases','${r.id}');return false">🗑</a></span><br>${pline(r)}${r.status=='no'?`<div class="note2 bad">❌ Admin says: ${esc(r.rej_note||'Not OK')}. Tap ✏️, fix it and save again.</div>`:'<small class="wr">Waiting for the admin to confirm arrival</small>'}<div>${thumbs(r,pu)}</div></div>`).join('')}</div>`:''}
- ${A?`<h3>Recent purchases</h3><div class="cd">${done.map(r=>`<div class="it"><b>${dm(r.date)} · ${esc(r.parties.code)} ${esc(r.parties.name)}</b>${r.late_reason?` <small class="wr">Late entry: ${esc(r.late_reason)}</small>`:''}${A?rowBtns('purchases',r.id):''}<br>${pline(r)} ${pOf(r).map(p=>`<a href="#" onclick="openPh('${p}');return false">📷</a>`).join(' ')}</div>`).join('')||'<small>No entries yet</small>'}</div>`:''}${A?`<button class="lk" onclick="cur='pellet';ed=null;render()">Old pellet entries (made in the old Pellet tab)</button>`:''}
+ ${A&&!HID()?`<h3>Recent purchases</h3><div class="cd">${done.map(r=>`<div class="it"><b>${dm(r.date)} · ${esc(r.parties.code)} ${esc(r.parties.name)}</b>${r.late_reason?` <small class="wr">Late entry: ${esc(r.late_reason)}</small>`:''}${A?rowBtns('purchases',r.id):''}<br>${pline(r)} ${pOf(r).map(p=>`<a href="#" onclick="openPh('${p}');return false">📷</a>`).join(' ')}</div>`).join('')||'<small>No entries yet</small>'}</div>`:''}${A&&!HID()?`<button class="lk" onclick="cur='pellet';ed=null;render()">Old pellet entries (made in the old Pellet tab)</button>`:''}
  ${A?'':`<h3>🔎 Party history</h3><div class="cd"><label>Search party<input id="ps" list="pl" autocomplete="off" oninput="plFill(this)"></label><button class="pr" onclick="phist()">Show last purchase</button><div id="psr"></div></div>`}`};
 function itCh(){const b=$('#nib');if(!b)return;const it=IT.find(i=>i.id==v('it'));b.innerHTML=it&&it.kind=='new'?fld('ni','What is this item? Write its name (the admin will put it in the right stock)','text',val(ed&&ed.new_item)):''}
 function newIt(){$('#nip').innerHTML=`<div class="sub">${fld('ni2','Item name','text',val(ed&&ed.new_item))}<label>Type – decides which stock it goes to<select id="nk">${Object.entries(KL).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label><button class="pr" onclick="addIt2()">Create item</button></div>`}
@@ -571,7 +616,7 @@ DF[DK2[2]]=[['kg','Dross remelted kg'],['back','Ingot obtained kg'],['pel','Pell
 DF[DK2[3]]=[['kg','Dross sold kg'],['rate','Sale rate ₹/kg']];
 const ROUTE=()=>`<h3>What do you want to do with the dross?</h3><div class="pl">${[[0,'1a · Send for processing'],[1,'1b · Melt processed metal'],[2,'2 · Remelt directly'],[3,'3 · Sell directly']].map(([i,l])=>`<button class="${dk==DK2[i]?'on':''}" onclick="dk=DK2[${i}];ed=null;render()">${l}</button>`).join('')}</div><small>Route 1: process first (1a), then melt the returned metal (1b) · Route 2: melt the dross yourself · Route 3: sell the dross as it is.</small>`;
 /* ---- stock shown while entering ---- */
-function liveStk(){if(!P||!canEdit())return;const m=cur,mp=[];if(m=='buy'){const it=IT.find(i=>i.id==v('it'));if(it&&it.kind!='new')mp.push(['kg',poolOfItem(it.id),1])}
+function liveStk(){if(!P||!canEdit()||HID())return;const m=cur,mp=[];if(m=='buy'){const it=IT.find(i=>i.id==v('it'));if(it&&it.kind!='new')mp.push(['kg',poolOfItem(it.id),1])}
  if(m=='pellet')mp.push(['kg','Pellet',1]);if(m=='sell')mp.push(['kg',v('item')||'Finished ingot',-1]);if(m=='trade'&&v('item').trim())mp.push(['kg','Trade: '+v('item').trim(),v('dir')=='Buy'?1:-1]);
  if(m=='foundry'){document.querySelectorAll('.um').forEach(e=>mp.push([e.id,e.dataset.n,-1]));mp.push(['pel','Pellet',-1])}
  if(m=='dross'){mp.push(['kg',dk==DK2[1]?'Processed metal':'Dross',-1]);if(dk==DK2[1]||dk==DK2[2])mp.push(['pel','Pellet',-1])}
@@ -621,9 +666,40 @@ async function bkBack(el){const f=el.files[0];if(!f)return;let j;try{j=JSON.pars
 const pendView=()=>PEND.some(x=>x[0]=='entries')?`<h3>⏳ Late entries waiting for you</h3><div class="cd">${PEND.filter(x=>x[0]=='entries').map(([t,x])=>`<div class="it"><b>${dm(x.date)}</b> · ${t=='purchases'?`${esc(pN(x.party_id))} · ${esc(iN(x.item_id))} ${fm(x.kg)} kg @ ₹${fm(x.rate,2)}`:sm(x.module,x.data)}<small>Reason: ${esc(x.late_reason||'')}</small><button class="pr" style="width:auto;padding:8px 14px;font-size:14px" onclick="appr('${t}','${x.id}')">Approve</button> <button class="lk" style="padding:8px" onclick="rej('${t}','${x.id}')">Reject</button></div>`).join('')}</div>`:'';
 async function appr(t,id){const x=PEND.find(p=>p[1].id==id)[1],b=await dips(id,t=='purchases'?evP(x):evE(x));if(b.length)return toast('Cannot approve: '+b.map(i=>i.pool+' '+fm(i.short,1)+' kg short on '+dm(i.date)).join(', '));const{error}=await SB.from(t).update({ok:true}).eq('id',id);if(error)return toast(error.message);toast('Approved ✔');render()}
 async function rej(t,id){if(!confirm('Reject this entry?'))return;const{error}=await SB.from(t).update({deleted:true}).eq('id',id);if(error)return toast(error.message);toast('Rejected');render()}
-V.home=async()=>{const[,{count},lw]=await Promise.all([loadData(),SB.from('profiles').select('id',{count:'exact',head:true}).eq('active',false),SB.rpc('low_list')]);if(!BK){const b=await SB.rpc('backup_due');if(b.data)BK=b.data}const nm={};if(LATE.length)((await SB.from('profiles').select('id,name')).data||[]).forEach(x=>nm[x.id]=x.name);Promise.resolve(SB.rpc('tg_check')).catch(()=>{});return lowView(lw.data)+(await arrList())+bkView()+(count?`<div class="wn">🔔 ${count} user(s) waiting for your approval. <a href="#" onclick="cur='users';render();return false">Open Users</a></div>`:'')+pendView()+procWarn()+(await remCard())+lateView(nm)+(await priceCard())+repView()};
+V.home=async()=>{
+ if(HID()){const{data}=await SB.from('purchases').select('id').eq('deleted',false).eq('date',today());return`<div class="hero"><h2>Welcome, ${esc(P.name)}</h2><small>${dm(today())}</small><div class="hs"><div><small>Entries today</small><b>${(data||[]).length}</b></div></div></div><div class="tl"><button class="t1" onclick="cur='buy';render()"><span>🛒</span>New purchase</button></div>`}
+ const[,{count},lw,wt]=await Promise.all([loadData(),SB.from('profiles').select('id',{count:'exact',head:true}).eq('active',false),SB.rpc('low_list'),SB.from('purchases').select('id').eq('ok',false).eq('deleted',false)]);if(!BK){const b=await SB.rpc('backup_due');if(b.data)BK=b.data}const nm={};if(LATE.length)((await SB.from('profiles').select('id,name')).data||[]).forEach(x=>nm[x.id]=x.name);Promise.resolve(SB.rpc('tg_check')).catch(()=>{});
+ const t=today(),sum1=(ty,d,f)=>C.R.filter(r=>r.t==ty&&r.date==d).reduce((a,r)=>a+(f(r)||0),0),stock=Object.values(C.S.it).reduce((a,x)=>a+Math.max(0,x.k),0),nw=(wt.data||[]).length;
+ const days=[6,5,4,3,2,1,0].map(k=>{const d=addD(t,-k);return{d,k:sum1('buy',d,r=>r.kg)}}),mx=Math.max(1,...days.map(x=>x.k));
+ const ic={buy:['🛒','Purchase',r=>`${esc(r.item)} ${fm(r.kg)} kg`],melt:['🏭','Melting',r=>`${fm(r.inp)} kg in, ${fm(r.ing)} kg ingot`],sell:['🚚','Sale',r=>`${fm(r.kg)} kg ingot`]};
+ const recent=C.R.filter(r=>ic[r.t]).slice(-6).reverse();
+ const tile=(c,i,l,to)=>`<button class="${c}" onclick="cur='${to}';ed=null;render()"><span>${i}</span>${l}</button>`;
+ return`<div class="hero"><h2>Welcome, ${esc(P.name)}</h2><small>${dm(t)}</small><div class="hs">
+  <div><small>Bought today</small><b>${fm(sum1('buy',t,r=>r.kg))} kg</b></div><div><small>Melted today</small><b>${fm(sum1('melt',t,r=>r.inp))} kg</b></div>
+  <div><small>Scrap in yard</small><b>${fm(stock)} kg</b></div><div><small>Waiting for arrival</small><b>${nw}</b></div></div></div>
+ <div class="tl">${tile('t1','🛒','Purchase','buy')}${tile('t2','🏭','Melting','foundry')}${tile('t3','🚚','Sales','sell')}${tile('t4','💹','Today price','prices')}${tile('t5','📞','Contact','rem')}${tile('t6','👥','Party','party')}</div>
+ ${nw?`<div class="cd pa"><div><b>🚚 ${nw} purchase(s) waiting</b><br><small>Check the goods, then confirm arrival</small></div><button onclick="cur='buy';ed=null;render()">Open</button></div>`:''}
+ ${count?`<div class="cd pa"><div><b>🔔 ${count} user(s) waiting for approval</b></div><button onclick="cur='users';render()">Open</button></div>`:''}
+ ${lowView(lw.data)}${bkView()}${pendView()}${procWarn()}${await remCard()}${lateView(nm)}
+ <div class="cd"><h3 style="margin-top:0">Purchase, last 7 days (kg)</h3><div class="bars">${days.map(x=>`<div><span>${x.k?fm(x.k):''}</span><i style="height:${Math.round(x.k/mx*72)}%"></i>${x.d.slice(8)}/${x.d.slice(5,7)}</div>`).join('')}</div></div>
+ <div class="cd"><h3 style="margin-top:0">Latest activity</h3>${recent.map(r=>`<div class="act"><u>${ic[r.t][0]}</u><div><b>${ic[r.t][1]}</b><br>${ic[r.t][2](r)}</div><small>${dm(r.date)}</small></div>`).join('')||'<small>No entries yet</small>'}</div>
+ ${await priceCard()}
+ <button class="pr" onclick="SHOW=!SHOW;render(1)">${SHOW?'🙈 Close profit and sales':'👁 Show profit and sales'}</button>
+ ${SHOW?repView():''}`};
 /* the Trade tab is gone; old entries made there stay counted and can be opened from the report */
 V.trade=async()=>(await modView('trade')).replace('</h2>','</h2><div class="wn">This is the old Trade page. It stays only to correct old entries. New deals: buy in <b>Purchase</b>, sell in <b>Sales</b>.</div>');
+V.help=async()=>{const A=adm(),S=(t,items)=>`<details class="cd help"><summary>${t}</summary><ol>${items.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+ let h='<h2>❓ કેવી રીતે entry કરવી</h2>';
+ if(A||P.modules.includes('buy'))h+=S('🛒 Purchase (માલ ખરીદ્યો)',['<b>Party</b> પસંદ કરો. નવી હોય તો "Add new party" (નામ અને 10 આંકડાનો mobile).','<b>Item</b> પસંદ કરો (UBC, Turning, Radiator, Pellet…).','<b>Weight</b> kg માં, <b>Rate</b> 1 kg નો ભાવ, <b>Transport</b> આખા ફેરાનું ભાડું.','3 ફોટા લો: ગાડી આગળ, પાછળ, વજન slip.'+(A?' (Admin માટે ફરજિયાત નથી.)':''),'Save. માલ ગોદામમાં આવે અને admin <b>Arrived</b> કરે પછી જ stock માં ગણાય.']);
+ if(A||P.modules.includes('foundry'))h+=S('🏭 Melting (ભઠ્ઠીમાં ઓગાળ્યું)',['દરેક item નું કેટલું kg નાખ્યું તે તેના box માં લખો.','<b>Ingot</b>: કેટલું kg ingot બન્યું. <b>Dross</b>: ઉપરનો મેલ કેટલો નીકળ્યો.','<b>Pellet</b>: કેટલું બળતણ વપરાયું. પછી Save.']);
+ if(A)h+=S('🚚 Sales (માલ વેચ્યો)',['શું વેચો છો તે પસંદ કરો (પોતાનું ingot, ખરીદેલું ingot, scrap).','kg, rate, transport અને buyer લખો. Save.']);
+ else if(P.modules.includes('dross'))h+=S('♻️ Dross',['Dross વેચ્યો કે ફરી ઓગાળ્યો તે પસંદ કરી kg લખો.']);
+ if(A){h+=S('💹 ભાવ (NALCO, LME, Dollar)',['<b>LME</b>: દુનિયાનો aluminium ભાવ, dollar માં, 1 ton નો. Cash-Settlement લો. રોજ.','<b>USD/INR</b>: 1 dollar ના કેટલા રૂપિયા. રોજ.','<b>NALCO</b>: ભારતની કંપનીનો ભાવ. બદલાય ત્યારે જ. Notice માં ₹19,400 ઘટ્યા હોય તો <b>-19400</b> લખો.','શનિ-રવિ અને રજામાં કંઈ નાખવાનું નથી.']);
+  h+=S('🙈 Profit છુપાવવું',['ઉપર <b>Hide</b> દબાવો અને 4 આંકડાનો PIN રાખો.','ત્યારે ફક્ત Home અને Purchase ફોર્મ દેખાશે. Profit, sales, stock, જૂના ભાવ નહીં.','પાછું જોવા <b>Show</b> → PIN. PIN ભૂલો તો Logout કરી ફરી login કરો.','Dashboard ખૂલે ત્યારે profit બંધ જ હોય. "Show profit and sales" દબાવો ત્યારે જ દેખાય.']);
+  h+=S('🔑 એક જ device પર admin',['બીજા phone કે PC પર login કરશો તો પહેલું આપમેળે logout થશે.','એવું તમે ન કર્યું હોય છતાં logout થાય તો તરત PIN બદલો.']);
+  h+=S('📦 બીજી entry',['<b>Stock set</b>: શરૂઆતનો જૂનો stock એક વાર નાખવા, અથવા ગણતરીમાં ફેર આવે તો સુધારવા.','<b>Party</b>: કોની પાસેથી ક્યારે, કયા ભાવે લીધું.','<b>Settings</b>: Telegram, low stock, backup.'])}
+ else h+=S('📅 તારીખ',['આજની તારીખ આપમેળે આવે. ભૂલાયેલી entry માટે "Late entry" દબાવો (3 દિવસ સુધી) અને કારણ લખો.']);
+ return h};
 V.ins=async()=>{await loadData();return INS()};
 V.avg=async()=>{await loadData();return avgView()};
 /* ================= Report ================= */
@@ -795,8 +871,8 @@ async function loadHist(){const box=$('#hist');if(!box)return;const p=PT.find(x=
  const pp=$('#pph');if(pp)pp.innerHTML=p&&mob(p.phone).length<10?`<div class="wn">This party has no mobile number. Add it to continue.${fld('pp2','Party mobile number (10 digits, without +91)','tel','inputmode="numeric" data-mob="1"')}<button class="pr" onclick="setPh(${p.id})">Save mobile</button></div>`:'';
  if(!p){box.innerHTML='';HIST=[];IAVG=null;hint();return}
  const[a,b]=await Promise.all([SB.rpc('party_recent',{p:p.id}),SB.rpc('item_avg',{it:+v('it')||0})]);HIST=a.data||[];IAVG=b.data;
- box.innerHTML=HIST.length?`<div class="sub"><b>${esc(p.name)} (${esc(p.code)}) – last ${HIST.length} purchases</b><table>${HIST.map(r=>`<tr><td>${dm(r.date)}<br><small>${esc(r.item)}</small></td><td>${fm(r.kg)} kg</td><td>₹${fm(r.rate,2)}/kg</td><td>₹${fm(r.transport)}</td></tr>`).join('')}</table><small>Columns: date/item · weight · rate · transport</small>${P.role=='ext'?'<br><small>Need older history? Ask the admin.</small>':''}</div>`:`<div class="sub">First purchase from ${esc(p.name)} – no history yet.</div>`;hint()}
-function hint(){const el=$('#hint');if(!el)return;const r=n(v('rt')),it=(IT.find(i=>i.id==v('it'))||{}).name,last=HIST.find(x=>x.item==it);let m='';
+ box.innerHTML=HID()?'':HIST.length?`<div class="sub"><b>${esc(p.name)} (${esc(p.code)}) – last ${HIST.length} purchases</b><table>${HIST.map(r=>`<tr><td>${dm(r.date)}<br><small>${esc(r.item)}</small></td><td>${fm(r.kg)} kg</td><td>₹${fm(r.rate,2)}/kg</td><td>₹${fm(r.transport)}</td></tr>`).join('')}</table><small>Columns: date/item · weight · rate · transport</small>${P.role=='ext'?'<br><small>Need older history? Ask the admin.</small>':''}</div>`:`<div class="sub">First purchase from ${esc(p.name)} – no history yet.</div>`;hint()}
+function hint(){const el=$('#hint');if(!el||HID())return;const r=n(v('rt')),it=(IT.find(i=>i.id==v('it'))||{}).name,last=HIST.find(x=>x.item==it);let m='';
  if(last)m+=`Last ${esc(it)} from this party: <b>₹${fm(last.rate,2)}</b> (${dm(last.date)}). `;if(IAVG)m+=`30-day average${P.role=='ext'?' of your own purchases':''}: <b>₹${fm(IAVG,2)}</b>. `;
  if(r&&last&&r>last.rate*1.05)m+=`<br><b class="bad">⚠ ${fm((r/last.rate-1)*100,1)}% above this party’s last rate.</b>`;else if(r&&IAVG&&r>IAVG*1.05)m+=`<br><b class="bad">⚠ ${fm((r/IAVG-1)*100,1)}% above the 30-day average.</b>`;
  el.innerHTML=m}
@@ -856,8 +932,8 @@ function revisionModel(raw,opt){opt=opt||{};const C=clockOf(raw),nal=srt(raw.nal
 function signal(raw,M){M=M||revisionModel(raw);if(!M)return null;const L=M.lme,k=L.length-1,N=M.best.N,e=M.lastNalco.d;
  const bi=pricedIdx(M.clock,e);
  const steps=Math.min(N,k-bi);if(steps<1||!L[k]||!L[k-steps])return{x:0,steps:0,N,pct:0,lo:0,hi:0,rs:0,rsLo:0,rsHi:0,level:M.lastNalco.v,age:k-M.lastRevIdx,pNext:null,date:M.clock[k],fresh:true};
- const x=(L[k]/L[k-steps]-1)*100,pct=M.best.beta*x,sd=1.6*M.best.sd,lvl=M.lastNalco.v,age=k-M.lastRevIdx,ag=M.ageStat[Math.min(Math.max(age+1,1),7)];
- return{x,steps,N,pct,lo:pct-sd,hi:pct+sd,rs:pct*lvl/100,rsLo:(pct-sd)*lvl/100,rsHi:(pct+sd)*lvl/100,level:lvl,age,pNext:ag&&ag.n>=4?ag.k/ag.n:null,date:M.clock[k]}}
+ const x=(L[k]/L[k-steps]-1)*100,pct=M.best.beta*x,sd=1.6*M.best.sd,s1=M.best.sd,lvl=M.lastNalco.v,age=k-M.lastRevIdx,ag=M.ageStat[Math.min(Math.max(age+1,1),7)];
+ return{x,steps,N,pct,lo:pct-sd,hi:pct+sd,rs:pct*lvl/100,rsLo:(pct-sd)*lvl/100,rsHi:(pct+sd)*lvl/100,r1Lo:(pct-s1)*lvl/100,r1Hi:(pct+s1)*lvl/100,level:lvl,age,pNext:ag&&ag.n>=4?ag.k/ag.n:null,date:M.clock[k]}}
 function predict(s,pct){const e=s.beta*pct,sd=s.sd*100;return{pct:e,lo:e-sd,hi:e+sd,lag:s.lag}}
 const PAIRS=[['nalco','ubc','NALCO → your UBC buying rate'],['nalco','ing','NALCO → your ingot selling rate'],['lme','ubc','LME → your UBC buying rate']];
 function analyse(raw,opt){opt=opt||{};const C=clockOf(raw);if(C.clock.length<10)return{pairs:[],days:C.clock.length,inr:C.inr,model:null,signal:null};
@@ -868,14 +944,17 @@ function analyse(raw,opt){opt=opt||{};const C=clockOf(raw);if(C.clock.length<10)
 const api={stats,leadLag,predict,grade,analyse,revisionModel,signal,clockOf,asof};
 if(typeof module!=='undefined')module.exports=api;else root.PI=api})(this);
 
-let MP=[],PITEM=null;
+let MP=[],PITEM=null,MPALL=false;
 const MPQ=async()=>{const{data}=await SB.from('market_prices').select('*').gte('at',ymd(Date.now()-400*864e5)).order('at',{ascending:false}).limit(1000);MP=data||[];return MP};
 const mpSeries=s=>MP.filter(x=>x.source==s).map(x=>({d:x.at,v:+x.price})).sort((a,b)=>a.d<b.d?-1:1);
 const pnum=t=>(String(t).match(/\d[\d,]*\.?\d*/g)||[]).map(x=>+x.replace(/,/g,'')).filter(x=>x>0);
 const sg=(x,d=1)=>(x>0?'+':'')+fm(x,d);
-function parseRows(t){const o=[];String(t).split(/\n/).forEach(l=>{const m=l.match(/(\d\d)[-\/.](\d\d)[-\/.](\d{4})\s+([\d,]+\.?\d*)/);if(m)o.push({at:`${m[3]}-${m[2]}-${m[1]}`,price:+m[4].replace(/,/g,'')})});return o}
-function parseNalco(t){const o=[],seen={},re=/w\.e\.f\.?\s*(\d\d)\.(\d\d)\.(\d{4})\s+(increases|decreases)[\s\S]{0,140}?Rs\.?\s*([\d,]+)/gi;let m;
- while((m=re.exec(String(t)))){const at=`${m[3]}-${m[2]}-${m[1]}`;if(seen[at])continue;seen[at]=1;o.push({at,delta:(m[4].toLowerCase()=='increases'?1:-1)*(+m[5].replace(/,/g,''))/1000})}return o.sort((a,b)=>a.at<b.at?-1:1)}
+const MNS={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function parseRows(t){const o=[],seen={};String(t).split(/\n/).forEach(l=>{let m=l.match(/(\d\d?)[-\/.](\d\d)[-\/.](\d{4})["',;\s]+([\d,]+\.?\d*)/),at,pr;
+ if(m){at=`${m[3]}-${m[2]}-${m[1].padStart(2,'0')}`;pr=m[4]}else if((m=l.match(/(\d\d?)\.?\s+([A-Za-z]{3})[a-z]*\.?,?\s+(\d{4})["',;\s]+([\d,]+\.?\d*)/))&&MNS[m[2].toLowerCase()]){at=`${m[3]}-${String(MNS[m[2].toLowerCase()]).padStart(2,'0')}-${m[1].padStart(2,'0')}`;pr=m[4]}
+ if(at&&!seen[at]){seen[at]=1;o.push({at,price:+pr.replace(/,/g,'')})}});return o.sort((a,b)=>a.at<b.at?1:-1)}
+function parseNalco(t){const o=[],seen={},re=/w\.e\.f\.?\s*(\d\d)\.(\d\d)\.(\d{4})\s+(increases?|decreases?)[\s\S]{0,140}?Rs\.?\s*([\d,]+)/gi;let m;
+ while((m=re.exec(String(t)))){const at=`${m[3]}-${m[2]}-${m[1]}`;if(seen[at])continue;seen[at]=1;o.push({at,delta:(/^inc/i.test(m[4])?1:-1)*(+m[5].replace(/,/g,''))/1000})}return o.sort((a,b)=>a.at<b.at?-1:1)}
 function impPreview(){const k=v('is'),t=$('#ib').value;let h='';
  if(k=='nalco_n'){const r=parseNalco(t);window.IMPR=r;const gp=r.findIndex((x,i)=>i&&Date.parse(x.at)-Date.parse(r[i-1].at)>25*864e5);h=r.length?`${r.length} NALCO changes found (${dm(r[0].at)} to ${dm(r[r.length-1].at)}): ${r.slice(0,6).map(x=>sg(x.delta,2)).join(', ')}${r.length>6?' …':''}`+(gp>0?`<div class="wn">⚠ Nothing between ${dm(r[gp-1].at)} and ${dm(r[gp].at)}. If changes are missing there, import the two parts separately, each with its own starting price. Otherwise all later prices will be wrong.</div>`:''):'No NALCO change found in the text.'}
  else{const r=parseRows(t);window.IMPR=r;h=r.length?`${r.length} prices found (${dm(r[r.length-1].at)} to ${dm(r[0].at)}). Latest ${fm(r[0].price,2)}.`:'No date and price found. Paste the rows from Investing.com (date, price).'}
@@ -892,6 +971,13 @@ async function saveMP(){const src=v('mps'),at=v('mpd');let p=n(v('mpv'));const c
  if(!(p>0))return toast('Enter the price');
  const last=MP.filter(x=>x.source==src&&x.at<=at).sort((a,b)=>a.at<b.at?1:-1)[0];if(last&&Math.abs(p/last.price-1)>.25&&!confirm('This is '+fm((p/last.price-1)*100,1)+'% different from the last '+src.toUpperCase()+' price. Save anyway?'))return;
  const{error}=await SB.from('market_prices').upsert({source:src,at,price:p,note:v('mpn')||null},{onConflict:'source,at'});if(error)return toast(error.message);toast('Saved');render()}
+async function saveDay(){const at=v('dd'),ch=v('dn').replace(/[,\s₹]/g,'').replace('−','-');if(!at)return toast('Enter the date');if(at>today())return toast('Future date is not allowed');
+ const rows=[],lastOf=src=>MP.filter(x=>x.source==src&&x.at<=at).sort((a,b)=>a.at<b.at?1:-1)[0];
+ if(v('dl'))rows.push({source:'lme',at,price:n(v('dl'))});if(v('dx'))rows.push({source:'fx',at,price:n(v('dx'))});
+ if(ch){if(!/^[+-]\d{2,6}$/.test(ch))return toast('NALCO change: start with + or -, for example -19400');const p=MP.filter(x=>x.source=='nalco'&&x.at<at).sort((a,b)=>a.at<b.at?1:-1)[0];if(!p)return toast('No earlier NALCO price. Add it once under Advanced.');rows.push({source:'nalco',at,price:Math.round((+p.price+Number(ch)/1000)*100)/100})}
+ if(!rows.length)return toast('Fill at least one price');
+ for(const r of rows){if(!(r.price>0))return toast('Price must be more than zero');const l=lastOf(r.source);if(l&&Math.abs(r.price/l.price-1)>(r.source=='fx'?.05:.12)&&!confirm(r.source.toUpperCase()+' is '+fm((r.price/l.price-1)*100,1)+'% different from the last saved price. Save anyway?'))return}
+ const{error}=await SB.from('market_prices').upsert(rows,{onConflict:'source,at'});if(error)return toast(error.message);toast('Saved '+rows.length+' price(s) ✔');render()}
 async function delMP(id){if(!confirm('Delete this price?'))return;const{error}=await SB.from('market_prices').delete().eq('id',id);if(error)return toast(error.message);render()}
 function pwhat(){const x=n(v('wx')),R=window.PRES,el=$('#wr');if(!R||!el)return;const M=R.model;let h='';
  if(M&&M.n>=8){const b=M.best,e=b.beta*x,lv=M.lastNalco.v;h+=`<div class="it"><b>LME → NALCO</b><br>If LME (in ₹) moves <b>${sg(x)}%</b> over ${b.N} trading days, NALCO usually changes by about <b>${sg(e)}%</b> (about <b>${sg(e*lv/100)} ₹/kg</b>, usually between ${sg((e-b.sd)*lv/100)} and ${sg((e+b.sd)*lv/100)}). It comes at the next revision, normally within a few trading days.</div>`}
@@ -902,7 +988,7 @@ function sigCard(R){const S=R.signal,M=R.model;if(!M||M.n<8)return`<div class="i
  const when=S.pNext!=null?` Chance of a NALCO revision on the next trading day: about <b>${fm(S.pNext*100,0)}%</b>.`:'';
  if(S.fresh||S.steps<1)return`<div class="it">NALCO last changed to <b>₹${fm(S.level,2)}</b>. LME has not moved since then, so no new change is expected yet.${when}</div>`;
  const cls=Math.abs(S.rs)>=5?(S.rs<0?'bad':'ok'):'';
- return`<div class="it"><b class="${cls}">LME (in ₹) moved ${sg(S.x)}% in the last ${S.steps} trading day(s), and NALCO has not priced it yet.</b><br>Expected next NALCO change: about <b>${sg(S.rs)} ₹/kg</b> (about 2 times out of 3 it lands between ${sg(S.rsLo)} and ${sg(S.rsHi)}), from ₹${fm(S.level,2)}.${when}<br><small>Last NALCO change was ${S.age} trading day(s) ago. NALCO normally revises about every ${M.medianGap||4} trading days.</small></div>`}
+ return`<div class="it"><b class="${cls}">LME (in ₹) moved ${sg(S.x)}% in the last ${S.steps} trading day(s), and NALCO has not priced it yet.</b><br>Expected next NALCO change: about <b>${sg(S.rs)} ₹/kg</b> <br>Usually (about 2 times out of 3) between <b>${sg(S.r1Lo)} and ${sg(S.r1Hi)}</b>. Almost always (9 times out of 10) between ${sg(S.rsLo)} and ${sg(S.rsHi)}.<br>, from ₹${fm(S.level,2)}.${when}<br><small>Last NALCO change was ${S.age} trading day(s) ago. NALCO normally revises about every ${M.medianGap||4} trading days.</small></div>`}
 async function priceCard(){try{await MPQ();const raw={lme:mpSeries('lme'),fx:mpSeries('fx'),nalco:mpSeries('nalco')};if(raw.lme.length<10)return'';const R=PI.analyse(raw);return`<div class="cd"><h3 style="margin-top:0">💹 NALCO warning <a href="#" onclick="cur='prices';render();return false" style="font-size:12px">Open Prices</a></h3>${sigCard(R)}</div>`}catch(e){return''}}
 V.prices=async()=>{await MPQ();const it=IT.length?IT:((await SB.from('items').select('*').order('name')).data||[]);IT=it;PITEM=PITEM||(IT.find(i=>i.name=='UBC')||IT[0]||{}).id;
  const since=new Date(Date.now()-400*864e5).toISOString().slice(0,10);
@@ -917,22 +1003,28 @@ V.prices=async()=>{await MPQ();const it=IT.length?IT:((await SB.from('items').se
   <div class="it"><b>How well it fits</b>: LME change of ${M.best.N} trading days explains about <b>${fm(M.best.r2*100,0)}%</b> of NALCO's change size, and the direction matched ${M.best.hit} of ${M.best.tot} times. ${M.n<20?'<br><b class="bad">Few examples so far, so treat it as a rough guide.</b>':''}</div>`:'<div class="it">Add NALCO changes (with LME prices) to see the pattern.</div>';
  const res=R.pairs.map(p=>`<div class="it"><b>${esc(p.label)}</b><br>${p.s?`Change shows after <b>${p.s.lag} trading day(s)</b>, passes on about <b>${fm(p.s.beta*100,0)}%</b> of the move. ${esc(p.g.t)}.`:esc(p.g.t)}</div>`).join('');
  return`<h2>💹 Prices and learning</h2>
- <div class="cd"><h3 style="margin-top:0">Next NALCO change</h3>${sigCard(R)}<small>Tested on your Jun–Dec 2026 data, using only what was known the evening before: direction right 15 of 17 times, size off by about ₹5/kg on average. Earlier than 2 trading days before a change it is no better than a guess. It is a guide, not a promise.</small></div>
+ <div class="cd"><h3 style="margin-top:0">Next NALCO change</h3>${sigCard(R)}<small><b>How good is it?</b> Tested on 48 NALCO changes of Jan–Dec 2026, using only the prices known that evening:<br>• 1 or 2 trading days before the NALCO notice: up or down right about <b>9 times out of 10</b>, size off by about ₹4–6/kg.<br>• 3 or more days before the notice: no better than a guess.<br>It works only after LME has moved. It is a guide, not a promise.</small></div>
  <div class="cd"><h3 style="margin-top:0">NALCO pattern</h3>${rhythm}${res}</div>
  <div class="cd"><h3 style="margin-top:0">What if the price moves?</h3>${fld('wx','LME move in % (for example -2 for a 2% fall)','number','value="-2" oninput="pwhat()"')}<div id="wr"></div><small>Exchange rate, demand and local events also move prices.</small></div>
- <div class="cd"><h3 style="margin-top:0">Add today's price</h3><div class="g">${fld('mpd','Date','date',`value="${today()}"`)}<label>Source<select id="mps"><option value="lme">LME (USD/t)</option><option value="fx">USD/INR</option><option value="nalco">NALCO (₹/kg)</option></select></label>${fld('mpv','Price','number')}</div><div class="wn" style="font-size:12.5px">Investing.com shows Price, Open, High, Low. Enter only the <b>Price</b> column (day close) of a finished day.</div>
+ <div class="cd"><h3 style="margin-top:0">📝 Today's price entry</h3>${fld('dd','Price date (the day of the price, not the day you type)','date',`value="${today()}" max="${today()}"`)}
+ ${fld('dl','LME Cash-Settlement (USD per ton)','number')}<div class="def">World aluminium price. In the LME table, take the FIRST price column. Every trading day.</div>
+ ${fld('dx','USD/INR (₹ for 1 dollar)','number')}<div class="def">Investing.com, column "Price". Every trading day.</div>
+ ${fld('dn','NALCO change (₹ per ton) – only on the day NALCO changes it','text','inputmode="text" placeholder="-19400 or +5000"')}<div class="def">NALCO is the Indian company price. Its notice says "decrease of Rs 19,400/PMT": type -19400. PMT means per ton. Leave empty on other days.</div>
+ <button class="pr" onclick="saveDay()">Save today's prices</button><small>Fill only what you have. Empty boxes are skipped.</small></div>
+ <details class="cd"><summary>Advanced: paste a message, import many, correct one price</summary><div class="cd"><h3 style="margin-top:0">Add today's price</h3><div class="g">${fld('mpd','Date','date',`value="${today()}"`)}<label>Source<select id="mps"><option value="lme">LME (USD/t)</option><option value="fx">USD/INR</option><option value="nalco">NALCO (₹/kg)</option></select></label>${fld('mpv','Price','number')}</div><div class="wn" style="font-size:12.5px"><b>LME:</b> enter the <b>Cash-Settlement</b> price (first price column of the LME table you use). <b>USD/INR:</b> Investing.com <b>Price</b> column. Only finished days.</div>
  ${fld('mpc','NALCO only: or change in ₹/PMT (+ rise, − fall)','number')}${fld('mpn','Note (optional)','text')}
  <label>Paste a NALCO / LME message, then tap the price<textarea id="pp" rows="2" oninput="pastePick()" style="width:100%"></textarea></label><div id="pc"></div>
  <button class="pr" onclick="saveMP()">Save price</button><small>LME and USD/INR: enter once a day on trading days. NALCO: only when it changes (use the effective date).</small></div>
- <div class="cd"><h3 style="margin-top:0">Import many at once</h3><label>What are you pasting?<select id="is" onchange="impPreview()"><option value="lme">LME rows (date, price)</option><option value="fx">USD/INR rows (date, price)</option><option value="nalco_n">NALCO notification list</option></select></label>
+ <div class="cd"><h3 style="margin-top:0">Import many at once</h3><label>What are you pasting?<select id="is" onchange="impPreview()"><option value="lme">LME rows (date, Cash-Settlement)</option><option value="fx">USD/INR rows (date, price)</option><option value="nalco_n">NALCO notification list</option></select></label>
  <label>Paste here<textarea id="ib" rows="4" oninput="impPreview()" style="width:100%"></textarea></label><label style="display:none">NALCO price (₹/kg) just before the first change, only if no earlier NALCO price is saved<input id="ibl" type="text" inputmode="decimal" data-num="1"></label><div id="ip"></div><button class="pr" onclick="impSave()">Import</button><small>Dates that already exist are kept as they are.</small></div>
+ </details>
  <div class="cd"><h3 style="margin-top:0">Data collected</h3>${line('LME','lme','USD/t')}${line('USD/INR','fx','')}${line('NALCO','nalco','₹/kg')}${line('Your buying rate','ubc','₹/kg')}${line('Your ingot selling rate','ing','₹/kg')}
  <label>Item for buying rate<select id="pit" onchange="PITEM=+this.value;render()">${IT.map(i=>`<option value="${i.id}" ${i.id==PITEM?'selected':''}>${esc(i.name)}</option>`).join('')}</select></label>
  <small>${R.inr?'LME is converted to rupees using USD/INR.':'Add USD/INR to convert LME to rupees.'}</small></div>
- <div class="cd"><h3 style="margin-top:0">Saved prices</h3>${MP.slice(0,40).map(x=>`<div class="it"><b>${dm(x.at)}/${x.at.slice(2,4)}</b> · ${x.source=='fx'?'USD/INR':x.source.toUpperCase()} · ${fm(x.price,x.source=='lme'?2:3)}${x.note?' · '+esc(x.note):''} <button class="lk" onclick="delMP(${x.id})">Delete</button></div>`).join('')||'<small>Nothing saved yet.</small>'}</div>`};
+ <div class="cd"><h3 style="margin-top:0">Saved prices <small>(latest ${MPALL?50:5})</small></h3>${MP.slice(0,MPALL?50:5).map(x=>`<div class="it"><b>${dm(x.at)}</b> · ${x.source=='fx'?'USD/INR':x.source.toUpperCase()} · ${fm(x.price,x.source=='lme'?2:3)}${x.note?' · '+esc(x.note):''} <button class="lk" onclick="delMP(${x.id})">Delete</button></div>`).join('')||'<small>Nothing saved yet.</small>'}${MP.length>5?`<button class="lk" onclick="MPALL=!MPALL;render()">${MPALL?'Show only the latest 5':'Show more (old prices stay saved; the app learns from them)'}</button>`:''}</div>`};
 
 /* one tap = one entry: a second tap while saving is ignored */
 let busy=false;const once=f=>async(...a)=>{if(busy)return toast('Saving, please wait…');busy=true;try{return await f(...a)}catch(e){toast('Not saved: '+e.message)}finally{busy=false}};
-saveOpen=once(saveOpen);saveCount=once(saveCount);saveBuy=once(saveBuy);saveMod=once(saveMod);addParty=once(addParty);saveMP=once(saveMP);impSave=once(impSave);
-SB.auth.onAuthStateChange(async()=>{if(!P)return;const{data}=await SB.auth.getSession();const id=data&&data.session?data.session.user.id:null;if(id!==P.id)rl()});document.addEventListener('visibilitychange',async()=>{if(document.hidden||!P)return;const{data,error}=await SB.auth.getSession();if(error||!data)return;if(!data.session||data.session.user.id!==P.id)rl()});init();
+saveOpen=once(saveOpen);saveCount=once(saveCount);saveBuy=once(saveBuy);saveMod=once(saveMod);addParty=once(addParty);saveMP=once(saveMP);saveDay=once(saveDay);impSave=once(impSave);
+SB.auth.onAuthStateChange(async()=>{if(!P)return;const{data}=await SB.auth.getSession();const id=data&&data.session?data.session.user.id:null;if(id!==P.id)rl()});document.addEventListener('visibilitychange',async()=>{if(document.hidden||!P)return;if(await chkDev())return;const{data,error}=await SB.auth.getSession();if(error||!data)return;if(!data.session||data.session.user.id!==P.id)rl()});init();
 </script></body></html>
