@@ -141,7 +141,7 @@ const ST=(()=>{const g=w=>{try{const x=window[w];x.getItem('t');return x}catch(e
  const mode=()=>{let m=ss&&ss.getItem('ee_mode');if(!m){const k=ls&&ls.getItem('ee_keep');m=(k==null?matchMedia('(pointer:coarse)').matches:k=='1')?'local':'session';try{ss&&ss.setItem('ee_mode',m)}catch(e){}}return m};
  const box=()=>(mode()=='local'?ls:ss)||{getItem:k=>mem[k]??null,setItem:(k,v)=>{mem[k]=v},removeItem:k=>{delete mem[k]}};
  return{getItem:k=>box().getItem(k),setItem:(k,v)=>box().setItem(k,v),removeItem:k=>box().removeItem(k),keep:k=>{try{ss&&ss.setItem('ee_mode',k?'local':'session');ls&&ls.setItem('ee_keep',k?'1':'0')}catch(e){}},kept:()=>mode()=='local'}})();
-const VER='2027010202',NEED=25;
+const VER='2027010203',NEED=25;
 /* every request gives up after 20 seconds (photos and backup 60), so the app never hangs for ever */
 let NF=0,NFL=null;const tfetch=(u,o={})=>{const us=String(u&&u.url||u),c=new AbortController(),t=setTimeout(()=>c.abort(),/\/storage\/v1\/object\/slips|rpc\/backup/.test(us)?60000:20000);if(o.signal)o.signal.addEventListener('abort',()=>c.abort());return fetch(u,{...o,signal:c.signal}).then(async r=>{if(/\/rest\/v1\//.test(us)&&r.body){const b=await r.arrayBuffer();clearTimeout(t);return new Response([204,205,304].includes(r.status)?null:b,{status:r.status,statusText:r.statusText,headers:r.headers})}clearTimeout(t);return r}).catch(e=>{clearTimeout(t);if(!/admin_state|tg_check|log_err|app_ver/.test(us)){NF++;NFL&&NFL(e)}if(navigator.onLine===false){const x=new Error('Failed to fetch');x.name='AbortError';throw x}throw e})};
 const SB=supabase.createClient(CFG.url,CFG.key,{global:{fetch:tfetch},auth:{storage:ST,persistSession:true,autoRefreshToken:true}});
@@ -264,13 +264,12 @@ const ART=new Image();let ARTOK=false;const artLoad=f=>{if(ARTOK)return f&&f();i
 const AGEO={ingot:[0,618,381,134.2,363.3],billet:[385,608,455,110.2,456.3]};
 const ametal=(c,k,x,y,u,hot,r)=>{if(!ARTOK)return;const[sy,w,h,ox,oy]=AGEO[k],q=u/185.2;c.save();c.translate(x,y);c.rotate(r||0);c.drawImage(ART,0,sy,w,h,-ox*q,-oy*q,w*q,h*q);if(hot>0){c.globalAlpha*=hot;c.drawImage(ART,622,sy,w,h,-ox*q,-oy*q,w*q,h*q)}c.restore()};
 const aglow=(c,x,y,r,k,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${k},${a})`);g.addColorStop(1,`rgba(${k},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)};
-/* ---- login page: molten metal fills the mark, then ingots and billets drop. Whole only once a day, and it ends at the first touch of the boxes ---- */
-let LGA=null;
+/* ---- login page: molten metal fills the mark, then ingots and billets drop. It runs once each time the login page opens (logout loads the page again), and it ends at the first touch of the boxes ---- */
+let LGA=null,LGP=false;
 function lgAnim(reg){const e=document.getElementById('lcv'),box=e&&e.parentElement;agAll();const c=cx2(e);if(!c)return;if(LGA)LGA.stop();
  const mk=box.querySelector('.wm'),cd=box.querySelector('.cd'),W=360;let K=1,H=700,BB=500,MK=[128,20,104],raf=0,t0=0,full=false,over=false,PL=[];
- const day=()=>{try{return localStorage.getItem('ee_lan')}catch(x){return null}};
- if(!reg&&!RMO()&&day()!=today()){full=true;try{localStorage.setItem('ee_lan',today())}catch(x){}}
- const E=()=>full?8.4:3;
+ if(!reg&&!RMO()&&!LGP)full=LGP=true;
+ const E=()=>8.4;
  const fit=()=>{const w=box.clientWidth,h=box.clientHeight,D=Math.min(2.5,window.devicePixelRatio||1);K=w/W||1;H=h/K;e.width=Math.round(w*D);e.height=Math.round(h*D);c.setTransform(D*K,0,0,D*K,0,0);c.imageSmoothingQuality='high';BB=(cd.offsetTop+cd.offsetHeight)/K;MK=[mk.getBoundingClientRect().left-box.getBoundingClientRect().left,mk.getBoundingClientRect().top-box.getBoundingClientRect().top,mk.getBoundingClientRect().width].map(x=>x/K);
   const z=Math.max(.5,Math.min(1,(H-BB-8)/166)),u=29.5*z,X=.9872,Y=.1594,Z=1.0747,x0=180-180*z;PL=[];[3,2,1].forEach((n,r)=>{for(let i=0;i<n;i++)PL.push({k:'billet',x:x0+25*z+(i*1.24+r*.62)*u*X,y:H-31*z+(i*1.24+r*.62)*u*Y-r*1.074*u*Z,u});for(let i=0;i<n;i++)PL.push({k:'ingot',x:x0+187*z+(i*1.53+r*.765)*u*X*.93,y:H-30*z+(i*1.53+r*.765)*u*Y-r*.79*u*Z,u})})};
  const drop=(t,gap,hot)=>PL.forEach((o,i)=>{const q=t-i*gap;if(q<0)return;const y0=Math.min(BB-20,o.y-40),v=150,ft=(-v+Math.sqrt(v*v+2800*(o.y-y0)))/1400,b=q-ft;let y=o.y,r=0;if(b<0){y=y0+v*q+700*q*q;r=(1-q/ft)*(i%2?.14:-.14)}else y-=b<.24?Math.sin(b/.24*Math.PI)*6:b<.38?Math.sin((b-.24)/.14*Math.PI)*2:0;const h=hot?1-cl1((b-.1)/2):0;if(h>0&&b>0)aglow(c,o.x+45,o.y-20,80,'255,110,20',.28*h);ametal(c,o.k,o.x,y,o.u,h,r);
@@ -287,7 +286,7 @@ function lgAnim(reg){const e=document.getElementById('lcv'),box=e&&e.parentEleme
  const rs=()=>{if(!e.isConnected)return stop();if(box.clientWidth/W==K&&Math.abs(box.clientHeight/K-H)<2)return;fit();if(over)draw(99)};
  const stop=()=>{over=true;CAF(raf);removeEventListener('resize',rs);LGA=null};LGA={stop,end};
  addEventListener('resize',rs);cd.addEventListener('focusin',end);cd.addEventListener('pointerdown',end);fit();artLoad(()=>{if(over&&e.isConnected)draw(99)});
- if(RMO()||reg)return end();if(full)mk.style.visibility='hidden';raf=RAF(tick)}
+ if(!full)return end();mk.style.visibility='hidden';raf=RAF(tick)}
 /* ---- loading page: a hot billet grows out of the mould, it is the loading bar ---- */
 let LDT=0,LDE=0,LDR=0,LDQ=0;const ldEl=()=>document.getElementById('ldp');
 function castDraw(c,t,p,done){const u=42,X=104,Y=100,xf=X+p*228,q=u/121.9;c.clearRect(0,0,360,231);aglow(c,X,Y,100,'255,105,20',.42-.2*done);
